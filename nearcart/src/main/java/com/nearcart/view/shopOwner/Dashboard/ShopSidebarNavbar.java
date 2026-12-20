@@ -2,6 +2,7 @@ package com.nearcart.view.shopOwner.Dashboard;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
@@ -13,6 +14,13 @@ import javafx.scene.layout.VBox;
 public class ShopSidebarNavbar {
 
     BorderPane root = new BorderPane();
+
+    // Simple static actions so Dashboard and Profile can switch tabs or refresh header
+    public static Runnable goDashboard;
+    public static Runnable goOrders;
+    public static Runnable goProducts;
+    public static Runnable goReviews;
+    public static Runnable refreshSidebar;
 
     private final String activeStyle = "-fx-background-color: #eef2ff; -fx-background-radius: 8px; -fx-text-fill: #4f46e5; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 8px 12px; -fx-cursor: hand; -fx-font-family: System;";
     private final String inactiveStyle = "-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-size: 12.5px; -fx-padding: 8px 12px; -fx-cursor: hand; -fx-font-family: System;";
@@ -32,8 +40,20 @@ public class ShopSidebarNavbar {
         Label telemetryBadge = new Label("⚡ Telemetry Active");
         telemetryBadge.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #059669; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-padding: 5px 12px; -fx-background-radius: 20px; -fx-border-color: #a7f3d0; -fx-border-radius: 20px; -fx-font-family: System;");
 
-        Label bellIcon = new Label("🔔 1");
-        bellIcon.setStyle("-fx-background-color: #f8fafc; -fx-text-fill: #ef4444; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-padding: 5px 10px; -fx-background-radius: 20px; -fx-border-color: #e2e8f0; -fx-border-radius: 20px;");
+        int alertCount = ShopData.getOrderCountByStatus("New") + ShopData.getLowStockCount();
+        Label bellIcon = new Label("🔔 " + alertCount);
+        bellIcon.setStyle("-fx-background-color: #f8fafc; -fx-text-fill: #ef4444; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-padding: 5px 10px; -fx-background-radius: 20px; -fx-border-color: #e2e8f0; -fx-border-radius: 20px; -fx-cursor: hand;");
+        bellIcon.setOnMouseClicked(e -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Store Notifications");
+            alert.setHeaderText("Recent Store Alerts");
+            alert.setContentText(
+                "• New incoming orders: " + ShopData.getOrderCountByStatus("New") + "\n" +
+                "• Low stock / out of stock items: " + ShopData.getLowStockCount() + "\n" +
+                "• Latest review: 5★ from Priya K."
+            );
+            alert.showAndWait();
+        });
 
         Button themeBtn = new Button("🌙");
         themeBtn.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 15px; -fx-border-color: #e2e8f0; -fx-border-radius: 15px; -fx-padding: 4px 8px; -fx-cursor: hand;");
@@ -62,7 +82,7 @@ public class ShopSidebarNavbar {
 
         Label activeLabel = new Label("ACTIVE STORE");
         activeLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 9px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label branchLabel = new Label("Fresh Basket (Baner)");
+        Label branchLabel = new Label(ShopData.storeName);
         branchLabel.setStyle("-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
         VBox storeCard = new VBox(2, activeLabel, branchLabel);
         storeCard.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px;");
@@ -111,8 +131,6 @@ public class ShopSidebarNavbar {
             btnEarnings.setStyle(inactiveStyle);
             btnReviews.setStyle(inactiveStyle);
 
-
-
             ShopDashboard dashboardView = new ShopDashboard();
             root.setCenter(dashboardView.getShopDashboardView());
         });
@@ -126,7 +144,6 @@ public class ShopSidebarNavbar {
             btnEarnings.setStyle(inactiveStyle);
             btnReviews.setStyle(inactiveStyle);
 
-
             ShopOrdersPage ordersPage = new ShopOrdersPage();
             root.setCenter(ordersPage.getShopOrdersView());
         });
@@ -139,7 +156,6 @@ public class ShopSidebarNavbar {
             btnStoreProfile.setStyle(inactiveStyle);
             btnEarnings.setStyle(inactiveStyle);
             btnReviews.setStyle(inactiveStyle);
-
 
             ShopProducts productsView = new ShopProducts();
             root.setCenter(productsView.getShopProductsView());
@@ -170,7 +186,7 @@ public class ShopSidebarNavbar {
             ShopProfile profileView = new ShopProfile();
             root.setCenter(profileView.getShopProfileView());
         });
-        
+
         btnReviews.setOnAction(e -> {
             btnReviews.setStyle(activeStyle);
             btnDashboard.setStyle(inactiveStyle);
@@ -196,18 +212,20 @@ public class ShopSidebarNavbar {
             ShopEarnings earningsView = new ShopEarnings();
             root.setCenter(earningsView.getShopEarningsView());
         });
+
         VBox navMenu = new VBox(6, btnDashboard, btnOrders, btnProducts, btnOffers, btnStoreProfile, btnReviews, btnEarnings);
 
         StackPane menuSpacer = new StackPane();
         VBox.setVgrow(menuSpacer, Priority.ALWAYS);
 
-        Label avatar = new Label("V");
+        String firstLetter = ShopData.ownerName.length() > 0 ? ShopData.ownerName.substring(0, 1).toUpperCase() : "V";
+        Label avatar = new Label(firstLetter);
         avatar.setStyle("-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;");
         StackPane avatarBox = new StackPane(avatar);
         avatarBox.setPrefSize(32, 32);
         avatarBox.setStyle("-fx-background-color: #6366f1; -fx-background-radius: 16px;");
 
-        Label uName = new Label("Vikram Patil");
+        Label uName = new Label(ShopData.ownerName);
         uName.setStyle("-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
         Label uRole = new Label("Owner");
         uRole.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 10px; -fx-font-family: System;");
@@ -227,7 +245,7 @@ public class ShopSidebarNavbar {
         profileCard.setRight(logoutBtn);
         profileCard.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
 
-        Label darkLabel = new Label("☾ Dark");
+        Label darkLabel = new Label("☾ Light");
         darkLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-family: System;");
         Label versionLabel = new Label("v2.4 Desktop");
         versionLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-family: System;");
@@ -238,6 +256,43 @@ public class ShopSidebarNavbar {
 
         VBox sidebar = new VBox(16, logoRow, storeCard, navMenu, menuSpacer, profileCard, footerRow);
         sidebar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 1px 0 0; -fx-padding: 20px 14px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
+
+        themeBtn.setOnAction(e -> {
+            ShopData.isDarkMode = !ShopData.isDarkMode;
+            if (ShopData.isDarkMode) {
+                navBar.setStyle("-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
+                sidebar.setStyle("-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 0 1px 0 0; -fx-padding: 20px 14px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
+                title.setStyle("-fx-text-fill: #f8fafc; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
+                brandTitle.setStyle("-fx-text-fill: #f8fafc; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
+                themeBtn.setText("☀");
+                darkLabel.setText("☀ Dark");
+            } else {
+                navBar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
+                sidebar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 1px 0 0; -fx-padding: 20px 14px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
+                title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
+                brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
+                themeBtn.setText("🌙");
+                darkLabel.setText("☾ Light");
+            }
+        });
+
+        // Connect simple static Runnables
+        goDashboard = () -> btnDashboard.fire();
+        goOrders = () -> btnOrders.fire();
+        goProducts = () -> btnProducts.fire();
+        goReviews = () -> btnReviews.fire();
+        refreshSidebar = () -> {
+            branchLabel.setText(ShopData.storeName);
+            int totalAlerts = ShopData.getOrderCountByStatus("New") + ShopData.getLowStockCount();
+            bellIcon.setText("🔔 " + totalAlerts);
+            if (ShopData.isStoreLive) {
+                liveBadge.setText("● Store Live");
+                liveBadge.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #10b981; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3px 8px; -fx-background-radius: 12px; -fx-font-family: System;");
+            } else {
+                liveBadge.setText("● Closed");
+                liveBadge.setStyle("-fx-background-color: #fef2f2; -fx-text-fill: #ef4444; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3px 8px; -fx-background-radius: 12px; -fx-font-family: System;");
+            }
+        };
 
         // Default to dashboard center
         ShopDashboard defaultDashboard = new ShopDashboard();

@@ -3,6 +3,8 @@ package com.nearcart.view.shopOwner;
 import com.nearcart.view.SplashPage;
 import com.nearcart.view.admin.AdminLoginPage;
 import com.nearcart.view.rider.RiderSignUpPage;
+import com.nearcart.view.shopOwner.Dashboard.ShopData;
+import com.nearcart.view.shopOwner.Dashboard.ShopSidebarNavbar;
 import com.nearcart.view.user.UserSignUpPage;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -51,7 +53,7 @@ public class ShopSignUpPage {
 
         TextFlow headline = new TextFlow(titlePart1, titlePart2);
 
-        Label description = new Label("ake your local grocery, pharmacy, or specialty shop online. Expand \n your customer base across Your Area, receive instant orders, automate\n billing, and leverage on-demand delivery couriers.");
+        Label description = new Label("Take your local grocery, pharmacy, or specialty shop online. Expand \n your customer base across Your Area, receive instant orders, automate\n billing, and leverage on-demand delivery couriers.");
         description.setStyle("-fx-text-fill: #64748b; -fx-font-size: 16px; -fx-font-family: System;");
 
     
@@ -218,6 +220,7 @@ public class ShopSignUpPage {
         Label shopNameLabel = new Label("Shop Name");
         shopNameLabel.setStyle("-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
         TextField shopNameField = new TextField();
+        shopNameField.setPromptText("e.g. Pune Daily Mart");
         shopNameField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
         HBox.setHgrow(shopNameField, Priority.ALWAYS);
         HBox shopNameInput = new HBox(8, shopNameField);
@@ -230,6 +233,7 @@ public class ShopSignUpPage {
         Label mailIcon = new Label("✉");
         mailIcon.setStyle("-fx-text-fill: #94a3b8;");
         TextField emailField = new TextField();
+        emailField.setPromptText("shop@example.com");
         emailField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
         HBox.setHgrow(emailField, Priority.ALWAYS);
         HBox emailInput = new HBox(8, mailIcon, emailField);
@@ -240,6 +244,7 @@ public class ShopSignUpPage {
         Label mobileLabel = new Label("Mobile Number");
         mobileLabel.setStyle("-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
         TextField mobileField = new TextField();
+        mobileField.setPromptText("+91 98765 43210");
         mobileField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
         HBox.setHgrow(mobileField, Priority.ALWAYS);
         HBox mobileInput = new HBox(8, mobileField);
@@ -252,11 +257,36 @@ public class ShopSignUpPage {
         Label lockIcon = new Label("🔒");
         lockIcon.setStyle("-fx-text-fill: #94a3b8;");
         PasswordField passField = new PasswordField();
+        passField.setPromptText("Create password");
         passField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
         HBox.setHgrow(passField, Priority.ALWAYS);
+
+        TextField passVisibleField = new TextField();
+        passVisibleField.setPromptText("Create password");
+        passVisibleField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
+        passVisibleField.setVisible(false);
+        passVisibleField.setManaged(false);
+        HBox.setHgrow(passVisibleField, Priority.ALWAYS);
+
         Label eyeIcon = new Label("👁");
         eyeIcon.setStyle("-fx-text-fill: #94a3b8; -fx-cursor: hand;");
-        HBox passInput = new HBox(8, lockIcon, passField, eyeIcon);
+        eyeIcon.setOnMouseClicked(e -> {
+            if (passField.isVisible()) {
+                passVisibleField.setText(passField.getText());
+                passField.setVisible(false);
+                passField.setManaged(false);
+                passVisibleField.setVisible(true);
+                passVisibleField.setManaged(true);
+            } else {
+                passField.setText(passVisibleField.getText());
+                passVisibleField.setVisible(false);
+                passVisibleField.setManaged(false);
+                passField.setVisible(true);
+                passField.setManaged(true);
+            }
+        });
+
+        HBox passInput = new HBox(8, lockIcon, passField, passVisibleField, eyeIcon);
         passInput.setAlignment(Pos.CENTER_LEFT);
         passInput.setStyle("-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 6px 12px;");
         VBox passBox = new VBox(4, passLabel, passInput);
@@ -266,11 +296,36 @@ public class ShopSignUpPage {
         Label lockComIcon = new Label("🔒");
         lockComIcon.setStyle("-fx-text-fill: #94a3b8;");
         PasswordField passComField = new PasswordField();
+        passComField.setPromptText("Re-enter password");
         passComField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
         HBox.setHgrow(passComField, Priority.ALWAYS);
+
+        TextField passComVisibleField = new TextField();
+        passComVisibleField.setPromptText("Re-enter password");
+        passComVisibleField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
+        passComVisibleField.setVisible(false);
+        passComVisibleField.setManaged(false);
+        HBox.setHgrow(passComVisibleField, Priority.ALWAYS);
+
         Label eyeComIcon = new Label("👁");
         eyeComIcon.setStyle("-fx-text-fill: #94a3b8; -fx-cursor: hand;");
-        HBox passComInput = new HBox(8, lockComIcon, passComField, eyeComIcon);
+        eyeComIcon.setOnMouseClicked(e -> {
+            if (passComField.isVisible()) {
+                passComVisibleField.setText(passComField.getText());
+                passComField.setVisible(false);
+                passComField.setManaged(false);
+                passComVisibleField.setVisible(true);
+                passComVisibleField.setManaged(true);
+            } else {
+                passComField.setText(passComVisibleField.getText());
+                passComVisibleField.setVisible(false);
+                passComVisibleField.setManaged(false);
+                passComField.setVisible(true);
+                passComField.setManaged(true);
+            }
+        });
+
+        HBox passComInput = new HBox(8, lockComIcon, passComField, passComVisibleField, eyeComIcon);
         passComInput.setAlignment(Pos.CENTER_LEFT);
         passComInput.setStyle("-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 6px 12px;");
         VBox passComBox = new VBox(4, passComLabel, passComInput);
@@ -278,17 +333,79 @@ public class ShopSignUpPage {
         CheckBox Comdintion = new CheckBox("I agree to NearCart's Terms of Service & Privacy Policy");
         Comdintion.setStyle("-fx-text-fill: #475569; -fx-font-size: 11.5px; -fx-font-family: System;");
 
-
         BorderPane optionsRow = new BorderPane();
         optionsRow.setLeft(Comdintion);
 
-        VBox formGroup = new VBox(10,nameBox, emailBox,mobileBox, passBox,passComBox, optionsRow);
+        Label errorLabel = new Label();
+        errorLabel.setStyle("-fx-text-fill: #dc2626; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-font-family: System;");
+        errorLabel.setVisible(false);
+        errorLabel.setManaged(false);
 
+        VBox formGroup = new VBox(10, nameBox, emailBox, mobileBox, passBox, passComBox, optionsRow, errorLabel);
 
         // Buttons
-        Button submitBtn = new Button("Sign In to Customer →");
+        Button submitBtn = new Button("Create Shop Account →");
         submitBtn.setMaxWidth(Double.MAX_VALUE);
         submitBtn.setStyle("-fx-background-color: linear-gradient(to right, #4f46e5, #6366f1); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 10px; -fx-padding: 10px 0; -fx-cursor: hand; -fx-font-family: System;");
+
+        submitBtn.setOnAction(e -> {
+            String shopName = shopNameField.getText().trim();
+            String email = emailField.getText().trim();
+            String mobile = mobileField.getText().trim();
+            String password = passField.isVisible() ? passField.getText() : passVisibleField.getText();
+            String confirmPassword = passComField.isVisible() ? passComField.getText() : passComVisibleField.getText();
+
+            if (shopName.isEmpty()) {
+                errorLabel.setText("Please enter your shop name.");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+                return;
+            }
+            if (email.isEmpty() || !email.contains("@")) {
+                errorLabel.setText("Please enter a valid email address.");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+                return;
+            }
+            if (mobile.length() < 10) {
+                errorLabel.setText("Please enter a valid 10-digit mobile number.");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+                return;
+            }
+            if (password.length() < 4) {
+                errorLabel.setText("Password must be at least 4 characters.");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+                return;
+            }
+            if (!password.equals(confirmPassword)) {
+                errorLabel.setText("Passwords do not match.");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+                return;
+            }
+            if (!Comdintion.isSelected()) {
+                errorLabel.setText("Please accept the Terms of Service & Privacy Policy.");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+                return;
+            }
+
+            errorLabel.setVisible(false);
+            errorLabel.setManaged(false);
+            ShopData.storeName = shopName;
+            ShopData.storePhone = mobile;
+
+            Runnable obj = new Runnable() {
+                @Override
+                public void run() {
+                    SplashPage.primaryStage.setScene(shopSignScene);
+                }
+            };
+            ShopSidebarNavbar shopObj = new ShopSidebarNavbar();
+            SplashPage.primaryStage.setScene(shopObj.getShopShellScene(obj));
+        });
        
         // Role Selection
         Label roleLabel = new Label("SELECT YOUR ROLE / PORTAL");

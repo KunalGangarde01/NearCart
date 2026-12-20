@@ -56,7 +56,7 @@ public class ShopLoginPage {
 
         TextFlow headline = new TextFlow(titlePart1, titlePart2);
 
-        Label description = new Label("ake your local grocery, pharmacy, or specialty shop online. Expand \n your customer base across Your Area, receive instant orders, automate\n billing, and leverage on-demand delivery couriers.");
+        Label description = new Label("Take your local grocery, pharmacy, or specialty shop online. Expand \n your customer base across Your Area, receive instant orders, automate\n billing, and leverage on-demand delivery couriers.");
         description.setStyle("-fx-text-fill: #64748b; -fx-font-size: 16px; -fx-font-family: System;");
 
     
@@ -213,7 +213,7 @@ public class ShopLoginPage {
         emailLabel.setStyle("-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
         Label mailIcon = new Label("✉");
         mailIcon.setStyle("-fx-text-fill: #94a3b8;");
-        TextField emailField = new TextField("customer@demo.com");
+        TextField emailField = new TextField("owner@nearcart.com");
         emailField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
         HBox.setHgrow(emailField, Priority.ALWAYS);
         HBox emailInput = new HBox(8, mailIcon, emailField);
@@ -229,9 +229,32 @@ public class ShopLoginPage {
         passField.setText("password123");
         passField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
         HBox.setHgrow(passField, Priority.ALWAYS);
+
+        TextField passVisibleField = new TextField("password123");
+        passVisibleField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
+        passVisibleField.setVisible(false);
+        passVisibleField.setManaged(false);
+        HBox.setHgrow(passVisibleField, Priority.ALWAYS);
+
         Label eyeIcon = new Label("👁");
         eyeIcon.setStyle("-fx-text-fill: #94a3b8; -fx-cursor: hand;");
-        HBox passInput = new HBox(8, lockIcon, passField, eyeIcon);
+        eyeIcon.setOnMouseClicked(e -> {
+            if (passField.isVisible()) {
+                passVisibleField.setText(passField.getText());
+                passField.setVisible(false);
+                passField.setManaged(false);
+                passVisibleField.setVisible(true);
+                passVisibleField.setManaged(true);
+            } else {
+                passField.setText(passVisibleField.getText());
+                passVisibleField.setVisible(false);
+                passVisibleField.setManaged(false);
+                passField.setVisible(true);
+                passField.setManaged(true);
+            }
+        });
+
+        HBox passInput = new HBox(8, lockIcon, passField, passVisibleField, eyeIcon);
         passInput.setAlignment(Pos.CENTER_LEFT);
         passInput.setStyle("-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 6px 12px;");
         VBox passBox = new VBox(4, passLabel, passInput);
@@ -242,19 +265,52 @@ public class ShopLoginPage {
 
         Hyperlink forgotPass = new Hyperlink("Forgot password?");
         forgotPass.setStyle("-fx-text-fill: #6366f1; -fx-border-color: transparent; -fx-font-size: 11.5px; -fx-font-family: System;");
+        forgotPass.setOnAction(e -> {
+            String emailText = emailField.getText().trim();
+            if (emailText.isEmpty()) {
+                emailText = "your registered email";
+            }
+            javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+            alert.setTitle("Reset Password");
+            alert.setHeaderText(null);
+            alert.setContentText("Password reset link sent to " + emailText);
+            alert.showAndWait();
+        });
 
         BorderPane optionsRow = new BorderPane();
         optionsRow.setLeft(rememberMe);
         optionsRow.setRight(forgotPass);
 
-        VBox formGroup = new VBox(10, emailBox, passBox, optionsRow);
+        Label errorLabel = new Label();
+        errorLabel.setStyle("-fx-text-fill: #dc2626; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-font-family: System;");
+        errorLabel.setVisible(false);
+        errorLabel.setManaged(false);
+
+        VBox formGroup = new VBox(10, emailBox, passBox, optionsRow, errorLabel);
 
         // Buttons
-        Button submitBtn = new Button("Sign In to Customer →");
+        Button submitBtn = new Button("Sign In to Shop Owner →");
         submitBtn.setMaxWidth(Double.MAX_VALUE);
         submitBtn.setStyle("-fx-background-color: linear-gradient(to right, #4f46e5, #6366f1); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 10px; -fx-padding: 10px 0; -fx-cursor: hand; -fx-font-family: System;");
        
-        submitBtn.setOnAction(e ->{
+        submitBtn.setOnAction(e -> {
+            String email = emailField.getText().trim();
+            String password = passField.isVisible() ? passField.getText() : passVisibleField.getText();
+            if (email.isEmpty() || !email.contains("@")) {
+                errorLabel.setText("Please enter a valid email address.");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+                return;
+            }
+            if (password.isEmpty()) {
+                errorLabel.setText("Please enter your password.");
+                errorLabel.setVisible(true);
+                errorLabel.setManaged(true);
+                return;
+            }
+            errorLabel.setVisible(false);
+            errorLabel.setManaged(false);
+
             Runnable obj = new Runnable() {
                 @Override 
                 public void run(){

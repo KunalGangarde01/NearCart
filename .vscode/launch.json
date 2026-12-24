@@ -23,7 +23,7 @@
             "request": "launch",
             "mainClass": "com.nearcart.Main",
             "projectName": "nearcart",
-            "vmArgs": "--module-path \"D://core_2_web//openjfx-21.0.12_windows-x64_bin-sdk//javafx-sdk-21.0.12//lib\" --add-modules javafx.controls,javafx.fxml"
+            "vmArgs": "--module-path /home/rentit/Desktop/Java/javafx-sdk-21.0.12/lib --add-modules javafx.controls,javafx.fxml"
         }
     ]
 }

@@ -153,7 +153,8 @@ public class ShopLoginPage {
 
         //LeftSide VBox
         VBox LeftSide = new VBox(35, brandRow, headline, description, featureList, metricsRow, leftFooter);
-        LeftSide.setStyle("-fx-background-color: linear-gradient(to bottom right, #C9C9F9, #f7fbf9 45%, #FBE8C2 100%); -fx-padding: 32px 40px;-fx-min-width: 800px; -fx-pref-width: 800px; -fx-max-width: 800px;");
+        LeftSide.setStyle("-fx-background-color: linear-gradient(to bottom right, #C9C9F9, #f7fbf9 45%, #FBE8C2 100%); -fx-padding: 32px 40px;");
+        HBox.setHgrow(LeftSide, Priority.ALWAYS);
 
 
         //right side start 
@@ -420,7 +421,10 @@ public class ShopLoginPage {
         formVBox.setStyle("-fx-background-color: #ffffff; -fx-padding:30px 50px 0px 50px");
 
         VBox RightSide = new VBox(14, navBar,formVBox );
-        RightSide.setStyle("-fx-background-color: #ffffff; -fx-padding: 28px 44px;-fx-min-width: 700px; -fx-pref-width: 700px; -fx-max-width: 700px;");
+        RightSide.setStyle("-fx-background-color: #ffffff; -fx-padding: 28px 44px;");
+        RightSide.setPrefWidth(680);
+        LeftSide.setPrefWidth(780);
+        HBox.setHgrow(RightSide, Priority.ALWAYS);
 
 
 
@@ -429,7 +433,7 @@ public class ShopLoginPage {
         // root.setDividerPositions(0.55);
         root.setStyle("-fx-box-border: transparent; -fx-background-color: transparent;");
 
-        Scene ShopLoginScene = new Scene(root, 1050, 850);
+        Scene ShopLoginScene = new Scene(root, SplashPage.screenWidth, SplashPage.screenHeight);
         shoplogScene = ShopLoginScene;
         return ShopLoginScene;
     }

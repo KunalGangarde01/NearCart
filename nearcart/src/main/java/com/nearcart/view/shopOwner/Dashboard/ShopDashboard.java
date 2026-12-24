@@ -20,6 +20,11 @@ public class ShopDashboard {
         int preparingCount = ShopData.getOrderCountByStatus("Preparing");
         int readyCount = ShopData.getOrderCountByStatus("Out for Delivery");
         int lowStockCount = ShopData.getLowStockCount();
+        int totalOrdersCount = ShopData.orderList.size();
+        int totalGrossSales = 0;
+        for (int i = 0; i < ShopData.orderList.size(); i++) {
+            totalGrossSales += ShopData.orderList.get(i).totalAmount;
+        }
 
         Label pageHeading = new Label("Store Manager Dashboard");
         pageHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -62,9 +67,9 @@ public class ShopDashboard {
         m1Top.setLeft(m1Title);
         m1Top.setRight(m1IconBox);
 
-        Label m1Val = new Label("₹14,520");
+        Label m1Val = new Label("₹" + totalGrossSales);
         m1Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 26px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label m1Sub = new Label("↑ +18% vs yesterday");
+        Label m1Sub = new Label(totalOrdersCount > 0 ? "From " + totalOrdersCount + " orders" : "No sales recorded yet");
         m1Sub.setStyle("-fx-text-fill: #10b981; -fx-font-size: 11px; -fx-font-weight: bold; -fx-font-family: System;");
 
         HBox m1Bars = createMiniBars(new double[]{8, 12, 10, 14, 22, 18}, "#34d399");
@@ -84,9 +89,9 @@ public class ShopDashboard {
         m2Top.setLeft(m2Title);
         m2Top.setRight(m2IconBox);
 
-        Label m2Val = new Label("48 Orders");
+        Label m2Val = new Label(totalOrdersCount + " Orders");
         m2Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 26px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label m2Sub = new Label("98% Fulfillment Rate");
+        Label m2Sub = new Label(ShopData.getOrderCountByStatus("Completed") + " Completed");
         m2Sub.setStyle("-fx-text-fill: #3b82f6; -fx-font-size: 11px; -fx-font-weight: bold; -fx-font-family: System;");
 
         HBox m2Bars = createMiniBars(new double[]{6, 10, 8, 14, 20, 16}, "#60a5fa");
@@ -143,7 +148,7 @@ public class ShopDashboard {
         // 3. MIDDLE ROW (Weekly Revenue Chart + Kanban)
         Label revTitle = new Label("Weekly Sales Revenue (₹)");
         revTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label revBadge = new Label("↑ +₹2,100 vs last week");
+        Label revBadge = new Label("Total: ₹" + totalGrossSales);
         revBadge.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #059669; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 2px 8px; -fx-background-radius: 10px; -fx-font-family: System;");
         HBox revTopLeft = new HBox(8, revTitle, revBadge);
         revTopLeft.setAlignment(Pos.CENTER_LEFT);
@@ -199,18 +204,25 @@ public class ShopDashboard {
         HBox middleRow = new HBox(16, weeklySalesCard, kanbanCard);
 
         // 4. BOTTOM SECTION: LEFT COLUMN
-        Label prodTitle = new Label("Top Performing Products");
+        Label prodTitle = new Label("Catalog Products");
         prodTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label prodSub = new Label("Units sold this week");
+        Label prodSub = new Label("Stock overview (" + ShopData.productList.size() + " items)");
         prodSub.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-family: System;");
         VBox prodHeader = new VBox(2, prodTitle, prodSub);
 
-        VBox productBarsBox = new VBox(10,
-                createProductBarRow("Amul Taaza Milk\n500ml", 340, "142 units"),
-                createProductBarRow("Tata Salt Iodised\n1kg", 270, "115 units"),
-                createProductBarRow("Aashirvaad Chakki\nAtta 5kg", 220, "88 units"),
-                createProductBarRow("Fortune Sunflower\nOil 1L", 170, "64 units")
-        );
+        VBox productBarsBox = new VBox(10);
+        if (ShopData.productList.isEmpty()) {
+            Label noProd = new Label("No products in catalog yet. Add products from Manage Catalog.");
+            noProd.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 12px; -fx-padding: 12px 0;");
+            productBarsBox.getChildren().add(noProd);
+        } else {
+            int maxShow = Math.min(4, ShopData.productList.size());
+            for (int i = 0; i < maxShow; i++) {
+                ShopData.ProductItem p = ShopData.productList.get(i);
+                double barW = Math.min(340, Math.max(20, p.stock * 3.0));
+                productBarsBox.getChildren().add(createProductBarRow(p.name + "\n" + p.sizeBadge, barW, p.stock + " in stock"));
+            }
+        }
         VBox productsCard = new VBox(14, prodHeader, productBarsBox);
         productsCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px;");
 
@@ -316,12 +328,12 @@ public class ShopDashboard {
         action2.setRight(a2Btn);
         action2.setStyle("-fx-background-color: #fffbeb; -fx-border-color: #fef3c7; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 8px 10px;");
 
-        // Action 3: Latest Review
+        // Action 3: Reviews
         Label a3Icon = new Label("☆");
         a3Icon.setStyle("-fx-text-fill: #16a34a; -fx-font-size: 13px;");
-        Label a3Title = new Label("New 5★ review received");
+        Label a3Title = new Label(ShopData.reviewList.size() + " customer reviews");
         a3Title.setStyle("-fx-text-fill: #166534; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label a3Sub = new Label("\"Fast delivery, fresh items!\" — Priya K.");
+        Label a3Sub = new Label(ShopData.reviewList.isEmpty() ? "No customer reviews yet" : ShopData.reviewList.get(0).customerName + ": " + ShopData.reviewList.get(0).comment);
         a3Sub.setStyle("-fx-text-fill: #15803d; -fx-font-size: 10px; -fx-font-family: System;");
         VBox a3TextBox = new VBox(1, a3Title, a3Sub);
         HBox a3Left = new HBox(8, a3Icon, a3TextBox);
@@ -350,7 +362,7 @@ public class ShopDashboard {
         healthSub.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-family: System;");
         VBox healthHead = new VBox(2, healthTitle, healthSub);
 
-        Label scoreVal = new Label("87");
+        Label scoreVal = new Label(ShopData.productList.isEmpty() ? "0" : "100");
         scoreVal.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
         Label scoreSub = new Label("/100");
         scoreSub.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 10px; -fx-font-family: System;");
@@ -362,16 +374,15 @@ public class ShopDashboard {
         circleGauge.setMaxSize(84, 84);
         circleGauge.setStyle("-fx-border-color: #059669; -fx-border-width: 5px; -fx-border-radius: 42px; -fx-background-color: #ffffff;");
 
-        Label healthScoreLbl = new Label("Excellent Standing");
+        Label healthScoreLbl = new Label(ShopData.productList.isEmpty() ? "Add products to start" : "Healthy Store");
         healthScoreLbl.setStyle("-fx-text-fill: #059669; -fx-font-size: 11px; -fx-font-weight: bold; -fx-font-family: System;");
         VBox circleBox = new VBox(4, circleGauge, healthScoreLbl);
         circleBox.setAlignment(Pos.CENTER);
 
         VBox healthCard = new VBox(10, healthHead, circleBox,
-                createHealthRow("Avg Rating", "92%", 85),
-                createHealthRow("Accept Rate", "97%", 90),
-                createHealthRow("Response Time", "85%", 78),
-                createHealthRow("Stock Coverage", "74%", 68)
+                createHealthRow("Catalog Items", String.valueOf(ShopData.productList.size()), Math.min(90, ShopData.productList.size() * 15 + 10)),
+                createHealthRow("Orders Count", String.valueOf(totalOrdersCount), Math.min(90, totalOrdersCount * 15 + 10)),
+                createHealthRow("Reviews", String.valueOf(ShopData.reviewList.size()), Math.min(90, ShopData.reviewList.size() * 15 + 10))
         );
         healthCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px;");
 
@@ -404,21 +415,25 @@ public class ShopDashboard {
 
     private HBox createWeeklyRevenueChart() {
         String[] days = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
-        String[] amounts = {"₹9.2k", "₹11.4k", "₹10.1k", "₹13.8k", "₹12.6k", "₹16.4k", "₹14.5k"};
-        double[] barHeights = {75, 95, 84, 118, 105, 138, 122};
+        int todaySales = 0;
+        for (int i = 0; i < ShopData.orderList.size(); i++) {
+            todaySales += ShopData.orderList.get(i).totalAmount;
+        }
 
         HBox chartRow = new HBox(18);
         chartRow.setAlignment(Pos.BOTTOM_CENTER);
         chartRow.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 8px; -fx-border-color: #f1f5f9; -fx-border-radius: 8px; -fx-padding: 14px 20px;");
 
         for (int i = 0; i < days.length; i++) {
-            Label valLbl = new Label(amounts[i]);
+            int dayAmt = (i == 6) ? todaySales : 0;
+            Label valLbl = new Label("₹" + dayAmt);
             valLbl.setStyle("-fx-text-fill: #475569; -fx-font-size: 10px; -fx-font-weight: bold;");
 
             StackPane bar = new StackPane();
             bar.setPrefWidth(36);
-            bar.setPrefHeight(barHeights[i]);
-            String barColor = (i == 5 || i == 6) ? "#4f46e5" : "#818cf8";
+            double h = dayAmt > 0 ? Math.min(130, Math.max(16, dayAmt / 10.0)) : 8;
+            bar.setPrefHeight(h);
+            String barColor = dayAmt > 0 ? "#4f46e5" : "#cbd5e1";
             bar.setStyle("-fx-background-color: " + barColor + "; -fx-background-radius: 6px 6px 2px 2px;");
 
             Label dayLbl = new Label(days[i]);

@@ -34,12 +34,23 @@ public class ShopReviews {
 
         VBox headerBox = new VBox(3, pageHeading, pageSubHeading);
 
+        int totalReviews = ShopData.reviewList.size();
+        int sumStars = 0;
+        int fiveStarCount = 0;
+        for (int i = 0; i < totalReviews; i++) {
+            int r = ShopData.reviewList.get(i).rating;
+            sumStars += r;
+            if (r == 5) fiveStarCount++;
+        }
+        String avgText = totalReviews == 0 ? "0.0 ★" : String.format("%.1f ★", (double) sumStars / totalReviews);
+        String fivePct = totalReviews == 0 ? "0%" : ((fiveStarCount * 100) / totalReviews) + "%";
+
         // 2. RATING SUMMARY CARDS (3 Cards)
         Label c1Title = new Label("AVERAGE RATING");
         c1Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label c1Val = new Label("4.8 ★");
+        Label c1Val = new Label(avgText);
         c1Val.setStyle("-fx-text-fill: #d97706; -fx-font-size: 26px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label c1Sub = new Label("Based on 320+ customer ratings");
+        Label c1Sub = new Label("Based on " + totalReviews + " customer ratings");
         c1Sub.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-family: System;");
         VBox card1 = new VBox(6, c1Title, c1Val, c1Sub);
         card1.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 18px;");
@@ -47,9 +58,9 @@ public class ShopReviews {
 
         Label c2Title = new Label("5-STAR SATISFACTION");
         c2Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label c2Val = new Label("92%");
+        Label c2Val = new Label(fivePct);
         c2Val.setStyle("-fx-text-fill: #059669; -fx-font-size: 26px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label c2Sub = new Label("Delivered fresh with zero returns");
+        Label c2Sub = new Label(fiveStarCount + " five-star reviews");
         c2Sub.setStyle("-fx-text-fill: #059669; -fx-font-size: 11px; -fx-font-weight: bold; -fx-font-family: System;");
         VBox card2 = new VBox(6, c2Title, c2Val, c2Sub);
         card2.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 18px;");
@@ -57,9 +68,9 @@ public class ShopReviews {
 
         Label c3Title = new Label("STORE REPUTATION");
         c3Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label c3Val = new Label("Top Rated");
+        Label c3Val = new Label(totalReviews == 0 ? "No Reviews" : "Verified");
         c3Val.setStyle("-fx-text-fill: #4f46e5; -fx-font-size: 26px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label c3Sub = new Label(ShopData.branchName + " benchmark");
+        Label c3Sub = new Label(ShopData.branchName);
         c3Sub.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-family: System;");
         VBox card3 = new VBox(6, c3Title, c3Val, c3Sub);
         card3.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 18px;");

@@ -1,219 +1,118 @@
 package com.nearcart.view.admin.Dashboard;
 
-import java.util.ArrayList;
-import java.util.List;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 public class UsersPage {
-    
-    public ScrollPane getUserPageView(){
 
+    public ScrollPane getUserPageView() {
 
-        //Page heading
-        Label pageHeading = new Label("User & Account Management");
-        pageHeading.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #111827;");
+        Label pageHeading = new Label("Platform Users Directory");
+        pageHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold;");
+        Label pageSub = new Label("View and manage registered customers, shop owners, and delivery riders");
+        pageSub.setStyle("-fx-text-fill: #64748b; -fx-font-size: 12px;");
+        VBox headerBox = new VBox(3, pageHeading, pageSub);
 
-        Label pageSubHeading = new Label("Manage customer, merchant, and delivery partner platform accounts and access states");
-        pageSubHeading.setStyle("-fx-font-size: 11px; -fx-text-fill: #64748B;");
-
-        VBox pageHeader = new VBox(4, pageHeading, pageSubHeading);
-
-        //Search TextField
         TextField searchField = new TextField();
-        searchField.setPromptText("Search by user name or email...");
-        searchField.setPrefHeight(35);
-        searchField.setStyle("-fx-background-color: white; -fx-border-color: #DCE1EA; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-font-size: 12px;");
+        searchField.setPromptText("Search users by name, role, or email...");
+        searchField.setStyle("-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 14px; -fx-font-size: 12.5px;");
 
-        // Role filter Box
-        ComboBox<String> roleFilter = new ComboBox<>();
+        HBox tableHeader = new HBox(10,
+                createHeaderLbl("Name", 220),
+                createHeaderLbl("Role", 150),
+                createHeaderLbl("Email", 230),
+                createHeaderLbl("Phone", 150),
+                createHeaderLbl("Status", 120),
+                createHeaderLbl("Action", 120)
+        );
+        tableHeader.setAlignment(Pos.CENTER_LEFT);
+        tableHeader.setStyle("-fx-padding: 10px 16px; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0;");
 
-        roleFilter.getItems().addAll("All Roles", "Customer", "Owner", "Delivery", "Admin");
-        roleFilter.setValue("All Roles");
-        roleFilter.setPrefWidth(150);
-        roleFilter.setPrefHeight(35);
-        roleFilter.setStyle("-fx-background-color: white; -fx-border-color: #DCE1EA; -fx-font-size: 12px;");
+        VBox tableRows = new VBox();
 
+        Runnable[] refreshTable = new Runnable[1];
+        refreshTable[0] = () -> {
+            tableRows.getChildren().clear();
+            String q = searchField.getText() == null ? "" : searchField.getText().trim().toLowerCase();
+            int shown = 0;
 
-        //Serach functionality
-        HBox search = new HBox(10, searchField, roleFilter);
-        HBox.setHgrow(searchField, Priority.ALWAYS);
-        
-        //User Table
-        Label nameHeading = new Label("Name");
-        nameHeading.setStyle("-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #334155");
-        nameHeading.setPrefWidth(210);
+            for (int i = 0; i < AdminData.userList.size(); i++) {
+                AdminData.UserItem u = AdminData.userList.get(i);
+                if (q.isEmpty() || u.name.toLowerCase().contains(q) || u.role.toLowerCase().contains(q) || u.email.toLowerCase().contains(q)) {
+                    tableRows.getChildren().add(createUserRow(u, refreshTable[0]));
+                    shown++;
+                }
+            }
 
-        Label roleHeading=new Label("Role");
-        roleHeading.setStyle("-fx-font-size: 11px; -fx-text-fill: #334155;");
-        roleHeading.setPrefWidth(190);
+            if (shown == 0) {
+                Label emptyLbl = new Label("No users registered yet.");
+                emptyLbl.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-padding: 32px;");
+                tableRows.getChildren().add(emptyLbl);
+            }
+        };
 
-        Label contactHeading=new Label("Contact");
-        contactHeading.setStyle("-fx-font-size: 11px; -fx-text-fill: #334155;");
-        contactHeading.setPrefWidth(190);
+        searchField.textProperty().addListener((obs, o, n) -> refreshTable[0].run());
+        refreshTable[0].run();
 
-        Label createdHeading=new Label("Created");
-        createdHeading.setStyle("-fx-font-size: 11px; -fx-text-fill: #334155;");
-        createdHeading.setPrefWidth(190);
+        VBox tableCard = new VBox(tableHeader, tableRows);
+        tableCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px;");
 
-        Label statusHeading=new Label("Status");
-        statusHeading.setStyle("-fx-font-size: 11px; -fx-text-fill: #334155;");
-        statusHeading.setPrefWidth(170);
+        VBox mainContent = new VBox(18, headerBox, searchField, tableCard);
+        mainContent.setStyle("-fx-background-color: #f8fafc; -fx-padding: 24px;");
 
-        Label actionHeading=new Label("Account Actions");
-        actionHeading.setStyle("-fx-font-size: 11px; -fx-text-fill: #334155;");
-        actionHeading.setPrefWidth(230);
-        
-        HBox tableHeading = new HBox(nameHeading,roleHeading, contactHeading, createdHeading,statusHeading,actionHeading);
-        tableHeading.setPadding(new Insets(12,14, 12, 14));
-        tableHeading.setStyle("-fx-background-color: #F0F1F8");
-
-        //Sample Data
-        List<User> userList = new ArrayList<>();
-        userList.add(new User(
-            "Priya Sharma", 
-            "customer@gmail.com",
-            "Customer", 
-            "121738912748",
-            "15 Jan 2024",
-            "Active"
-        ));
-
-         userList.add(new User(
-            "Priya Sharma", 
-            "customer@gmail.com",
-            "Customer", 
-            "121738912748",
-            "15 Jan 2024",
-            "Suspend"
-        ));
-
-        //tableBody
-        VBox tableBody = new VBox();
-        for(User user:userList){
-            HBox userRow= createUserRow(user);
-            tableBody.getChildren().add(userRow);
-        }
-
-        //Main User Card
-        VBox userCard = new VBox(0, tableHeading, tableBody);
-        userCard.setStyle("-fx-background-color: white; -fx-background-radius: 16; -fx-border-color: #E1E5F0; -fx-border-radius: 16;");
-
-        //Main page container
-        VBox userPage = new VBox(15,pageHeader,search,userCard);
-        userPage.setPadding(new Insets(20));
-        userPage.setStyle("-fx-background-color: #F7F8FC;");
-
-        //Scroll support
-        ScrollPane scrollPane = new ScrollPane(userPage);
-        scrollPane.setFitToWidth(true);
-        scrollPane.setStyle("-fx-background-color: transparent; -fx-background: #F7F8FC;");
-
-
-        return scrollPane;
+        ScrollPane scroll = new ScrollPane(mainContent);
+        scroll.setFitToWidth(true);
+        scroll.setStyle("-fx-background-color: transparent; -fx-background: #f8fafc; -fx-border-color: transparent;");
+        return scroll;
     }
 
-    private HBox createUserRow(User user) {
-        //User name
-        Label name=new Label(user.getUserDetails());
-        name.setStyle("-fx-font-size:11px; -fx-font-weight: bold; -fx-text-fill: #111827; ");
-        name.setPrefWidth(210);
-
-        Label role = new Label(user.getRole());
-        role.setStyle("-fx-font-size: 11px; -fx-text-fill: #111827;");
-        role.setPrefWidth(190);
-
-        Label contact = new Label(user.getPhone());
-        contact.setStyle("-fx-font-size: 11px; -fx-text-fill: #111827;");
-        contact.setPrefWidth(190);
-
-        Label created = new Label(user.getCreated());
-        created.setStyle("-fx-font-size: 11px; -fx-text-fill: #111827;");
-        created.setPrefWidth(190);
-
-        Label status = new Label(user.getStatus());
-        if(user.getStatus().equalsIgnoreCase("Active")){
-            status.setStyle("-fx-background-color: #E6FFF5; -fx-text-fill: #008F68; -fx-border-color: #8EF0CC; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 4 9 4 9; -fx-font-size: 10px;");
-            status.setAlignment(Pos.CENTER);
-        } else{
-            status.setStyle("-fx-background-color: #FFF1F2; -fx-text-fill: #E11D48; -fx-border-color: #FECDD3; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 4 9 4 9; -fx-font-size: 10px;");
-            status.setAlignment(Pos.CENTER);
-        }   
-        
-        HBox statusBox = new HBox(status);
-        statusBox.setPrefWidth(170);
-        statusBox.setAlignment(Pos.CENTER_LEFT);
-
-        //Action Button
-        Button actionbtn= new Button();
-        if(user.getStatus().equalsIgnoreCase("ACTIVE")){
-            actionbtn.setText("Suspend Account");
-            actionbtn.setStyle("-fx-background-color: #FFF1F2; -fx-text-fill: #E11D48; -fx-border-color: #FECDD3; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 13 7 13; -fx-font-size: 10px; -fx-cursor: hand;");
-        } else {
-            actionbtn.setText("Reactivate Account");
-            actionbtn.setStyle("-fx-background-color: white; -fx-text-fill: #111827; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 13 7 13; -fx-font-size: 10px; -fx-cursor: hand;");
-        }
-    
-        HBox actionBox = new HBox(actionbtn);
-        actionBox.setPrefWidth(230);
-        actionBox.setAlignment(Pos.CENTER_LEFT);
-
-        HBox userRow= new HBox(name,role,contact,created,statusBox,actionBox);
-        userRow.setStyle("-fx-background-color:white; -fx-border-color: transparent transparent #E1E5F0 transparent; -fx-border-width: 0 0 1 0;");
-        userRow.setAlignment(Pos.CENTER_LEFT);        
-        userRow.setPadding(new Insets(12, 14, 12, 14));
-
-        return userRow;
+    private Label createHeaderLbl(String text, double width) {
+        Label lbl = new Label(text);
+        lbl.setPrefWidth(width);
+        lbl.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold;");
+        return lbl;
     }
 
+    private HBox createUserRow(AdminData.UserItem u, Runnable onUpdate) {
+        Label nameLbl = new Label(u.name);
+        nameLbl.setPrefWidth(220);
+        nameLbl.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 12.5px; -fx-font-weight: bold;");
 
-    // User class to store user information
-    public static class User {
+        Label roleLbl = new Label(u.role);
+        roleLbl.setPrefWidth(150);
+        roleLbl.setStyle("-fx-text-fill: #4f46e5; -fx-font-size: 12px; -fx-font-weight: bold;");
 
-        private String name;
-        private String email;
-        private String role;
-        private String phone;
-        private String created;
-        private String status;
+        Label emailLbl = new Label(u.email);
+        emailLbl.setPrefWidth(230);
+        emailLbl.setStyle("-fx-text-fill: #475569; -fx-font-size: 12px;");
 
-        public User(String name, String email, String role, String phone, String created, String status) {
+        Label phoneLbl = new Label(u.phone);
+        phoneLbl.setPrefWidth(150);
+        phoneLbl.setStyle("-fx-text-fill: #475569; -fx-font-size: 12px;");
 
-            this.name = name;
-            this.email = email;
-            this.role = role;
-            this.phone = phone;
-            this.created = created;
-            this.status = status;
-        }
+        Label statusLbl = new Label(u.status);
+        statusLbl.setPrefWidth(120);
+        statusLbl.setStyle(u.status.equals("Active")
+                ? "-fx-text-fill: #059669; -fx-font-size: 11.5px; -fx-font-weight: bold;"
+                : "-fx-text-fill: #dc2626; -fx-font-size: 11.5px; -fx-font-weight: bold;");
 
-        public String getUserDetails() {
-            return name + "\n" + email;
-        }
+        Button toggleBtn = new Button(u.status.equals("Active") ? "Block" : "Unblock");
+        toggleBtn.setStyle("-fx-background-color: #f8fafc; -fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4px 10px; -fx-background-radius: 6px; -fx-border-color: #e2e8f0; -fx-border-radius: 6px; -fx-cursor: hand;");
+        toggleBtn.setOnAction(e -> {
+            u.status = u.status.equals("Active") ? "Blocked" : "Active";
+            onUpdate.run();
+        });
 
-        public String getRole() {
-            return role;
-        }
-
-        public String getPhone() {
-            return phone;
-        }
-
-        public String getCreated() {
-            return created;
-        }
-
-        public String getStatus() {
-            return status;
-        }
-
+        HBox row = new HBox(10, nameLbl, roleLbl, emailLbl, phoneLbl, statusLbl, toggleBtn);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.setStyle("-fx-padding: 12px 16px; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0; -fx-background-color: #ffffff;");
+        return row;
     }
 }

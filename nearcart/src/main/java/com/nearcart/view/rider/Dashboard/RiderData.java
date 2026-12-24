@@ -15,9 +15,9 @@ public class RiderData {
     public static boolean isDarkMode = false;
 
     // Earnings & stats
-    public static int todayEarnings = 840;
-    public static int walletBalance = 2450;
-    public static int completedToday = 9;
+    public static int todayEarnings = 0;
+    public static int walletBalance = 0;
+    public static int completedToday = 0;
     public static int dailyTarget = 12;
 
     // Simple DeliveryTask class
@@ -80,43 +80,6 @@ public class RiderData {
 
     public static ArrayList<DeliveryTask> taskList = new ArrayList<>();
     public static ArrayList<PayoutRecord> payoutList = new ArrayList<>();
-
-    static {
-        taskList.add(new DeliveryTask(
-                "TSK-101", "#ORD-2406-008",
-                "Pune Daily Mart", "Shop 14, Baner Road, Pune",
-                "Sneha Kulkarni", "Flat 402, Balewadi High St", "+91 98230 11223",
-                "2.4 km", 65, "2x Amul Taaza Milk, 1x Brown Bread", "Available", "2 mins ago"
-        ));
-        taskList.add(new DeliveryTask(
-                "TSK-102", "#ORD-2406-009",
-                "Fresh Basket Supermart", "Near Jupiter Hospital, Baner",
-                "Amit Deshmukh", "B-12, Sus Road, Pashan", "+91 97654 22110",
-                "3.1 km", 80, "1x Aashirvaad Atta 5kg, 2x Tata Salt", "Available", "5 mins ago"
-        ));
-        taskList.add(new DeliveryTask(
-                "TSK-103", "#ORD-2406-005",
-                "Pune Daily Mart", "Shop 14, Baner Road, Pune",
-                "Rohan Joshi", "Baner Pashan Link Rd, Flat 105", "+91 97654 88990",
-                "1.8 km", 55, "3x Maggi Noodles, 1x Tata Tea Gold", "On the Way", "11 mins ago"
-        ));
-        taskList.add(new DeliveryTask(
-                "TSK-104", "#ORD-2406-001",
-                "Aundh Dairy Hub", "DP Road, Aundh, Pune",
-                "Rahul Sharma", "Lane 3, Baner Road", "+91 98112 77889",
-                "2.0 km", 60, "2x Amul Paneer, 1x Butter 500g", "Delivered", "1 hr ago"
-        ));
-        taskList.add(new DeliveryTask(
-                "TSK-105", "#ORD-2405-998",
-                "Wellness Pharmacy", "Main Chowk, Balewadi",
-                "Priya K.", "Park Grandeur, Balewadi", "+91 98901 33445",
-                "1.5 km", 50, "2x First Aid & Essentials", "Delivered", "2 hrs ago"
-        ));
-
-        payoutList.add(new PayoutRecord("#RPY-4410", "08 Dec - 14 Dec 2026", "58 trips", "₹3,480", "+₹620", "₹4,100", "PAID"));
-        payoutList.add(new PayoutRecord("#RPY-4302", "01 Dec - 07 Dec 2026", "52 trips", "₹3,120", "+₹480", "₹3,600", "PAID"));
-        payoutList.add(new PayoutRecord("#RPY-4195", "24 Nov - 30 Nov 2026", "64 trips", "₹3,840", "+₹750", "₹4,590", "PAID"));
-    }
 
     public static int getAvailableCount() {
         int count = 0;

@@ -3,7 +3,6 @@ package com.nearcart.view.rider;
 
 import com.nearcart.view.SplashPage;
 import com.nearcart.view.admin.AdminLoginPage;
-
 import com.nearcart.view.shopOwner.ShopSignUpPage;
 import com.nearcart.view.user.UserSignUpPage;
 
@@ -281,9 +280,19 @@ public class RiderSignUpPage {
         VBox formGroup = new VBox(10,nameBox, emailBox,mobileBox, passBox,passComBox, optionsRow);
 
         // Buttons
-        Button submitBtn = new Button("Sign In to Customer →");
+        Button submitBtn = new Button("Create Rider Account →");
         submitBtn.setMaxWidth(Double.MAX_VALUE);
         submitBtn.setStyle("-fx-background-color: linear-gradient(to right, #4f46e5, #6366f1); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 10px; -fx-padding: 10px 0; -fx-cursor: hand; -fx-font-family: System;");
+        submitBtn.setOnAction(e -> {
+            Runnable obj = new Runnable() {
+                @Override
+                public void run() {
+                    SplashPage.primaryStage.setScene(riderSignScene);
+                }
+            };
+            RiderSidebarNavber riderShell = new RiderSidebarNavber();
+            SplashPage.primaryStage.setScene(riderShell.getRiderShellScene(obj));
+        });
 
         // Role Selection
         Label roleLabel = new Label("SELECT YOUR ROLE / PORTAL");

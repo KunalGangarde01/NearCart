@@ -4,6 +4,7 @@ import com.nearcart.view.SplashPage;
 import com.nearcart.view.admin.AdminLoginPage;
 import com.nearcart.view.rider.RiderLoginPage;
 import com.nearcart.view.shopOwner.ShopLoginPage;
+import com.nearcart.view.user.Dashboard.UserDashboard;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -28,7 +29,7 @@ public class UserLoginPage {
         Label CartIcon = new Label("🛒");
         StackPane brandIcon = new StackPane(CartIcon);
         brandIcon.setPrefSize(36, 36);
-        brandIcon.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px;");
+        brandIcon.setStyle("-fx-background-color: #dcfce7; -fx-background-radius: 10px; -fx-border-color: #bbf7d0; -fx-border-radius: 10px;");
 
         Label brandTitle = new Label("NearCart");
         brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -147,9 +148,7 @@ public class UserLoginPage {
 
         //LeftSide VBox
         VBox LeftSide = new VBox(35, brandRow, headline, description, featureList, metricsRow, leftFooter);
-        LeftSide.setStyle("-fx-background-color: linear-gradient(to bottom right, #dbf4e9, #f7fbf9 45%, #e9edfa 100%); -fx-padding: 32px 40px;");
-        LeftSide.setPrefWidth(780);
-        HBox.setHgrow(LeftSide, Priority.ALWAYS);
+        LeftSide.setStyle("-fx-background-color: linear-gradient(to bottom right, #d1fae5, #f0fdf4 48%, #eef2ff 100%); -fx-padding: 32px 40px;-fx-min-width: 800px; -fx-pref-width: 800px; -fx-max-width: 800px;");
 
 
 
@@ -171,7 +170,7 @@ public class UserLoginPage {
         
         Button signInTab = new Button("Sign In");
         signInTab.setMaxWidth(Double.MAX_VALUE);
-        signInTab.setStyle("-fx-border-width:0.5px;-fx-border-radius:16px;-fx-border-color:gray;-fx-background-color: #ffffff; -fx-background-radius: 16px; -fx-text-fill: #0f172a; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 6px 0; -fx-font-family: System;");
+        signInTab.setStyle("-fx-border-width:1px;-fx-border-radius:16px;-fx-border-color:#bbf7d0;-fx-background-color: #ffffff; -fx-background-radius: 16px; -fx-text-fill: #15803d; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 6px 0; -fx-font-family: System;");
         HBox.setHgrow(signInTab, Priority.ALWAYS);
 
         Button createTab = new Button("Create Account");
@@ -223,7 +222,6 @@ public class UserLoginPage {
         Label lockIcon = new Label("🔒");
         lockIcon.setStyle("-fx-text-fill: #94a3b8;");
         PasswordField passField = new PasswordField();
-        passField.setText("password123");
         passField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
         HBox.setHgrow(passField, Priority.ALWAYS);
         Label eyeIcon = new Label("👁");
@@ -238,7 +236,7 @@ public class UserLoginPage {
         rememberMe.setStyle("-fx-text-fill: #475569; -fx-font-size: 11.5px; -fx-font-family: System;");
 
         Hyperlink forgotPass = new Hyperlink("Forgot password?");
-        forgotPass.setStyle("-fx-text-fill: #6366f1; -fx-border-color: transparent; -fx-font-size: 11.5px; -fx-font-family: System;");
+        forgotPass.setStyle("-fx-text-fill: #15803d; -fx-border-color: transparent; -fx-font-size: 11.5px; -fx-font-family: System;");
 
         BorderPane optionsRow = new BorderPane();
         optionsRow.setLeft(rememberMe);
@@ -249,7 +247,25 @@ public class UserLoginPage {
         // Buttons
         Button submitBtn = new Button("Sign In to Customer →");
         submitBtn.setMaxWidth(Double.MAX_VALUE);
-        submitBtn.setStyle("-fx-background-color: linear-gradient(to right, #4f46e5, #6366f1); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 10px; -fx-padding: 10px 0; -fx-cursor: hand; -fx-font-family: System;");
+        submitBtn.setStyle("-fx-background-color: linear-gradient(to right, #16a34a, #059669); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 10px; -fx-padding: 12px 0; -fx-cursor: hand; -fx-font-family: System; -fx-effect: dropshadow(gaussian, rgba(5, 150, 105, 0.22), 10, 0, 0, 3);");
+
+        Label loginMessage = new Label();
+        loginMessage.setStyle("-fx-text-fill: #dc2626; -fx-font-size: 11px; -fx-font-family: System;");
+        submitBtn.setOnAction(e -> {
+            String email = emailField.getText().trim();
+            String password = passField.getText();
+
+            if (email.isEmpty() || password.isEmpty()) {
+                loginMessage.setText("Enter your email address and password.");
+            } else if (!email.contains("@")) {
+                loginMessage.setText("Enter a valid email address.");
+            } else {
+                loginMessage.setText("");
+                UserDashboard dashboard = new UserDashboard();
+                SplashPage.primaryStage.setScene(dashboard.getDashboardScene(email, () ->
+                        SplashPage.primaryStage.setScene(userlogScene)));
+            }
+        });
 
         // Role Selection
         Label roleLabel = new Label("SELECT YOUR ROLE / PORTAL");
@@ -343,20 +359,18 @@ public class UserLoginPage {
         bottomBar.setRight(supportLabel);
 
         
-        VBox formVBox = new VBox(40, toggleBar, formHeaderBox, formGroup, submitBtn, roleSection, bottomBar);
-        formVBox.setStyle("-fx-background-color: #ffffff; -fx-padding:30px 50px 0px 50px");
+        VBox formVBox = new VBox(30, toggleBar, formHeaderBox, formGroup, submitBtn, loginMessage, roleSection, bottomBar);
+        formVBox.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 18px; -fx-padding:30px 36px; -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 20, 0, 0, 5);");
 
         VBox RightSide = new VBox(14, navBar,formVBox );
-        RightSide.setStyle("-fx-background-color: #ffffff; -fx-padding: 28px 44px;");
-        RightSide.setPrefWidth(680);
-        HBox.setHgrow(RightSide, Priority.ALWAYS);
+        RightSide.setStyle("-fx-background-color: #f8fafc; -fx-padding: 28px 36px;-fx-min-width: 700px; -fx-pref-width: 700px; -fx-max-width: 700px;");
 
 
 
         HBox root = new HBox(LeftSide, RightSide);
         root.setStyle("-fx-box-border: transparent; -fx-background-color: transparent;");
 
-        Scene UserLoginScene = new Scene(root, SplashPage.screenWidth, SplashPage.screenHeight);
+        Scene UserLoginScene = new Scene(root, 1550, 850);
         userlogScene = UserLoginScene;
         return UserLoginScene;
     }

@@ -1,230 +1,133 @@
 package com.nearcart.view.admin.Dashboard;
 
+import com.nearcart.view.SplashPage;
+import javafx.animation.FadeTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
 public class AdminSideNavBar {
 
-    //Selected Button Style
-    String activeStyle = "-fx-background-color: #f0edff; -fx-text-fill: #7c3aed; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8px 10px; -fx-background-radius: 8px; -fx-border-color: transparent transparent transparent #7c3aed; -fx-border-width: 0 0 0 3px;";
+    BorderPane root = new BorderPane();
 
-    //Normal Button Style
-    String inactiveStyle = "-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-size: 14px; -fx-padding: 8px 13px; -fx-background-radius: 8px;";
-    
-    public Scene getSideBar(Runnable Obj){
+    // Simple static hooks for cross-page navigation and header refresh
+    public static Runnable goDashboard;
+    public static Runnable goApprovals;
+    public static Runnable goCatalog;
+    public static Runnable goDisputes;
+    public static Runnable refreshSidebar;
 
-        //Near Cart Logo
-        Label logo = new Label("⚡");
-        logo.setAlignment(Pos.CENTER);
-        logo.setPrefSize(30, 30);
-        logo.setStyle("-fx-background-color: white; -fx-background-radius: 20px; -fx-border-color: #e2e8f0; -fx-border-radius: 20px; -fx-font-size: 17px;");
-        
-        //Brand Name
-        Label brandName = new Label("NearCart");
-        brandName.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a;");
+    private final String activeStyle = "-fx-background-color: #eef2ff; -fx-background-radius: 8px; -fx-text-fill: #4f46e5; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-padding: 8px 12px; -fx-cursor: hand; -fx-font-family: System;";
+    private final String inactiveStyle = "-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-size: 12.5px; -fx-padding: 8px 12px; -fx-cursor: hand; -fx-font-family: System;";
 
-        Label brandSub = new Label("ADMIN PORTAL");
-        brandSub.setStyle("-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #7c3aed;");
+    public Scene getSideBar(Runnable backToSplash) {
 
-        VBox brandDetails = new VBox(1, brandName, brandSub);
+        // 1. TOP NAVBAR
+        Label title = new Label("NearCart Admin Management");
+        title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
 
-        //logo and Brand name
-        HBox brandLeft = new HBox(9, logo, brandDetails);
-        brandLeft.setAlignment(Pos.CENTER_LEFT);
+        Label locationBadge = new Label(AdminData.cityHub);
+        locationBadge.setStyle("-fx-background-color: #f1f5f9; -fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4px 10px; -fx-background-radius: 20px; -fx-font-family: System;");
 
-        //Active Badge
-        Label activeBadge = new Label("• Active");
-        activeBadge.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #059669; -fx-font-size: 9px; -fx-padding: 4px 8px; -fx-background-radius: 15px; -fx-border-color: #a7f3d0; -fx-border-radius: 15px;");
+        HBox leftNav = new HBox(12, title, locationBadge);
+        leftNav.setAlignment(Pos.CENTER_LEFT);
 
-        BorderPane brandRow = new BorderPane();
-        brandRow.setLeft(brandLeft);
-        brandRow.setRight(activeBadge);
+        Label telemetryBadge = new Label(AdminData.maintenanceMode ? "⚠ Maintenance Mode" : "⚡ Telemetry Active");
+        telemetryBadge.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #059669; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-padding: 5px 12px; -fx-background-radius: 20px; -fx-border-color: #a7f3d0; -fx-border-radius: 20px; -fx-font-family: System;");
 
-        //Health Card
-        Label healthIcon = new Label("⬡");
-        healthIcon.setStyle("-fx-text-fill: #10b981; -fx-font-size: 16px;");
-
-        // Give the icon a white circular background
-        StackPane healthIconBox = new StackPane(healthIcon);
-        healthIconBox.setPrefSize(25, 25);
-        healthIconBox.setStyle("-fx-background-color: white; -fx-background-radius: 20px;");
-
-        Label healthTitle = new Label("SYSTEM HEALTH");
-        healthTitle.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 12px; -fx-font-weight: bold;");
-
-        Label uptime = new Label("Pune Hub · 99.9% Uptime");
-        uptime.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 10px; -fx-font-weight: bold;");
-
-        //Place both labels vertically
-        VBox healthDetails = new VBox(2, healthTitle, uptime);
-        healthDetails.setAlignment(Pos.CENTER_LEFT);
-
-        //Combine
-        HBox healthContent = new HBox(7, healthIconBox, healthDetails);
-        healthContent.setAlignment(Pos.CENTER_LEFT);
-
-        VBox healthCard = new VBox(healthContent);
-        healthCard.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 14px; -fx-border-color: #e2e8f0; -fx-border-radius: 14px; -fx-padding: 9px 8px;");
-
-        //--------------------TOP NAVIGATION Bar----------------------
-
-        // Admin Title
-        Label adminTitle = new Label("NearCart Admin Management");
-        adminTitle.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a;");
-
-        //Location Badge
-        Label location = new Label("Pune City Operations");
-        location.setStyle("-fx-background-color: #f1f5f9; -fx-text-fill: #64748b; -fx-font-size: 10px; -fx-padding: 4px 8px; -fx-background-radius: 15px;");
-
-        //Combine title and location
-        HBox navLeft = new HBox(10, adminTitle, location);
-        navLeft.setAlignment(Pos.CENTER_LEFT);
-
-        //Telemetry Badge
-        Label telemetry = new Label("⚡ Telemetry Active");
-        telemetry.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #059669; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 5px 10px; -fx-background-radius: 15px; -fx-border-color: #a7f3d0; -fx-border-radius: 15px;");
-
-        //Notification
-        Label notification = new Label("♧ 1");
-        notification.setStyle("-fx-background-color: #f8fafc; -fx-text-fill: #e11d48; -fx-font-size: 12px; -fx-padding: 5px 10px; -fx-background-radius: 15px; -fx-border-color: #e2e8f0; -fx-border-radius: 15px;");
-
-        //Dark Mode Button
-        Button darkBtn = new Button("☾");
-        darkBtn.setStyle("-fx-background-color: white; -fx-text-fill: #475569; -fx-font-size: 14px; -fx-background-radius: 20px; -fx-border-color: #e2e8f0; -fx-border-radius: 20px; -fx-cursor: hand;");
-
-        //Combine right-side items
-        HBox navRight = new HBox(10, telemetry, notification, darkBtn);
-        navRight.setAlignment(Pos.CENTER_RIGHT);
-
-        //Complete Top Navbar
-        BorderPane navBar = new BorderPane();
-        navBar.setLeft(navLeft);
-        navBar.setRight(navRight);
-        navBar.setStyle("-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 20px;"); 
-
-        
-        //-----------Navigation Menu-------------------
-        //Dashboard Button
-        Button btnDashboard = new Button("▦   Dashboard");
-        btnDashboard.setMaxWidth(Double.MAX_VALUE);
-        btnDashboard.setAlignment(Pos.CENTER_LEFT);
-        btnDashboard.setStyle("-fx-background-color: #f0edff; -fx-text-fill: #7c3aed; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 8px 10px; -fx-background-radius: 8px; -fx-border-color: transparent transparent transparent #7c3aed; -fx-border-width: 0 0 0 3px;");
-
-        //Approvals Button
-        Button btnApprovals = new Button("☑   Approvals");
-        btnApprovals.setMaxWidth(Double.MAX_VALUE);
-        btnApprovals.setAlignment(Pos.CENTER_LEFT);
-        btnApprovals.setStyle("-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-size: 14px; -fx-padding: 8px 13px; -fx-background-radius: 8px;");
-
-        //Users Button
-        Button btnUsers = new Button("♙   Users");
-        btnUsers.setMaxWidth(Double.MAX_VALUE);
-        btnUsers.setAlignment(Pos.CENTER_LEFT);
-        btnUsers.setStyle("-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-size: 14px; -fx-padding: 8px 13px; -fx-background-radius: 8px;");
-
-        //Orders Button
-        Button btnOrders = new Button("▣   Orders");
-        btnOrders.setMaxWidth(Double.MAX_VALUE);
-        btnOrders.setAlignment(Pos.CENTER_LEFT);
-        btnOrders.setStyle("-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-size: 14px; -fx-padding: 8px 13px; -fx-background-radius: 8px;");
-
-        //Disputes Button
-        Button btnDisputes = new Button("⚠   Disputes");
-        btnDisputes.setMaxWidth(Double.MAX_VALUE);
-        btnDisputes.setAlignment(Pos.CENTER_LEFT);
-        btnDisputes.setStyle("-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-size: 14px; -fx-padding: 8px 13px; -fx-background-radius: 8px;");
-
-        //Settings Button
-        Button btnSettings = new Button("⚙   Settings");
-        btnSettings.setMaxWidth(Double.MAX_VALUE);
-        btnSettings.setAlignment(Pos.CENTER_LEFT);
-        btnSettings.setStyle("-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-size: 14px; -fx-padding: 8px 13px; -fx-background-radius: 8px;");
-
-        //Combine all buttons vertically
-        VBox navMenu = new VBox(2, btnDashboard, btnApprovals, btnUsers, btnOrders, btnDisputes,btnSettings);
-
-
-        //----------------ADMIN PROFILE SECTION--------------------      
-
-        //Admin Profile Icon
-        Label adminIcon = new Label("A");
-        adminIcon.setAlignment(Pos.CENTER);
-        adminIcon.setPrefSize(30, 30);
-        adminIcon.setStyle("-fx-background-color: #7c3aed; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 20px;");
-
-        //Admin Name
-        Label adminName = new Label("Admin User");
-        adminName.setStyle("-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #0f172a;");
-
-        //Admin Role
-        Label adminRole = new Label("Admin");
-        adminRole.setStyle("-fx-font-size: 9px; -fx-text-fill: #94a3b8;");
-
-        //Combine Name and Role
-        VBox adminDetails = new VBox(1, adminName, adminRole);
-        adminDetails.setAlignment(Pos.CENTER_LEFT);
-
-        //Logout Button
-        Button logoutBtn = new Button("⇥");
-        logoutBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-font-size: 15px; -fx-cursor: hand;");
-
-        //Logout Action
-        logoutBtn.setOnAction(e -> {
-            Obj.run();
+        int alertCount = AdminData.getPendingApprovalsCount() + AdminData.getOpenDisputesCount();
+        Label bellIcon = new Label("🔔 " + alertCount);
+        bellIcon.setStyle("-fx-background-color: #f8fafc; -fx-text-fill: #ef4444; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-padding: 5px 10px; -fx-background-radius: 20px; -fx-border-color: #e2e8f0; -fx-border-radius: 20px; -fx-cursor: hand;");
+        bellIcon.setOnMouseClicked(e -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Admin Notifications");
+            alert.setHeaderText("Platform Alerts");
+            alert.setContentText(
+                "• Pending KYC approvals: " + AdminData.getPendingApprovalsCount() + "\n" +
+                "• Open disputes: " + AdminData.getOpenDisputesCount() + "\n" +
+                "• Master catalog items: " + AdminData.masterCatalogList.size()
+            );
+            alert.showAndWait();
         });
 
-        //Combine Profile Details
-        HBox profileLeft = new HBox(8, adminIcon, adminDetails);
-        profileLeft.setAlignment(Pos.CENTER_LEFT);
+        Button themeBtn = new Button("🌙");
+        themeBtn.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 15px; -fx-border-color: #e2e8f0; -fx-border-radius: 15px; -fx-padding: 4px 8px; -fx-cursor: hand;");
 
-        //Complete Profile Card
-        BorderPane profileCard = new BorderPane();
-        profileCard.setLeft(profileLeft);
-        profileCard.setRight(logoutBtn);
-        profileCard.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 12px; -fx-border-color: #e2e8f0; -fx-border-radius: 12px; -fx-padding: 8px;");
+        HBox rightNav = new HBox(10, telemetryBadge, bellIcon, themeBtn);
+        rightNav.setAlignment(Pos.CENTER_RIGHT);
 
+        BorderPane navBar = new BorderPane();
+        navBar.setLeft(leftNav);
+        navBar.setRight(rightNav);
+        navBar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
 
+        // 2. LEFT SIDEBAR
+        Label brandTitle = new Label("NearCart");
+        brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
+        Label brandSub = new Label("ADMIN PORTAL");
+        brandSub.setStyle("-fx-text-fill: #6366f1; -fx-font-size: 9px; -fx-font-weight: bold; -fx-font-family: System;");
+        VBox brandMeta = new VBox(1, brandTitle, brandSub);
 
-        //-----------------------SIDEBAR FOOTER------------
-        //Dark Mode Label
-        Label darkMode = new Label("☾  Dark");
-        darkMode.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10px;");
+        Label activeBadge = new Label("● Active");
+        activeBadge.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #10b981; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3px 8px; -fx-background-radius: 12px; -fx-font-family: System;");
 
-        //Version Label
-        Label version = new Label("v2.4 Desktop");
-        version.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 9px;");
+        BorderPane logoRow = new BorderPane();
+        logoRow.setLeft(brandMeta);
+        logoRow.setRight(activeBadge);
 
-        //Combine Footer Items
-        HBox footer = new HBox(darkMode, version);
-        footer.setAlignment(Pos.CENTER_LEFT);
+        Label healthTitle = new Label("SYSTEM HEALTH");
+        healthTitle.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 9px; -fx-font-weight: bold; -fx-font-family: System;");
+        Label uptimeLbl = new Label("Pune Hub • 99.9% Uptime");
+        uptimeLbl.setStyle("-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
+        VBox healthCard = new VBox(2, healthTitle, uptimeLbl);
+        healthCard.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px;");
 
-        //Push Version to Right
-        BorderPane footerRow = new BorderPane();
-        footerRow.setLeft(darkMode);
-        footerRow.setRight(version);
+        Button btnDashboard = new Button("⊞  Dashboard");
+        btnDashboard.setMaxWidth(Double.MAX_VALUE);
+        btnDashboard.setAlignment(Pos.CENTER_LEFT);
+        btnDashboard.setStyle(activeStyle);
 
-        Region emptySpace = new Region();
+        Button btnCatalog = new Button("📦  Item Catalog");
+        btnCatalog.setMaxWidth(Double.MAX_VALUE);
+        btnCatalog.setAlignment(Pos.CENTER_LEFT);
+        btnCatalog.setStyle(inactiveStyle);
 
-        //Allow Empty Space to Grow
-        VBox.setVgrow(emptySpace, Priority.ALWAYS);
+        Button btnApprovals = new Button("☑  Approvals");
+        btnApprovals.setMaxWidth(Double.MAX_VALUE);
+        btnApprovals.setAlignment(Pos.CENTER_LEFT);
+        btnApprovals.setStyle(inactiveStyle);
 
-        VBox sidebar = new VBox(14, brandRow,healthCard,navMenu,emptySpace, profileCard, footerRow);
-        sidebar.setStyle("-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 0 1px 0 0; -fx-padding: 14px 10px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
-         
-        BorderPane mainContent = new BorderPane();
-        //----------------------- BUTTON ACTION--------------------
-        //Dashboard button action
+        Button btnUsers = new Button("👥  Users");
+        btnUsers.setMaxWidth(Double.MAX_VALUE);
+        btnUsers.setAlignment(Pos.CENTER_LEFT);
+        btnUsers.setStyle(inactiveStyle);
+
+        Button btnOrders = new Button("📄  Orders");
+        btnOrders.setMaxWidth(Double.MAX_VALUE);
+        btnOrders.setAlignment(Pos.CENTER_LEFT);
+        btnOrders.setStyle(inactiveStyle);
+
+        Button btnDisputes = new Button("⚠  Disputes");
+        btnDisputes.setMaxWidth(Double.MAX_VALUE);
+        btnDisputes.setAlignment(Pos.CENTER_LEFT);
+        btnDisputes.setStyle(inactiveStyle);
+
+        Button btnSettings = new Button("⚙  Settings");
+        btnSettings.setMaxWidth(Double.MAX_VALUE);
+        btnSettings.setAlignment(Pos.CENTER_LEFT);
+        btnSettings.setStyle(inactiveStyle);
+
         btnDashboard.setOnAction(e -> {
-
             btnDashboard.setStyle(activeStyle);
+            btnCatalog.setStyle(inactiveStyle);
             btnApprovals.setStyle(inactiveStyle);
             btnUsers.setStyle(inactiveStyle);
             btnOrders.setStyle(inactiveStyle);
@@ -232,13 +135,25 @@ public class AdminSideNavBar {
             btnSettings.setStyle(inactiveStyle);
 
             AdminDashboard dashboard = new AdminDashboard();
-            mainContent.setCenter(dashboard.getAdminDashboardView());
+            root.setCenter(dashboard.getAdminDashboardView());
         });
 
-        //approval button action
-        btnApprovals.setOnAction(e -> {
-
+        btnCatalog.setOnAction(e -> {
             btnDashboard.setStyle(inactiveStyle);
+            btnCatalog.setStyle(activeStyle);
+            btnApprovals.setStyle(inactiveStyle);
+            btnUsers.setStyle(inactiveStyle);
+            btnOrders.setStyle(inactiveStyle);
+            btnDisputes.setStyle(inactiveStyle);
+            btnSettings.setStyle(inactiveStyle);
+
+            AdminCategories catalog = new AdminCategories();
+            root.setCenter(catalog.getCategoriesView());
+        });
+
+        btnApprovals.setOnAction(e -> {
+            btnDashboard.setStyle(inactiveStyle);
+            btnCatalog.setStyle(inactiveStyle);
             btnApprovals.setStyle(activeStyle);
             btnUsers.setStyle(inactiveStyle);
             btnOrders.setStyle(inactiveStyle);
@@ -246,27 +161,25 @@ public class AdminSideNavBar {
             btnSettings.setStyle(inactiveStyle);
 
             AdminApproval approval = new AdminApproval();
-            mainContent.setCenter(approval.getApprovalView());
+            root.setCenter(approval.getApprovalView());
         });
 
-        //user button action
         btnUsers.setOnAction(e -> {
-
             btnDashboard.setStyle(inactiveStyle);
+            btnCatalog.setStyle(inactiveStyle);
             btnApprovals.setStyle(inactiveStyle);
-            btnUsers.setStyle(activeStyle);            
+            btnUsers.setStyle(activeStyle);
             btnOrders.setStyle(inactiveStyle);
             btnDisputes.setStyle(inactiveStyle);
             btnSettings.setStyle(inactiveStyle);
 
             UsersPage users = new UsersPage();
-            mainContent.setCenter(users.getUserPageView());
+            root.setCenter(users.getUserPageView());
         });
 
-        //orders button action
         btnOrders.setOnAction(e -> {
-
             btnDashboard.setStyle(inactiveStyle);
+            btnCatalog.setStyle(inactiveStyle);
             btnApprovals.setStyle(inactiveStyle);
             btnUsers.setStyle(inactiveStyle);
             btnOrders.setStyle(activeStyle);
@@ -274,27 +187,25 @@ public class AdminSideNavBar {
             btnSettings.setStyle(inactiveStyle);
 
             AdminOrder orders = new AdminOrder();
-            mainContent.setCenter(orders.getAdminOrderView());
+            root.setCenter(orders.getAdminOrderView());
         });
 
-        //Disputes button action
         btnDisputes.setOnAction(e -> {
-
             btnDashboard.setStyle(inactiveStyle);
+            btnCatalog.setStyle(inactiveStyle);
             btnApprovals.setStyle(inactiveStyle);
             btnUsers.setStyle(inactiveStyle);
             btnOrders.setStyle(inactiveStyle);
             btnDisputes.setStyle(activeStyle);
             btnSettings.setStyle(inactiveStyle);
-    
+
             AdminDispute disputes = new AdminDispute();
-            mainContent.setCenter(disputes.getDisputeView());
+            root.setCenter(disputes.getDisputeView());
         });
 
-        // SETTINGS BUTTON ACTION
         btnSettings.setOnAction(e -> {
-
             btnDashboard.setStyle(inactiveStyle);
+            btnCatalog.setStyle(inactiveStyle);
             btnApprovals.setStyle(inactiveStyle);
             btnUsers.setStyle(inactiveStyle);
             btnOrders.setStyle(inactiveStyle);
@@ -302,20 +213,103 @@ public class AdminSideNavBar {
             btnSettings.setStyle(activeStyle);
 
             AdminSetting settings = new AdminSetting();
-            mainContent.setCenter(settings.getSettingView());
+            root.setCenter(settings.getSettingView());
         });
 
-        BorderPane root = new BorderPane(); 
-        root.setLeft(sidebar);
-        mainContent.setTop(navBar);
+        VBox navMenu = new VBox(6, btnDashboard, btnCatalog, btnApprovals, btnUsers, btnOrders, btnDisputes, btnSettings);
 
-        // Display Existing Admin Dashboard in Center
+        StackPane menuSpacer = new StackPane();
+        VBox.setVgrow(menuSpacer, Priority.ALWAYS);
+
+        Label avatar = new Label("A");
+        avatar.setStyle("-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;");
+        StackPane avatarBox = new StackPane(avatar);
+        avatarBox.setPrefSize(32, 32);
+        avatarBox.setStyle("-fx-background-color: #6366f1; -fx-background-radius: 16px;");
+
+        Label uName = new Label(AdminData.adminName);
+        uName.setStyle("-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
+        Label uRole = new Label("Super Admin");
+        uRole.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 10px; -fx-font-family: System;");
+        VBox uMeta = new VBox(1, uName, uRole);
+
+        HBox userLeft = new HBox(8, avatarBox, uMeta);
+        userLeft.setAlignment(Pos.CENTER_LEFT);
+
+        Button logoutBtn = new Button("↳");
+        logoutBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-font-size: 14px; -fx-cursor: hand;");
+        logoutBtn.setOnAction(e -> {
+            if (backToSplash != null) backToSplash.run();
+        });
+
+        BorderPane profileCard = new BorderPane();
+        profileCard.setLeft(userLeft);
+        profileCard.setRight(logoutBtn);
+        profileCard.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
+
+        Label darkLabel = new Label("☾ Light");
+        darkLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-family: System;");
+        Label versionLabel = new Label("v2.4 Admin");
+        versionLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-family: System;");
+
+        BorderPane footerRow = new BorderPane();
+        footerRow.setLeft(darkLabel);
+        footerRow.setRight(versionLabel);
+
+        VBox sidebar = new VBox(16, logoRow, healthCard, navMenu, menuSpacer, profileCard, footerRow);
+        sidebar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 1px 0 0; -fx-padding: 20px 14px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
+
+        themeBtn.setOnAction(e -> {
+            AdminData.isDarkMode = !AdminData.isDarkMode;
+            if (AdminData.isDarkMode) {
+                navBar.setStyle("-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
+                sidebar.setStyle("-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 0 1px 0 0; -fx-padding: 20px 14px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
+                title.setStyle("-fx-text-fill: #f8fafc; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
+                brandTitle.setStyle("-fx-text-fill: #f8fafc; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
+                themeBtn.setText("☀");
+                darkLabel.setText("☀ Dark");
+            } else {
+                navBar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
+                sidebar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 1px 0 0; -fx-padding: 20px 14px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
+                title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
+                brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
+                themeBtn.setText("🌙");
+                darkLabel.setText("☾ Light");
+            }
+        });
+
+        goDashboard = () -> btnDashboard.fire();
+        goCatalog = () -> btnCatalog.fire();
+        goApprovals = () -> btnApprovals.fire();
+        goDisputes = () -> btnDisputes.fire();
+        refreshSidebar = () -> {
+            locationBadge.setText(AdminData.cityHub);
+            int totalAlerts = AdminData.getPendingApprovalsCount() + AdminData.getOpenDisputesCount();
+            bellIcon.setText("🔔 " + totalAlerts);
+            if (AdminData.maintenanceMode) {
+                telemetryBadge.setText("⚠ Maintenance Mode");
+                telemetryBadge.setStyle("-fx-background-color: #fffbeb; -fx-text-fill: #d97706; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-padding: 5px 12px; -fx-background-radius: 20px; -fx-border-color: #fde68a; -fx-border-radius: 20px; -fx-font-family: System;");
+            } else {
+                telemetryBadge.setText("⚡ Telemetry Active");
+                telemetryBadge.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #059669; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-padding: 5px 12px; -fx-background-radius: 20px; -fx-border-color: #a7f3d0; -fx-border-radius: 20px; -fx-font-family: System;");
+            }
+        };
+
+        // Smooth fade when switching tabs
+        root.centerProperty().addListener((obs, oldNode, newNode) -> {
+            if (newNode != null) {
+                FadeTransition fade = new FadeTransition(Duration.millis(180), newNode);
+                fade.setFromValue(0.4);
+                fade.setToValue(1.0);
+                fade.play();
+            }
+        });
+
         AdminDashboard dashboard = new AdminDashboard();
-        mainContent.setCenter(dashboard.getAdminDashboardView());
-        root.setCenter(mainContent);
-   
-        return  new Scene(root, 1050, 850);
-    }
+        root.setTop(navBar);
+        root.setLeft(sidebar);
+        root.setCenter(dashboard.getAdminDashboardView());
 
-    
+        return new Scene(root, SplashPage.screenWidth, SplashPage.screenHeight);
+    }
 }

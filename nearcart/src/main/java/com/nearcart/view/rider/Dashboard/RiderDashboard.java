@@ -51,17 +51,17 @@ public class RiderDashboard {
         dashHeader.setRight(dashActionBtns);
 
         // 1. METRIC CARDS ROW (4 Cards)
-        VBox m1Card = createMetricCard("TODAY'S EARNINGS", "₹", "#059669", "#ecfdf5", "₹" + RiderData.todayEarnings, "↑ +₹180 vs yesterday", "#10b981", new double[]{8, 12, 10, 16, 22, 18}, "#34d399");
-        VBox m2Card = createMetricCard("TRIPS COMPLETED", "🛵", "#2563eb", "#eff6ff", RiderData.completedToday + " Trips", "100% On-Time Rate", "#3b82f6", new double[]{6, 10, 12, 14, 18, 20}, "#60a5fa");
+        VBox m1Card = createMetricCard("TODAY'S EARNINGS", "₹", "#059669", "#ecfdf5", "₹" + RiderData.todayEarnings, RiderData.completedToday + " completed trips", "#10b981", new double[]{8, 12, 10, 16, 22, 18}, "#34d399");
+        VBox m2Card = createMetricCard("TRIPS COMPLETED", "🛵", "#2563eb", "#eff6ff", RiderData.completedToday + " Trips", "Target: " + RiderData.dailyTarget + " trips", "#3b82f6", new double[]{6, 10, 12, 14, 18, 20}, "#60a5fa");
         VBox m3Card = createMetricCard("AVAILABLE NEARBY", "📦", "#d97706", "#fffbeb", availableCount + " Jobs", inProgressCount + " active in progress", "#f59e0b", new double[]{6, 8, 12, 10, 14, 16}, "#fbbf24");
-        VBox m4Card = createMetricCard("RIDER RATING", "★", "#7c3aed", "#f5f3ff", "4.9 ★", "Top 5% in Baner Zone", "#7c3aed", new double[]{12, 14, 16, 15, 18, 20}, "#a78bfa");
+        VBox m4Card = createMetricCard("WALLET BALANCE", "💳", "#7c3aed", "#f5f3ff", "₹" + RiderData.walletBalance, "Ready for withdrawal", "#7c3aed", new double[]{12, 14, 16, 15, 18, 20}, "#a78bfa");
 
         HBox metricCardsRow = new HBox(16, m1Card, m2Card, m3Card, m4Card);
 
         // 2. MIDDLE ROW (Weekly Earnings Chart + Active Delivery Card)
         Label revTitle = new Label("Weekly Delivery Earnings (₹)");
         revTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label revBadge = new Label("↑ +₹640 vs last week");
+        Label revBadge = new Label("Today: ₹" + RiderData.todayEarnings);
         revBadge.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #059669; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 2px 8px; -fx-background-radius: 10px; -fx-font-family: System;");
         HBox revTopLeft = new HBox(8, revTitle, revBadge);
         revTopLeft.setAlignment(Pos.CENTER_LEFT);
@@ -171,21 +171,21 @@ public class RiderDashboard {
 
     private HBox createWeeklyEarningsChart() {
         String[] days = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
-        String[] amounts = {"₹540", "₹680", "₹610", "₹790", "₹720", "₹960", "₹840"};
-        double[] barHeights = {70, 88, 78, 106, 94, 134, 114};
 
         HBox chartRow = new HBox(18);
         chartRow.setAlignment(Pos.BOTTOM_CENTER);
         chartRow.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 8px; -fx-border-color: #f1f5f9; -fx-border-radius: 8px; -fx-padding: 14px 20px;");
 
         for (int i = 0; i < days.length; i++) {
-            Label valLbl = new Label(amounts[i]);
+            int amt = (i == 6) ? RiderData.todayEarnings : 0;
+            Label valLbl = new Label("₹" + amt);
             valLbl.setStyle("-fx-text-fill: #475569; -fx-font-size: 10px; -fx-font-weight: bold;");
 
             StackPane bar = new StackPane();
             bar.setPrefWidth(36);
-            bar.setPrefHeight(barHeights[i]);
-            String barColor = (i == 5 || i == 6) ? "#10b981" : "#60a5fa";
+            double h = amt > 0 ? Math.min(130, Math.max(16, amt / 5.0)) : 8;
+            bar.setPrefHeight(h);
+            String barColor = amt > 0 ? "#10b981" : "#cbd5e1";
             bar.setStyle("-fx-background-color: " + barColor + "; -fx-background-radius: 6px 6px 2px 2px;");
 
             Label dayLbl = new Label(days[i]);
@@ -322,9 +322,9 @@ public class RiderDashboard {
         circleBox.setAlignment(Pos.CENTER);
 
         VBox card = new VBox(12, head, circleBox,
-                createPerfRow("Acceptance Rate", "96%", 90),
-                createPerfRow("On-Time Delivery", "100%", 95),
-                createPerfRow("Customer Rating", "4.9 ★", 92)
+                createPerfRow("Completed Trips", String.valueOf(RiderData.completedToday), Math.min(90, RiderData.completedToday * 8 + 10)),
+                createPerfRow("Active Jobs", String.valueOf(RiderData.getInProgressCount()), Math.min(90, RiderData.getInProgressCount() * 20 + 10)),
+                createPerfRow("Available Nearby", String.valueOf(RiderData.getAvailableCount()), Math.min(90, RiderData.getAvailableCount() * 15 + 10))
         );
         card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px;");
         return card;

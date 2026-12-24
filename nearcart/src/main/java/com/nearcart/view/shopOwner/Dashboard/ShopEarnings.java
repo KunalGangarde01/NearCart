@@ -40,7 +40,7 @@ public class ShopEarnings {
             updateTabView();
         });
 
-        tab2Label = new Label("☆ Customer Reviews (4.8 ★)");
+        tab2Label = new Label("☆ Customer Reviews (" + ShopData.reviewList.size() + ")");
         tab2 = new VBox(tab2Label);
         tab2.setOnMouseClicked(e -> {
             showEarningsTab = false;
@@ -89,12 +89,19 @@ public class ShopEarnings {
     }
 
     private VBox buildPayoutsView() {
+        int completedTotal = 0;
+        for (int i = 0; i < ShopData.orderList.size(); i++) {
+            if (ShopData.orderList.get(i).status.equals("Completed")) {
+                completedTotal += ShopData.orderList.get(i).totalAmount;
+            }
+        }
+
         // 3. STATS CARDS ROW (3 Cards)
-        Label c1Title = new Label("NEXT SETTLEMENT (DUE MONDAY)");
+        Label c1Title = new Label("NEXT SETTLEMENT");
         c1Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label c1Val = new Label("₹24,850");
+        Label c1Val = new Label("₹" + completedTotal);
         c1Val.setStyle("-fx-text-fill: #4f46e5; -fx-font-size: 26px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label c1Sub = new Label("Bank: HDFC Bank A/C ending in 4102");
+        Label c1Sub = new Label("From completed orders");
         c1Sub.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-family: System;");
         VBox card1 = new VBox(6, c1Title, c1Val, c1Sub);
         card1.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 18px;");
@@ -102,9 +109,9 @@ public class ShopEarnings {
 
         Label c2Title = new Label("LIFETIME NET PAYOUTS");
         c2Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label c2Val = new Label("₹3,84,200");
+        Label c2Val = new Label("₹" + completedTotal);
         c2Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 26px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label c2Sub = new Label("100% on-time settlement");
+        Label c2Sub = new Label("Direct bank settlement");
         c2Sub.setStyle("-fx-text-fill: #059669; -fx-font-size: 11px; -fx-font-weight: bold; -fx-font-family: System;");
         VBox card2 = new VBox(6, c2Title, c2Val, c2Sub);
         card2.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 18px;");
@@ -155,11 +162,10 @@ public class ShopEarnings {
         tableHeader.setAlignment(Pos.CENTER_LEFT);
         tableHeader.setStyle("-fx-padding: 12px 16px; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0;");
 
-        VBox tableRows = new VBox(
-                createHistoryRow("#PAY-8921", "10 Dec - 16 Dec 2026", "184 orders", "₹64,200", "-₹3,210", "₹60,990", "DEPOSITED"),
-                createHistoryRow("#PAY-8804", "03 Dec - 09 Dec 2026", "162 orders", "₹55,800", "-₹2,790", "₹53,010", "DEPOSITED"),
-                createHistoryRow("#PAY-8711", "26 Nov - 02 Dec 2026", "175 orders", "₹61,400", "-₹3,070", "₹58,330", "DEPOSITED")
-        );
+        VBox tableRows = new VBox();
+        Label emptyHistory = new Label("No settlement payouts processed yet.");
+        emptyHistory.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-padding: 28px;");
+        tableRows.getChildren().add(emptyHistory);
 
         VBox historyCard = new VBox(14, historyHeaderBox, tableHeader, tableRows);
         historyCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 18px;");

@@ -1,5 +1,6 @@
 package com.nearcart.view.shopOwner.Dashboard;
 
+import com.nearcart.view.admin.Dashboard.AdminData;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -45,8 +46,117 @@ public class ShopProducts {
 
         VBox titleBox = new VBox(2, pageHeading, pageSubHeading);
 
+        Button quickPickBtn = new Button("⚡ Quick Add from Admin List");
+        quickPickBtn.setStyle("-fx-background-color: #10b981; -fx-text-fill: #ffffff; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 8px 14px; -fx-background-radius: 8px; -fx-cursor: hand; -fx-font-family: System;");
+
         Button addProductBtn = new Button("+ Add New Product");
         addProductBtn.setStyle("-fx-background-color: #4f46e5; -fx-text-fill: #ffffff; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 8px 16px; -fx-background-radius: 8px; -fx-cursor: hand; -fx-font-family: System;");
+
+        HBox headerBtns = new HBox(10, quickPickBtn, addProductBtn);
+        headerBtns.setAlignment(Pos.CENTER_RIGHT);
+
+        BorderPane headerRow = new BorderPane();
+        headerRow.setLeft(titleBox);
+        headerRow.setRight(headerBtns);
+
+        // Quick Add from Admin Master Catalog Panel (Hidden initially)
+        VBox quickPickBox = new VBox(12);
+        quickPickBox.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #a7f3d0; -fx-border-radius: 12px; -fx-padding: 16px;");
+        quickPickBox.setVisible(false);
+        quickPickBox.setManaged(false);
+
+        Label qpTitle = new Label("Select Product from Admin Master Catalog");
+        qpTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;");
+        Button closeQpBtn = new Button("Close");
+        closeQpBtn.setStyle("-fx-background-color: #f1f5f9; -fx-text-fill: #475569; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-padding: 5px 12px; -fx-background-radius: 6px; -fx-cursor: hand;");
+        closeQpBtn.setOnAction(e -> {
+            quickPickBox.setVisible(false);
+            quickPickBox.setManaged(false);
+        });
+        BorderPane qpTop = new BorderPane();
+        qpTop.setLeft(qpTitle);
+        qpTop.setRight(closeQpBtn);
+
+        TextField qpSearch = new TextField();
+        qpSearch.setPromptText("Search admin items...");
+        qpSearch.setStyle("-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 6px 12px; -fx-font-size: 12px;");
+        HBox.setHgrow(qpSearch, Priority.ALWAYS);
+
+        ComboBox<String> qpCat = new ComboBox<>();
+        qpCat.getItems().addAll("All Categories", "Grocery", "Dairy", "Snacks", "Beverages", "Household", "Personal Care", "Fruits & Veg", "Pharmacy");
+        qpCat.setValue("All Categories");
+        qpCat.setStyle("-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-font-size: 12px;");
+
+        HBox qpFilterRow = new HBox(10, qpSearch, qpCat);
+        VBox qpListBox = new VBox(8);
+
+        Runnable[] refreshQuickPick = new Runnable[1];
+        refreshQuickPick[0] = () -> {
+            qpListBox.getChildren().clear();
+            String q = qpSearch.getText() == null ? "" : qpSearch.getText().trim().toLowerCase();
+            String cat = qpCat.getValue();
+            int shown = 0;
+
+            for (int i = 0; i < AdminData.masterCatalogList.size(); i++) {
+                AdminData.MasterItem m = AdminData.masterCatalogList.get(i);
+                boolean matchQ = q.isEmpty() || m.name.toLowerCase().contains(q) || m.brand.toLowerCase().contains(q);
+                boolean matchC = cat.equals("All Categories") || m.category.equalsIgnoreCase(cat);
+                if (matchQ && matchC) {
+                    Label itemInfo = new Label(m.name + " (" + m.brand + " • " + m.sizeBadge + " " + m.variant + ")  —  " + m.category + "  •  ₹" + m.price);
+                    itemInfo.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 12.5px; -fx-font-weight: bold;");
+
+                    TextField qtyField = new TextField("10");
+                    qtyField.setPrefWidth(50);
+                    qtyField.setStyle("-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 6px; -fx-padding: 3px 6px; -fx-font-size: 12px;");
+
+                    Button selectBtn = new Button("+ Add to Shop");
+                    selectBtn.setStyle("-fx-background-color: #4f46e5; -fx-text-fill: #ffffff; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5px 12px; -fx-background-radius: 6px; -fx-cursor: hand;");
+                    selectBtn.setOnAction(ev -> {
+                        int qty = 10;
+                        try {
+                            qty = Integer.parseInt(qtyField.getText().trim());
+                        } catch (NumberFormatException ignored) {}
+                        String st = qty <= 0 ? "Out of Stock" : "Active";
+                        ShopData.productList.add(0, new ShopData.ProductItem(m.name, m.brand, m.category, m.sizeBadge, m.variant, m.price, m.mrp, qty, st));
+                        refreshTable();
+                        if (ShopSidebarNavbar.refreshSidebar != null) {
+                            ShopSidebarNavbar.refreshSidebar.run();
+                        }
+                        selectBtn.setText("✓ Added");
+                        selectBtn.setStyle("-fx-background-color: #10b981; -fx-text-fill: #ffffff; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5px 12px; -fx-background-radius: 6px;");
+                    });
+
+                    HBox right = new HBox(8, new Label("Qty:"), qtyField, selectBtn);
+                    right.setAlignment(Pos.CENTER_RIGHT);
+
+                    BorderPane row = new BorderPane();
+                    row.setLeft(itemInfo);
+                    row.setRight(right);
+                    row.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 8px; -fx-padding: 8px 12px;");
+                    qpListBox.getChildren().add(row);
+                    shown++;
+                }
+            }
+
+            if (shown == 0) {
+                Label emptyQp = new Label("No items in Admin Master Catalog yet. Ask Admin to add items in Item Catalog.");
+                emptyQp.setStyle("-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-padding: 12px;");
+                qpListBox.getChildren().add(emptyQp);
+            }
+        };
+
+        qpSearch.textProperty().addListener((obs, o, n) -> refreshQuickPick[0].run());
+        qpCat.setOnAction(e -> refreshQuickPick[0].run());
+
+        quickPickBox.getChildren().addAll(qpTop, qpFilterRow, qpListBox);
+
+        quickPickBtn.setOnAction(e -> {
+            refreshQuickPick[0].run();
+            boolean show = !quickPickBox.isVisible();
+            quickPickBox.setVisible(show);
+            quickPickBox.setManaged(show);
+        });
+
         addProductBtn.setOnAction(e -> {
             editingItem = null;
             formTitleLabel.setText("Add New Product");
@@ -54,10 +164,6 @@ public class ShopProducts {
             formBox.setVisible(true);
             formBox.setManaged(true);
         });
-
-        BorderPane headerRow = new BorderPane();
-        headerRow.setLeft(titleBox);
-        headerRow.setRight(addProductBtn);
 
         // Inline Add/Edit Form (Hidden initially)
         buildProductForm();
@@ -105,7 +211,7 @@ public class ShopProducts {
         VBox tableCard = new VBox(tableHeader, tableRows);
         tableCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px;");
 
-        VBox mainContent = new VBox(18, headerRow, formBox, filterRow, tableCard);
+        VBox mainContent = new VBox(18, headerRow, quickPickBox, formBox, filterRow, tableCard);
         mainContent.setStyle("-fx-background-color: #f8fafc; -fx-padding: 24px;");
 
         ScrollPane scroll = new ScrollPane(mainContent);

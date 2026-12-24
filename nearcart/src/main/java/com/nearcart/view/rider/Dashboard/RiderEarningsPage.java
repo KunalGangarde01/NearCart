@@ -126,8 +126,14 @@ public class RiderEarningsPage {
         tableHeader.setStyle("-fx-padding: 12px 16px; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0;");
 
         VBox tableRows = new VBox();
-        for (int i = 0; i < RiderData.payoutList.size(); i++) {
-            tableRows.getChildren().add(createPayoutRow(RiderData.payoutList.get(i)));
+        if (RiderData.payoutList.isEmpty()) {
+            Label emptyLbl = new Label("No payouts or withdrawals yet.");
+            emptyLbl.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-padding: 28px;");
+            tableRows.getChildren().add(emptyLbl);
+        } else {
+            for (int i = 0; i < RiderData.payoutList.size(); i++) {
+                tableRows.getChildren().add(createPayoutRow(RiderData.payoutList.get(i)));
+            }
         }
 
         VBox historyCard = new VBox(14, historyHeaderBox, tableHeader, tableRows);

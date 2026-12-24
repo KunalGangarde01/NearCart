@@ -1,5 +1,7 @@
 package com.nearcart.view.shopOwner.Dashboard;
 
+import com.nearcart.view.SplashPage;
+import javafx.animation.FadeTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -10,6 +12,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
 public class ShopSidebarNavbar {
 
@@ -294,12 +297,22 @@ public class ShopSidebarNavbar {
             }
         };
 
+        // Smooth fade when switching tabs
+        root.centerProperty().addListener((obs, oldNode, newNode) -> {
+            if (newNode != null) {
+                FadeTransition fade = new FadeTransition(Duration.millis(180), newNode);
+                fade.setFromValue(0.4);
+                fade.setToValue(1.0);
+                fade.play();
+            }
+        });
+
         // Default to dashboard center
         ShopDashboard defaultDashboard = new ShopDashboard();
         root.setTop(navBar);
         root.setLeft(sidebar);
         root.setCenter(defaultDashboard.getShopDashboardView());
 
-        return new Scene(root, 1550, 850);
+        return new Scene(root, SplashPage.screenWidth, SplashPage.screenHeight);
     }
 }

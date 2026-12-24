@@ -8,6 +8,8 @@ import com.nearcart.view.shopOwner.ShopLoginPage;
 import com.nearcart.view.user.UserLoginPage;
 import com.nearcart.view.user.UserSignUpPage;
 
+
+
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -156,7 +158,9 @@ public class RiderLoginPage {
 
         //LeftSide VBox
         VBox LeftSide = new VBox(35, brandRow, headline, description, featureList, metricsRow, leftFooter);
-        LeftSide.setStyle("-fx-background-color: linear-gradient(to bottom right, #FCE4B4, #f7fbf9 45%, #C8F0E2 100%); -fx-padding: 32px 40px;-fx-min-width: 800px; -fx-pref-width: 800px; -fx-max-width: 800px;");
+        LeftSide.setStyle("-fx-background-color: linear-gradient(to bottom right, #FCE4B4, #f7fbf9 45%, #C8F0E2 100%); -fx-padding: 32px 40px;");
+        LeftSide.setPrefWidth(780);
+        HBox.setHgrow(LeftSide, Priority.ALWAYS);
 
 
         //right side start 
@@ -366,14 +370,16 @@ public class RiderLoginPage {
         formVBox.setStyle("-fx-background-color: #ffffff; -fx-padding:30px 50px 0px 50px");
 
         VBox RightSide = new VBox(14, navBar,formVBox );
-        RightSide.setStyle("-fx-background-color: #ffffff; -fx-padding: 28px 44px;-fx-min-width: 700px; -fx-pref-width: 700px; -fx-max-width: 700px;");
+        RightSide.setStyle("-fx-background-color: #ffffff; -fx-padding: 28px 44px;");
+        RightSide.setPrefWidth(680);
+        HBox.setHgrow(RightSide, Priority.ALWAYS);
 
 
 
         HBox root = new HBox(LeftSide, RightSide);
         root.setStyle("-fx-box-border: transparent; -fx-background-color: transparent;");
 
-        Scene RiderLoginScene = new Scene(root, 1050, 850);
+        Scene RiderLoginScene = new Scene(root, SplashPage.screenWidth, SplashPage.screenHeight);
         riderlogScene = RiderLoginScene;
         return RiderLoginScene;
     }

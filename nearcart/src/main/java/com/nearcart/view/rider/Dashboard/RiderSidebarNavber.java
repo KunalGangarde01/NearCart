@@ -1,5 +1,7 @@
 package com.nearcart.view.rider.Dashboard;
 
+import com.nearcart.view.SplashPage;
+import javafx.animation.FadeTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -10,6 +12,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
 public class RiderSidebarNavber {
 
@@ -258,11 +261,21 @@ public class RiderSidebarNavber {
             }
         };
 
+        // Smooth fade when switching tabs
+        root.centerProperty().addListener((obs, oldNode, newNode) -> {
+            if (newNode != null) {
+                FadeTransition fade = new FadeTransition(Duration.millis(180), newNode);
+                fade.setFromValue(0.4);
+                fade.setToValue(1.0);
+                fade.play();
+            }
+        });
+
         RiderDashboard defaultDash = new RiderDashboard();
         root.setTop(navBar);
         root.setLeft(sidebar);
         root.setCenter(defaultDash.getRiderDashboardView());
 
-        return new Scene(root, 1550, 850);
+        return new Scene(root, SplashPage.screenWidth, SplashPage.screenHeight);
     }
 }

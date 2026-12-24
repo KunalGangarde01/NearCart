@@ -34,6 +34,10 @@ public class RiderData {
         public String itemsSummary;
         public String status; // "Available", "Picked Up", "On the Way", "Delivered"
         public String timeAgo;
+        public double shopLat = 18.5590;
+        public double shopLng = 73.7868;
+        public double dropLat = 18.5712;
+        public double dropLng = 73.7795;
 
         public DeliveryTask(String taskId, String orderId, String shopName, String shopAddress,
                             String customerName, String customerAddress, String customerPhone,

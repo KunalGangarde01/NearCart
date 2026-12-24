@@ -15,7 +15,8 @@
             "type": "java",
             "name": "Current File",
             "request": "launch",
-            "mainClass": "${file}"
+            "mainClass": "${file}",
+            "vmArgs": "--module-path \"D:/javafx-sdk-21.0.12/lib\" --add-modules javafx.controls,javafx.graphics,javafx.fxml,javafx.web"
         },
         {
             "type": "java",
@@ -23,7 +24,7 @@
             "request": "launch",
             "mainClass": "com.nearcart.Main",
             "projectName": "nearcart",
-            "vmArgs": "--module-path /home/rentit/Desktop/Java/javafx-sdk-21.0.12/lib --add-modules javafx.controls,javafx.fxml"
+            "vmArgs": "--module-path \"D:/javafx-sdk-21.0.12/lib\" --add-modules javafx.controls,javafx.graphics,javafx.fxml,javafx.web"
         }
     ]
 }

@@ -8,7 +8,7 @@ public class UserExploreStoresPage {
 
     public VBox getExploreStoresView() {
         VBox heading = UserDashboardComponents.createPageHeading(
-                "Explore Stores Near You", "Browse trusted neighborhood shops around Baner.");
+                "Explore Stores Near You", "Browse trusted neighborhood shops around Local Zone.");
         HBox filters = new HBox(8,
                 UserDashboardComponents.createFilterButton("All Stores"),
                 UserDashboardComponents.createFilterButton("Grocery"),

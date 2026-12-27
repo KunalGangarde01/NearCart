@@ -24,6 +24,7 @@
             "request": "launch",
             "mainClass": "com.nearcart.Main",
             "projectName": "nearcart",
+            "cwd": "${workspaceFolder}/nearcart",
             "vmArgs": "--module-path \"D:/javafx-sdk-21.0.12/lib\" --add-modules javafx.controls,javafx.graphics,javafx.fxml,javafx.web"
         }
     ]

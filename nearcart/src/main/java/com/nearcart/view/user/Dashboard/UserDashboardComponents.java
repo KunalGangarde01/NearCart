@@ -14,7 +14,7 @@ final class UserDashboardComponents {
     }
 
     static VBox createStoresSection() {
-        Label title = new Label("Nearby Stores in Baner");
+        Label title = new Label("Nearby Stores in Local Zone");
         title.setStyle("-fx-text-fill: #111827; -fx-font-size: 15px; -fx-font-weight: bold;");
         Label count = new Label("3 featured stores");
         count.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #047857; -fx-background-radius: 14px; -fx-padding: 6px 9px; -fx-font-size: 9px; -fx-font-weight: bold;");
@@ -23,7 +23,7 @@ final class UserDashboardComponents {
 
         HBox stores = new HBox(12,
                 createStoreCard("🥬", "Fresh Organic Hub", "Groceries · Fresh Produce", "4.9 ★ · 200+ reviews", "15-20 min · 1.2 km"),
-                createStoreCard("💊", "Baner Medical Store", "Pharmacy · Health", "4.8 ★ · 120+ reviews", "15 min · 0.8 km"),
+                createStoreCard("💊", "Local Zone Medical Store", "Pharmacy · Health", "4.8 ★ · 120+ reviews", "15 min · 0.8 km"),
                 createStoreCard("🛒", "Daily Needs Kirana", "Groceries · Daily Needs", "4.7 ★ · 95+ reviews", "20 min · 1.5 km"));
         VBox card = new VBox(14, heading, stores);
         card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 16px; -fx-border-color: #e5e7eb; -fx-border-radius: 16px; -fx-padding: 18px;");

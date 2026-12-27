@@ -5,9 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 public class UsersPage {
@@ -36,30 +34,9 @@ public class UsersPage {
         tableHeader.setStyle("-fx-padding: 10px 16px; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0;");
 
         VBox tableRows = new VBox();
+        loadUsers(tableRows, searchField);
 
-        Runnable[] refreshTable = new Runnable[1];
-        refreshTable[0] = () -> {
-            tableRows.getChildren().clear();
-            String q = searchField.getText() == null ? "" : searchField.getText().trim().toLowerCase();
-            int shown = 0;
-
-            for (int i = 0; i < AdminData.userList.size(); i++) {
-                AdminData.UserItem u = AdminData.userList.get(i);
-                if (q.isEmpty() || u.name.toLowerCase().contains(q) || u.role.toLowerCase().contains(q) || u.email.toLowerCase().contains(q)) {
-                    tableRows.getChildren().add(createUserRow(u, refreshTable[0]));
-                    shown++;
-                }
-            }
-
-            if (shown == 0) {
-                Label emptyLbl = new Label("No users registered yet.");
-                emptyLbl.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-padding: 32px;");
-                tableRows.getChildren().add(emptyLbl);
-            }
-        };
-
-        searchField.textProperty().addListener((obs, o, n) -> refreshTable[0].run());
-        refreshTable[0].run();
+        searchField.textProperty().addListener((obs, o, n) -> loadUsers(tableRows, searchField));
 
         VBox tableCard = new VBox(tableHeader, tableRows);
         tableCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px;");
@@ -73,6 +50,26 @@ public class UsersPage {
         return scroll;
     }
 
+    private void loadUsers(VBox tableRows, TextField searchField) {
+        tableRows.getChildren().clear();
+        String q = searchField.getText() == null ? "" : searchField.getText().trim().toLowerCase();
+        int shown = 0;
+
+        for (int i = 0; i < AdminData.userList.size(); i++) {
+            AdminData.UserItem u = AdminData.userList.get(i);
+            if (q.isEmpty() || u.name.toLowerCase().contains(q) || u.role.toLowerCase().contains(q) || u.email.toLowerCase().contains(q)) {
+                tableRows.getChildren().add(createUserRow(u, tableRows, searchField));
+                shown++;
+            }
+        }
+
+        if (shown == 0) {
+            Label emptyLbl = new Label("No users registered yet.");
+            emptyLbl.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-padding: 32px;");
+            tableRows.getChildren().add(emptyLbl);
+        }
+    }
+
     private Label createHeaderLbl(String text, double width) {
         Label lbl = new Label(text);
         lbl.setPrefWidth(width);
@@ -80,7 +77,7 @@ public class UsersPage {
         return lbl;
     }
 
-    private HBox createUserRow(AdminData.UserItem u, Runnable onUpdate) {
+    private HBox createUserRow(AdminData.UserItem u, VBox tableRows, TextField searchField) {
         Label nameLbl = new Label(u.name);
         nameLbl.setPrefWidth(220);
         nameLbl.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 12.5px; -fx-font-weight: bold;");
@@ -107,7 +104,7 @@ public class UsersPage {
         toggleBtn.setStyle("-fx-background-color: #f8fafc; -fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4px 10px; -fx-background-radius: 6px; -fx-border-color: #e2e8f0; -fx-border-radius: 6px; -fx-cursor: hand;");
         toggleBtn.setOnAction(e -> {
             u.status = u.status.equals("Active") ? "Blocked" : "Active";
-            onUpdate.run();
+            loadUsers(tableRows, searchField);
         });
 
         HBox row = new HBox(10, nameLbl, roleLbl, emailLbl, phoneLbl, statusLbl, toggleBtn);

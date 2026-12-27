@@ -1,5 +1,7 @@
 package com.nearcart.view.rider.Dashboard;
 
+import com.nearcart.config.LocationHelper;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -64,7 +66,27 @@ public class RiderProfilePage {
 
         TextField zoneField = new TextField(RiderData.zoneName);
         zoneField.setStyle(fieldStyle);
-        VBox zoneBox = new VBox(6, createFieldLabel("Primary Delivery Zone"), zoneField);
+        HBox.setHgrow(zoneField, Priority.ALWAYS);
+        Button detectZoneBtn = new Button("📍 Current Location");
+        detectZoneBtn.setStyle("-fx-background-color: #eef2ff; -fx-text-fill: #4f46e5; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 8px 12px; -fx-background-radius: 8px; -fx-cursor: hand;");
+        detectZoneBtn.setOnAction(e -> {
+            detectZoneBtn.setDisable(true);
+            detectZoneBtn.setText("Detecting...");
+            new Thread(() -> {
+                LocationHelper.LocationResult loc = LocationHelper.detectCurrentLocation();
+                Platform.runLater(() -> {
+                    detectZoneBtn.setDisable(false);
+                    detectZoneBtn.setText("📍 Current Location");
+                    if (loc != null) {
+                        zoneField.setText(loc.city + " - " + loc.region + " Zone");
+                        RiderData.zoneName = zoneField.getText();
+                        if (RiderSidebarNavber.refreshSidebar != null) RiderSidebarNavber.refreshSidebar.run();
+                    }
+                });
+            }).start();
+        });
+        HBox zoneRow = new HBox(10, zoneField, detectZoneBtn);
+        VBox zoneBox = new VBox(6, createFieldLabel("Primary Delivery Zone"), zoneRow);
 
         TextField modelField = new TextField(RiderData.vehicleModel);
         modelField.setStyle(fieldStyle);

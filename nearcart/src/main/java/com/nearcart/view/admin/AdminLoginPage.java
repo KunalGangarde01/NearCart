@@ -38,7 +38,7 @@ public class AdminLoginPage {
         Label brandTitle = new Label("NearCart");
         brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
 
-        Label brandSubtitle = new Label("Hyperlocal Network • Pune");
+        Label brandSubtitle = new Label("Hyperlocal Network • India");
         brandSubtitle.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-family: System;");
 
         VBox brandMeta = new VBox(2, brandTitle, brandSubtitle);
@@ -55,7 +55,7 @@ public class AdminLoginPage {
 
         TextFlow headline = new TextFlow(titlePart1, titlePart2);
 
-        Label description = new Label("Master command interface for managing store approvals, delivery \npartner onboarding, order SLA disputes, and citywide logistics \ndispatch across Pune.");
+        Label description = new Label("Master command interface for managing store approvals, delivery \npartner onboarding, order SLA disputes, and citywide logistics \ndispatch across India.");
         description.setStyle("-fx-text-fill: #64748b; -fx-font-size: 16px; -fx-font-family: System;");
 
     
@@ -113,7 +113,7 @@ public class AdminLoginPage {
         // info Card 2
         Label s2Val = new Label("18+");
         s2Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label s2Lbl = new Label("Active Pune Zones");
+        Label s2Lbl = new Label("Active India Zones");
         s2Lbl.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10px; -fx-font-family: System;");
         VBox s2Card = new VBox(2, s2Val, s2Lbl);
         s2Card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px;");
@@ -216,7 +216,7 @@ public class AdminLoginPage {
         Label lockIcon = new Label("🔒");
         lockIcon.setStyle("-fx-text-fill: #94a3b8;");
         PasswordField passField = new PasswordField();
-        passField.setText("demo1234");
+        passField.setText("pass1234");
         passField.setStyle("-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-font-size: 13px; -fx-font-family: System;");
         HBox.setHgrow(passField, Priority.ALWAYS);
         Label eyeIcon = new Label("👁");
@@ -345,7 +345,7 @@ public class AdminLoginPage {
         Hyperlink adminLink = new Hyperlink("🔒 Platform Admin Access");
         adminLink.setStyle("-fx-text-fill: #94a3b8; -fx-border-color: transparent; -fx-font-size: 11px; -fx-font-family: System;");
 
-        Label supportLabel = new Label("Pune 24/7 Support: 1800-NEAR-CART");
+        Label supportLabel = new Label("24/7 Support: 1800-NEAR-CART");
         supportLabel.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-family: System;");
 
         BorderPane bottomBar = new BorderPane();
@@ -360,6 +360,13 @@ public class AdminLoginPage {
         RightSide.setStyle("-fx-background-color: #ffffff; -fx-padding: 28px 44px;");
         RightSide.setPrefWidth(680);
         HBox.setHgrow(RightSide, Priority.ALWAYS);
+
+        final boolean[] isDark = {false};
+        themeBtn.setOnAction(e -> {
+            isDark[0] = !isDark[0];
+            com.nearcart.config.ThemeHelper.applyTheme(RightSide, isDark[0]);
+            themeBtn.setText(isDark[0] ? "☀" : "🌙");
+        });
 
 
 

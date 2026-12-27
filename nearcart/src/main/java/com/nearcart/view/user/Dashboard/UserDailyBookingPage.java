@@ -13,7 +13,7 @@ public class UserDailyBookingPage {
     public VBox getDailyBookingView() {
         Label title = new Label("Daily Auto Product Booking");
         title.setStyle("-fx-text-fill: #111827; -fx-font-size: 21px; -fx-font-weight: bold;");
-        Label subtitle = new Label("Auto-scheduled morning deliveries from Pune neighborhood stores.");
+        Label subtitle = new Label("Auto-scheduled morning deliveries from India neighborhood stores.");
         subtitle.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px;");
         VBox heading = new VBox(5, title, subtitle);
         Button newBooking = new Button("+  New Auto-Booking");
@@ -154,7 +154,7 @@ public class UserDailyBookingPage {
         productRow.setAlignment(Pos.CENTER_LEFT);
 
         Label slotLabel = new Label("Delivery Slot:  " + slot);
-        Label addressLabel = new Label("Deliver To:  Flat 402, Baner Road, Pune 411045");
+        Label addressLabel = new Label("Deliver To:  Flat 402, India");
         slotLabel.setStyle("-fx-text-fill: #475569; -fx-font-size: 10px;");
         addressLabel.setStyle("-fx-text-fill: #475569; -fx-font-size: 10px;");
         VBox deliveryInfo = new VBox(8, slotLabel, addressLabel);

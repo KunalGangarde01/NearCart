@@ -19,27 +19,7 @@ public class AdminApproval {
         VBox headerBox = new VBox(3, pageHeading, pageSub);
 
         VBox listBox = new VBox(12);
-
-        Runnable[] refreshList = new Runnable[1];
-        refreshList[0] = () -> {
-            listBox.getChildren().clear();
-            if (AdminData.approvalList.isEmpty()) {
-                Label emptyLbl = new Label("No pending KYC approval requests.");
-                emptyLbl.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-padding: 40px;");
-                VBox emptyCard = new VBox(emptyLbl);
-                emptyCard.setAlignment(Pos.CENTER);
-                emptyCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px;");
-                listBox.getChildren().add(emptyCard);
-                return;
-            }
-
-            for (int i = 0; i < AdminData.approvalList.size(); i++) {
-                AdminData.ApprovalItem item = AdminData.approvalList.get(i);
-                listBox.getChildren().add(createApprovalCard(item, refreshList[0]));
-            }
-        };
-
-        refreshList[0].run();
+        loadApprovals(listBox);
 
         VBox mainContent = new VBox(18, headerBox, listBox);
         mainContent.setStyle("-fx-background-color: #f8fafc; -fx-padding: 24px;");
@@ -50,7 +30,25 @@ public class AdminApproval {
         return scroll;
     }
 
-    private BorderPane createApprovalCard(AdminData.ApprovalItem item, Runnable onUpdate) {
+    private void loadApprovals(VBox listBox) {
+        listBox.getChildren().clear();
+        if (AdminData.approvalList.isEmpty()) {
+            Label emptyLbl = new Label("No pending KYC approval requests.");
+            emptyLbl.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-padding: 40px;");
+            VBox emptyCard = new VBox(emptyLbl);
+            emptyCard.setAlignment(Pos.CENTER);
+            emptyCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px;");
+            listBox.getChildren().add(emptyCard);
+            return;
+        }
+
+        for (int i = 0; i < AdminData.approvalList.size(); i++) {
+            AdminData.ApprovalItem item = AdminData.approvalList.get(i);
+            listBox.getChildren().add(createApprovalCard(item, listBox));
+        }
+    }
+
+    private BorderPane createApprovalCard(AdminData.ApprovalItem item, VBox listBox) {
         Label typeBadge = new Label(item.type);
         typeBadge.setStyle("-fx-background-color: #eef2ff; -fx-text-fill: #4f46e5; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 3px 10px; -fx-background-radius: 12px;");
 
@@ -75,7 +73,7 @@ public class AdminApproval {
             approveBtn.setStyle("-fx-background-color: #10b981; -fx-text-fill: #ffffff; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 7px 14px; -fx-background-radius: 8px; -fx-cursor: hand;");
             approveBtn.setOnAction(e -> {
                 item.status = "Approved";
-                onUpdate.run();
+                loadApprovals(listBox);
                 if (AdminSideNavBar.refreshSidebar != null) AdminSideNavBar.refreshSidebar.run();
             });
 
@@ -83,7 +81,7 @@ public class AdminApproval {
             rejectBtn.setStyle("-fx-background-color: #fef2f2; -fx-text-fill: #dc2626; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 7px 14px; -fx-background-radius: 8px; -fx-border-color: #fecaca; -fx-border-radius: 8px; -fx-cursor: hand;");
             rejectBtn.setOnAction(e -> {
                 item.status = "Rejected";
-                onUpdate.run();
+                loadApprovals(listBox);
                 if (AdminSideNavBar.refreshSidebar != null) AdminSideNavBar.refreshSidebar.run();
             });
 

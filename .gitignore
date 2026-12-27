@@ -37,6 +37,7 @@ serviceAccountKey.json
 google-services.json
 GoogleService-Info.plist
 firebase-config.properties
+razorpay-config.properties
 *credentials*.json
 *secret*.json
 secrets/

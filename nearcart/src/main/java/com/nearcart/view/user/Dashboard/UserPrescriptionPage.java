@@ -1,7 +1,9 @@
 package com.nearcart.view.user.Dashboard;
 
+import com.nearcart.config.CloudinaryConfig;
 import java.io.File;
 
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -33,6 +35,7 @@ public class UserPrescriptionPage {
         Button submitButton = new Button("Submit Prescription");
         submitButton.setDisable(true);
         submitButton.setStyle("-fx-background-color: #eef2ff; -fx-text-fill: #4f46e5; -fx-background-radius: 8px; -fx-padding: 9px 16px; -fx-font-size: 10px; -fx-font-weight: bold;");
+        File[] chosenFile = { null };
         chooseFileButton.setOnAction(e -> {
             FileChooser fileChooser = new FileChooser();
             fileChooser.setTitle("Choose Prescription");
@@ -40,14 +43,29 @@ public class UserPrescriptionPage {
                     new FileChooser.ExtensionFilter("Prescription files", "*.pdf", "*.jpg", "*.jpeg", "*.png"));
             File file = fileChooser.showOpenDialog(chooseFileButton.getScene().getWindow());
             if (file != null) {
+                chosenFile[0] = file;
                 selectedFile.setText("Selected: " + file.getName());
-                status.setText("Prescription selected and ready for demo submission.");
+                status.setText("Ready to upload to Cloudinary.");
                 submitButton.setDisable(false);
             }
         });
         submitButton.setOnAction(e -> {
-            status.setText("Prescription saved in this demo.");
-            statusDetails.setText("No server upload is configured, so a pharmacist has not been notified.");
+            if (chosenFile[0] == null) return;
+            status.setText("Uploading prescription to Cloudinary...");
+            submitButton.setDisable(true);
+            new Thread(() -> {
+                String url = CloudinaryConfig.uploadFile(chosenFile[0]);
+                Platform.runLater(() -> {
+                    submitButton.setDisable(false);
+                    if (url != null) {
+                        UserData.prescriptionList.add(0, url);
+                        status.setText("✓ Prescription uploaded successfully!");
+                        statusDetails.setText("Cloud URL: " + url);
+                    } else {
+                        status.setText("Upload failed. Please check internet / preset.");
+                    }
+                });
+            }).start();
         });
 
         VBox uploadCard = new VBox(10, uploadIcon, uploadTitle, uploadText,
@@ -63,7 +81,7 @@ public class UserPrescriptionPage {
 
         Label pharmacyTitle = new Label("Nearby pharmacy");
         pharmacyTitle.setStyle("-fx-text-fill: #111827; -fx-font-size: 13px; -fx-font-weight: bold;");
-        Label pharmacyName = new Label("Baner Medical Store");
+        Label pharmacyName = new Label("Local Zone Medical Store");
         pharmacyName.setStyle("-fx-text-fill: #334155; -fx-font-size: 11px; -fx-font-weight: bold;");
         Label pharmacyDetails = new Label("Licensed local pharmacy · Estimated review: 15-20 min");
         pharmacyDetails.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10px;");

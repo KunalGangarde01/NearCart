@@ -6,7 +6,7 @@ public class AdminData {
 
     // Platform Settings
     public static String platformName = "NearCart";
-    public static String cityHub = "Pune City Operations";
+    public static String cityHub = "India Operations";
     public static String adminName = "Admin User";
     public static String commissionRate = "5.0";
     public static String deliveryFee = "20";
@@ -23,6 +23,7 @@ public class AdminData {
         public String variant;
         public int price;
         public int mrp;
+        public String imageUrl = "";
 
         public MasterItem(String name, String brand, String category, String sizeBadge, String variant, int price, int mrp) {
             this.name = name;
@@ -32,6 +33,11 @@ public class AdminData {
             this.variant = variant;
             this.price = price;
             this.mrp = mrp;
+        }
+
+        public MasterItem(String name, String brand, String category, String sizeBadge, String variant, int price, int mrp, String imageUrl) {
+            this(name, brand, category, sizeBadge, variant, price, mrp);
+            this.imageUrl = imageUrl != null ? imageUrl : "";
         }
     }
 

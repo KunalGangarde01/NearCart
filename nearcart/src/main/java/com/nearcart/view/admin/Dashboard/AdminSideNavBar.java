@@ -1,7 +1,9 @@
 package com.nearcart.view.admin.Dashboard;
 
+import com.nearcart.controller.admin.AdminController;
 import com.nearcart.view.SplashPage;
 import javafx.animation.FadeTransition;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -85,7 +87,7 @@ public class AdminSideNavBar {
 
         Label healthTitle = new Label("SYSTEM HEALTH");
         healthTitle.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 9px; -fx-font-weight: bold; -fx-font-family: System;");
-        Label uptimeLbl = new Label("Pune Hub • 99.9% Uptime");
+        Label uptimeLbl = new Label("India Hub • 99.9% Uptime");
         uptimeLbl.setStyle("-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
         VBox healthCard = new VBox(2, healthTitle, uptimeLbl);
         healthCard.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px;");
@@ -134,7 +136,11 @@ public class AdminSideNavBar {
             btnDisputes.setStyle(inactiveStyle);
             btnSettings.setStyle(inactiveStyle);
 
-            AdminDashboard dashboard = new AdminDashboard();
+            AdminController adminCtrl = new AdminController();
+        adminCtrl.loadMasterCatalog();
+        adminCtrl.loadUsers();
+
+        AdminDashboard dashboard = new AdminDashboard();
             root.setCenter(dashboard.getAdminDashboardView());
         });
 
@@ -261,18 +267,11 @@ public class AdminSideNavBar {
 
         themeBtn.setOnAction(e -> {
             AdminData.isDarkMode = !AdminData.isDarkMode;
+            com.nearcart.config.ThemeHelper.applyTheme(root, AdminData.isDarkMode);
             if (AdminData.isDarkMode) {
-                navBar.setStyle("-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
-                sidebar.setStyle("-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 0 1px 0 0; -fx-padding: 20px 14px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
-                title.setStyle("-fx-text-fill: #f8fafc; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
-                brandTitle.setStyle("-fx-text-fill: #f8fafc; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
                 themeBtn.setText("☀");
                 darkLabel.setText("☀ Dark");
             } else {
-                navBar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
-                sidebar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 1px 0 0; -fx-padding: 20px 14px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
-                title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
-                brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
                 themeBtn.setText("🌙");
                 darkLabel.setText("☾ Light");
             }
@@ -295,11 +294,14 @@ public class AdminSideNavBar {
             }
         };
 
-        // Smooth fade when switching tabs
+        // Smooth fade when switching tabs + keep dark mode applied
         root.centerProperty().addListener((obs, oldNode, newNode) -> {
             if (newNode != null) {
-                FadeTransition fade = new FadeTransition(Duration.millis(180), newNode);
-                fade.setFromValue(0.4);
+                if (AdminData.isDarkMode) {
+                    com.nearcart.config.ThemeHelper.applyTheme(newNode, true);
+                }
+                FadeTransition fade = new FadeTransition(Duration.millis(120), newNode);
+                fade.setFromValue(0.65);
                 fade.setToValue(1.0);
                 fade.play();
             }
@@ -309,6 +311,21 @@ public class AdminSideNavBar {
         root.setTop(navBar);
         root.setLeft(sidebar);
         root.setCenter(dashboard.getAdminDashboardView());
+        if (AdminData.isDarkMode) {
+            themeBtn.setText("☀");
+            darkLabel.setText("☀ Dark");
+            com.nearcart.config.ThemeHelper.applyTheme(root, true);
+        }
+
+        new Thread(() -> {
+            AdminController adminCtrl = new AdminController();
+            adminCtrl.loadMasterCatalog();
+            adminCtrl.loadUsers();
+            Platform.runLater(() -> {
+                if (refreshSidebar != null) refreshSidebar.run();
+                if (goDashboard != null) goDashboard.run();
+            });
+        }).start();
 
         return new Scene(root, SplashPage.screenWidth, SplashPage.screenHeight);
     }

@@ -272,8 +272,8 @@ public class RiderRoutePage {
             + "<body><div id='map'></div><script>\n"
             + "var map = L.map('map').setView([18.5590, 73.7868], 13);\n"
             + "L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);\n"
-            + "var hubIcon = L.divIcon({ className: '', html: \"<div class='hub-pin'>BANER HUB</div>\", iconSize: [90, 26], iconAnchor: [45, 13] });\n"
-            + "L.marker([18.5590, 73.7868], { icon: hubIcon }).addTo(map).bindPopup('Baner Delivery Zone').openPopup();\n"
+            + "var hubIcon = L.divIcon({ className: '', html: \"<div class='hub-pin'>Local Zone HUB</div>\", iconSize: [90, 26], iconAnchor: [45, 13] });\n"
+            + "L.marker([18.5590, 73.7868], { icon: hubIcon }).addTo(map).bindPopup('Local Delivery Zone').openPopup();\n"
             + "</script></body></html>";
     }
 }

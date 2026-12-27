@@ -1,5 +1,7 @@
 package com.nearcart.view.shopOwner.Dashboard;
 
+import com.nearcart.config.LocationHelper;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -109,12 +111,17 @@ public class ShopProfile {
         // Store Geolocation Pin & Map View
         Label geoLabel = new Label("Store Geolocation Pin");
         geoLabel.setStyle("-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: 500; -fx-font-family: System;");
+        Button detectStoreLocBtn = new Button("📍 Use Current Location");
+        detectStoreLocBtn.setStyle("-fx-background-color: #eef2ff; -fx-text-fill: #4f46e5; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5px 10px; -fx-background-radius: 6px; -fx-cursor: hand;");
+        BorderPane geoTop = new BorderPane();
+        geoTop.setLeft(geoLabel);
+        geoTop.setRight(detectStoreLocBtn);
 
         BorderPane mapPane = new BorderPane();
         mapPane.setPrefHeight(180);
         mapPane.setStyle("-fx-background-color: #0f172a; -fx-background-radius: 10px; -fx-padding: 12px;");
 
-        Label mapPlaceholderText = new Label("Baner Cluster • Delivery Radius: " + ShopData.deliveryRadius + " km");
+        Label mapPlaceholderText = new Label("Local Zone Cluster • Delivery Radius: " + ShopData.deliveryRadius + " km");
         mapPlaceholderText.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-family: System;");
         BorderPane.setAlignment(mapPlaceholderText, Pos.TOP_RIGHT);
         mapPane.setTop(mapPlaceholderText);
@@ -129,7 +136,27 @@ public class ShopProfile {
         BorderPane.setAlignment(coordLabel, Pos.BOTTOM_LEFT);
         mapPane.setBottom(coordLabel);
 
-        VBox mapBox = new VBox(6, geoLabel, mapPane);
+        detectStoreLocBtn.setOnAction(e -> {
+            detectStoreLocBtn.setDisable(true);
+            detectStoreLocBtn.setText("Detecting...");
+            new Thread(() -> {
+                LocationHelper.LocationResult loc = LocationHelper.detectCurrentLocation();
+                Platform.runLater(() -> {
+                    detectStoreLocBtn.setDisable(false);
+                    detectStoreLocBtn.setText("📍 Use Current Location");
+                    if (loc != null) {
+                        addressField.setText(loc.fullAddress);
+                        ShopData.storeAddress = loc.fullAddress;
+                        ShopData.storeLat = loc.lat;
+                        ShopData.storeLng = loc.lng;
+                        coordLabel.setText("📍 " + loc.lat + ", " + loc.lng);
+                        mapPlaceholderText.setText(loc.city + " • Delivery Radius: " + ShopData.deliveryRadius + " km");
+                    }
+                });
+            }).start();
+        });
+
+        VBox mapBox = new VBox(6, geoTop, mapPane);
 
         VBox operatingCard = new VBox(14, opTitle, timingRadiusRow, minOrderBox, mapBox);
         operatingCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 20px;");
@@ -165,7 +192,7 @@ public class ShopProfile {
             ShopData.isStoreLive = storeActiveCheck.isSelected();
 
             mapPin.setText("📍\n" + ShopData.storeName);
-            mapPlaceholderText.setText("Baner Cluster • Delivery Radius: " + ShopData.deliveryRadius + " km");
+            mapPlaceholderText.setText("Local Zone Cluster • Delivery Radius: " + ShopData.deliveryRadius + " km");
 
             if (ShopSidebarNavbar.refreshSidebar != null) {
                 ShopSidebarNavbar.refreshSidebar.run();

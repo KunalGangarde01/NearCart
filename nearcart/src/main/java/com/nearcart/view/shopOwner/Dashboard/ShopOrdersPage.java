@@ -36,7 +36,7 @@ public class ShopOrdersPage {
                     "15 Dec 2026",
                     "Neha Patil",
                     "+91 98500 12345",
-                    "Baner Road, Near Jupiter Hospital",
+                    "Local Zone Road, Near Jupiter Hospital",
                     "• 1x Tata Salt 1kg\n• 2x Maggi Noodles",
                     140,
                     "Pending assignment",

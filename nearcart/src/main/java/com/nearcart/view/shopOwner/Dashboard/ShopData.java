@@ -5,10 +5,10 @@ import java.util.ArrayList;
 public class ShopData {
 
     // Store profile details
-    public static String storeName = "Pune Daily Mart";
-    public static String branchName = "Baner Road Branch";
+    public static String storeName = "Fresh Local Mart";
+    public static String branchName = "Main City Branch";
     public static String ownerName = "Vikram Patil";
-    public static String storeAddress = "Shop 14, Commercial Complex, Baner Road, Pune 411045";
+    public static String storeAddress = "Shop 14, Commercial Complex, India";
     public static String storePhone = "+91 98765 01234";
     public static String storeTimings = "08:00 AM - 10:00 PM";
     public static String deliveryRadius = "5";
@@ -56,6 +56,8 @@ public class ShopData {
         public int mrp;
         public int stock;
         public String status; // "Active", "Out of Stock", "Paused"
+        public String imageUrl = "";
+        public String storeName = "Fresh Local Mart";
 
         public ProductItem(String name, String brand, String category, String sizeBadge, String variant, int price, int mrp, int stock, String status) {
             this.name = name;
@@ -67,6 +69,16 @@ public class ShopData {
             this.mrp = mrp;
             this.stock = stock;
             this.status = status;
+        }
+
+        public ProductItem(String name, String brand, String category, String sizeBadge, String variant, int price, int mrp, int stock, String status, String imageUrl) {
+            this(name, brand, category, sizeBadge, variant, price, mrp, stock, status);
+            this.imageUrl = imageUrl != null ? imageUrl : "";
+        }
+
+        public ProductItem(String name, String brand, String category, String sizeBadge, String variant, int price, int mrp, int stock, String status, String imageUrl, String storeName) {
+            this(name, brand, category, sizeBadge, variant, price, mrp, stock, status, imageUrl);
+            this.storeName = storeName != null && !storeName.isEmpty() ? storeName : "Fresh Local Mart";
         }
     }
 

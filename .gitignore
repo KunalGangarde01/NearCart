@@ -22,3 +22,28 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Build & IDE outputs
+target/
+*/target/
+.idea/
+*.iml
+
+# Firebase, Cloud & API secrets (keep private from GitHub)
+*-firebase-adminsdk-*.json
+*firebase-adminsdk*.json
+**/firebase-*.json
+serviceAccountKey.json
+google-services.json
+GoogleService-Info.plist
+firebase-config.properties
+*credentials*.json
+*secret*.json
+secrets/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore

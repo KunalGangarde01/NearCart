@@ -1,223 +1,309 @@
 package com.nearcart.view.user.Dashboard;
 
+import com.nearcart.controller.shopOwner.ShopController;
+import com.nearcart.controller.user.UserController;
+import com.nearcart.view.SplashPage;
+import javafx.animation.FadeTransition;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
 public class UserSidebarNavbar {
 
-    private final BorderPane root = new BorderPane();
-    private final ScrollPane contentScroll = new ScrollPane();
-    private Button activeButton;
-    private Button exploreButton;
-    private Button catalogButton;
-    private Button dealsButton;
-    private Button prescriptionButton;
-    private Button dailyButton;
-    private Button cartButton;
-    private Button ordersButton;
-    private Button zonesButton;
-    private Button profileButton;
-    private Button notificationsButton;
-    private String customerName;
+    BorderPane root = new BorderPane();
+
+    // Simple static hooks so child pages can switch tabs or refresh cart/address
+    public static Runnable goDashboard;
+    public static Runnable goExplore;
+    public static Runnable goCatalog;
+    public static Runnable goDeals;
+    public static Runnable goPrescription;
+    public static Runnable goDaily;
+    public static Runnable goCart;
+    public static Runnable goOrders;
+    public static Runnable goZones;
+    public static Runnable goProfile;
+    public static Runnable goNotifications;
+    public static Runnable refreshHeader;
+
+    private final String activeStyle = "-fx-background-color: #eef2ff; -fx-background-radius: 8px; -fx-text-fill: #4f46e5; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 7px 12px; -fx-cursor: hand; -fx-font-family: System;";
+    private final String inactiveStyle = "-fx-background-color: transparent; -fx-text-fill: #475569; -fx-font-size: 12px; -fx-padding: 7px 12px; -fx-cursor: hand; -fx-font-family: System;";
 
     public Scene getUserShellScene(String email, Runnable backToLogin) {
-        customerName = getCustomerName(email);
-        createSidebar(email, backToLogin);
-        root.setTop(createTopBar());
 
-        contentScroll.setFitToWidth(true);
-        contentScroll.setStyle("-fx-background: #f5f7fa; -fx-border-color: transparent;");
-        root.setCenter(contentScroll);
-        root.setStyle("-fx-background-color: #f5f7fa;");
-        showPage(exploreButton, new UserDashboard().getUserDashboardView(customerName,
-                category -> showPage(catalogButton,
-                        new UserProductCatalogPage().getProductCatalogView(category)),
-                () -> dealsButton.fire(),
-                () -> dailyButton.fire()));
+        if (email != null && !email.trim().isEmpty()) {
+            UserData.customerEmail = email.trim();
+            int atIndex = email.indexOf("@");
+            if (atIndex > 0) {
+                String raw = email.substring(0, atIndex);
+                UserData.customerName = raw.substring(0, 1).toUpperCase() + raw.substring(1);
+            }
+        }
 
-        return new Scene(root, 1365, 850);
-    }
+        // 1. TOP NAVBAR
+        Label title = new Label("NearCart Customer Storefront");
+        title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
 
-    private VBox createSidebar(String email, Runnable backToLogin) {
-        Label cartIcon = new Label("🛒");
-        StackPane logoBox = new StackPane(cartIcon);
-        logoBox.setPrefSize(36, 36);
-        logoBox.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 18px; -fx-border-color: #e2e8f0; -fx-border-radius: 18px;");
+        Label locationBadge = new Label("India Operations");
+        locationBadge.setStyle("-fx-background-color: #f1f5f9; -fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4px 10px; -fx-background-radius: 20px; -fx-font-family: System;");
 
-        Label brandName = new Label("NearCart");
-        brandName.setStyle("-fx-text-fill: #111827; -fx-font-size: 15px; -fx-font-weight: bold;");
-        Label brandSub = new Label("HYPERLOCAL · PUNE");
-        brandSub.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 8px; -fx-font-weight: bold;");
-        VBox brandText = new VBox(1, brandName, brandSub);
-        Label deliveryTime = new Label("● 15m");
-        deliveryTime.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #059669; -fx-background-radius: 14px; -fx-padding: 5px 8px; -fx-font-size: 9px; -fx-font-weight: bold;");
-        HBox brandRow = new HBox(8, logoBox, brandText, deliveryTime);
-        brandRow.setAlignment(Pos.CENTER_LEFT);
-        brandRow.setStyle("-fx-cursor: hand;");
-        brandRow.setOnMouseClicked(e -> exploreButton.fire());
+        HBox leftNav = new HBox(12, title, locationBadge);
+        leftNav.setAlignment(Pos.CENTER_LEFT);
+
+        Button cartTopBtn = new Button("🛒 Cart (" + UserData.getCartItemCount() + ")");
+        cartTopBtn.setStyle("-fx-background-color: #eef2ff; -fx-text-fill: #4f46e5; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-padding: 5px 12px; -fx-background-radius: 20px; -fx-border-color: #c7d2fe; -fx-border-radius: 20px; -fx-cursor: hand;");
+
+        Label bellIcon = new Label("🔔 " + UserData.orderList.size());
+        bellIcon.setStyle("-fx-background-color: #f8fafc; -fx-text-fill: #ef4444; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-padding: 5px 10px; -fx-background-radius: 20px; -fx-border-color: #e2e8f0; -fx-border-radius: 20px; -fx-cursor: hand;");
+
+        Button themeBtn = new Button("🌙");
+        themeBtn.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 15px; -fx-border-color: #e2e8f0; -fx-border-radius: 15px; -fx-padding: 4px 8px; -fx-cursor: hand;");
+
+        HBox rightNav = new HBox(10, cartTopBtn, bellIcon, themeBtn);
+        rightNav.setAlignment(Pos.CENTER_RIGHT);
+
+        BorderPane navBar = new BorderPane();
+        navBar.setLeft(leftNav);
+        navBar.setRight(rightNav);
+        navBar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
+
+        // 2. LEFT SIDEBAR
+        Label brandTitle = new Label("NearCart");
+        brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
+        Label brandSub = new Label("HYPERLOCAL • INDIA");
+        brandSub.setStyle("-fx-text-fill: #6366f1; -fx-font-size: 9px; -fx-font-weight: bold; -fx-font-family: System;");
+        VBox brandMeta = new VBox(1, brandTitle, brandSub);
+
+        Label deliveryPill = new Label("● 15m");
+        deliveryPill.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #10b981; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3px 8px; -fx-background-radius: 12px;");
+
+        BorderPane logoRow = new BorderPane();
+        logoRow.setLeft(brandMeta);
+        logoRow.setRight(deliveryPill);
 
         Label deliverTitle = new Label("DELIVER TO");
         deliverTitle.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 9px; -fx-font-weight: bold;");
-        Label deliverAddress = new Label("📍  Baner Road, Pune 411045  ›");
-        deliverAddress.setStyle("-fx-text-fill: #334155; -fx-font-size: 11px; -fx-font-weight: bold;");
-        VBox addressCard = new VBox(5, deliverTitle, deliverAddress);
-        addressCard.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 10px; -fx-border-color: #e2e8f0; -fx-border-radius: 10px; -fx-padding: 12px;");
-        addressCard.setOnMouseClicked(e -> zonesButton.fire());
+        Label deliverAddress = new Label("📍 " + UserData.deliveryAddress);
+        deliverAddress.setStyle("-fx-text-fill: #1e293b; -fx-font-size: 11.5px; -fx-font-weight: bold;");
+        VBox addressCard = new VBox(2, deliverTitle, deliverAddress);
+        addressCard.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px; -fx-cursor: hand;");
 
-        Label discoverTitle = createSideTitle("DISCOVER");
-        exploreButton = createMenuButton("🏪  Explore Stores");
-        catalogButton = createMenuButton("⌕  Product Catalog");
-        dealsButton = createMenuButton("◇  Deals & Offers     Hot");
-        prescriptionButton = createMenuButton("▤  Upload Prescription");
-        exploreButton.setOnAction(e -> showPage(exploreButton,
-                new UserExploreStoresPage().getExploreStoresView()));
-        catalogButton.setOnAction(e -> showPage(catalogButton,
-                new UserProductCatalogPage().getProductCatalogView()));
-        dealsButton.setOnAction(e -> showPage(dealsButton,
-                new UserDealsPage().getDealsView()));
-        prescriptionButton.setOnAction(e -> showPage(prescriptionButton,
-                new UserPrescriptionPage().getPrescriptionView()));
+        Button btnHome = createNavBtn("⊞  Home", true);
+        Button btnExplore = createNavBtn("🏪  Explore Stores", false);
+        Button btnCatalog = createNavBtn("📦  Product Catalog", false);
+        Button btnDeals = createNavBtn("🏷  Deals & Offers", false);
+        Button btnPrescription = createNavBtn("📄  Upload Prescription", false);
+        Button btnDaily = createNavBtn("☀  Daily Auto-Booking", false);
+        Button btnCart = createNavBtn("🛒  My Cart", false);
+        Button btnOrders = createNavBtn("🛍  My Orders", false);
+        Button btnZones = createNavBtn("📍  Delivery Zones", false);
+        Button btnProfile = createNavBtn("👤  Profile & Settings", false);
+        Button btnNotifications = createNavBtn("🔔  Notifications", false);
 
-        Label activityTitle = createSideTitle("MY ACTIVITY");
-        dailyButton = createMenuButton("↻  Daily Auto-Booking");
-        cartButton = createMenuButton("🛒  My Cart");
-        ordersButton = createMenuButton("▣  Order History");
-        zonesButton = createMenuButton("⌖  Delivery Zones");
-        dailyButton.setOnAction(e -> showPage(dailyButton,
-                new UserDailyBookingPage().getDailyBookingView()));
-        cartButton.setOnAction(e -> showPage(cartButton,
-                new UserCartPage().getCartView(() -> exploreButton.fire())));
-        ordersButton.setOnAction(e -> showPage(ordersButton,
-                new UserOrdersPage().getOrdersView()));
-        zonesButton.setOnAction(e -> showPage(zonesButton,
-                new UserDeliveryZonesPage().getDeliveryZonesView()));
+        Button[] allNavBtns = {
+            btnHome, btnExplore, btnCatalog, btnDeals, btnPrescription,
+            btnDaily, btnCart, btnOrders, btnZones, btnProfile, btnNotifications
+        };
 
-        Label accountTitle = createSideTitle("ACCOUNT");
-        profileButton = createMenuButton("♙  Profile & Settings");
-        notificationsButton = createMenuButton("♧  Notifications");
-        profileButton.setOnAction(e -> showPage(profileButton,
-                new UserProfilePage().getProfileView(customerName, email)));
-        notificationsButton.setOnAction(e -> showPage(notificationsButton,
-                new UserNotificationsPage().getNotificationsView()));
+        btnHome.setOnAction(e -> {
+            setActiveButton(btnHome, allNavBtns);
+            root.setCenter(new UserDashboard().getUserDashboardView(UserData.customerName));
+        });
 
-        Label userName = new Label(customerName);
-        userName.setStyle("-fx-text-fill: #1e293b; -fx-font-size: 11px; -fx-font-weight: bold;");
-        Label userEmail = new Label(email);
-        userEmail.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 9px;");
-        Button signOutButton = new Button("Sign Out");
-        signOutButton.setOnAction(e -> {
-            if (backToLogin != null) {
-                backToLogin.run();
+        btnExplore.setOnAction(e -> {
+            setActiveButton(btnExplore, allNavBtns);
+            root.setCenter(wrapVBoxInScroll(new UserExploreStoresPage().getExploreStoresView()));
+        });
+
+        btnCatalog.setOnAction(e -> {
+            setActiveButton(btnCatalog, allNavBtns);
+            root.setCenter(new UserProductCatalogPage().getProductCatalogView());
+        });
+
+        btnDeals.setOnAction(e -> {
+            setActiveButton(btnDeals, allNavBtns);
+            root.setCenter(new UserDealsPage().getDealsView());
+        });
+
+        btnPrescription.setOnAction(e -> {
+            setActiveButton(btnPrescription, allNavBtns);
+            root.setCenter(wrapVBoxInScroll(new UserPrescriptionPage().getPrescriptionView()));
+        });
+
+        btnDaily.setOnAction(e -> {
+            setActiveButton(btnDaily, allNavBtns);
+            root.setCenter(wrapVBoxInScroll(new UserDailyBookingPage().getDailyBookingView()));
+        });
+
+        btnCart.setOnAction(e -> {
+            setActiveButton(btnCart, allNavBtns);
+            root.setCenter(new UserCartPage().getCartView());
+        });
+
+        btnOrders.setOnAction(e -> {
+            setActiveButton(btnOrders, allNavBtns);
+            root.setCenter(new UserOrdersPage().getOrdersView());
+        });
+
+        btnZones.setOnAction(e -> {
+            setActiveButton(btnZones, allNavBtns);
+            root.setCenter(wrapVBoxInScroll(new UserDeliveryZonesPage().getDeliveryZonesView()));
+        });
+
+        btnProfile.setOnAction(e -> {
+            setActiveButton(btnProfile, allNavBtns);
+            root.setCenter(new UserProfilePage().getProfileView());
+        });
+
+        btnNotifications.setOnAction(e -> {
+            setActiveButton(btnNotifications, allNavBtns);
+            root.setCenter(wrapVBoxInScroll(new UserNotificationsPage().getNotificationsView()));
+        });
+
+        addressCard.setOnMouseClicked(e -> btnZones.fire());
+        cartTopBtn.setOnAction(e -> btnCart.fire());
+        bellIcon.setOnMouseClicked(e -> btnNotifications.fire());
+
+        VBox navMenu = new VBox(3,
+                btnHome, btnExplore, btnCatalog, btnDeals, btnPrescription,
+                btnDaily, btnCart, btnOrders, btnZones, btnProfile, btnNotifications
+        );
+
+        StackPane menuSpacer = new StackPane();
+        VBox.setVgrow(menuSpacer, Priority.ALWAYS);
+
+        String firstLetter = UserData.customerName.length() > 0 ? UserData.customerName.substring(0, 1).toUpperCase() : "C";
+        Label avatar = new Label(firstLetter);
+        avatar.setStyle("-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;");
+        StackPane avatarBox = new StackPane(avatar);
+        avatarBox.setPrefSize(32, 32);
+        avatarBox.setStyle("-fx-background-color: #6366f1; -fx-background-radius: 16px;");
+
+        Label uName = new Label(UserData.customerName);
+        uName.setStyle("-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: bold;");
+        Label uRole = new Label("Customer");
+        uRole.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 10px;");
+        VBox uMeta = new VBox(1, uName, uRole);
+
+        HBox userLeft = new HBox(8, avatarBox, uMeta);
+        userLeft.setAlignment(Pos.CENTER_LEFT);
+
+        Button logoutBtn = new Button("↳");
+        logoutBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-font-size: 14px; -fx-cursor: hand;");
+        logoutBtn.setOnAction(e -> {
+            if (backToLogin != null) backToLogin.run();
+        });
+
+        BorderPane profileCard = new BorderPane();
+        profileCard.setLeft(userLeft);
+        profileCard.setRight(logoutBtn);
+        profileCard.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
+
+        Label darkLabel = new Label("☾ Light");
+        darkLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px;");
+        Label versionLabel = new Label("v2.4 India");
+        versionLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px;");
+
+        BorderPane footerRow = new BorderPane();
+        footerRow.setLeft(darkLabel);
+        footerRow.setRight(versionLabel);
+
+        VBox sidebar = new VBox(12, logoRow, addressCard, navMenu, menuSpacer, profileCard, footerRow);
+        sidebar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 1px 0 0; -fx-padding: 16px 14px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
+
+        themeBtn.setOnAction(e -> {
+            UserData.isDarkMode = !UserData.isDarkMode;
+            com.nearcart.config.ThemeHelper.applyTheme(root, UserData.isDarkMode);
+            if (UserData.isDarkMode) {
+                themeBtn.setText("☀");
+                darkLabel.setText("☀ Dark");
+            } else {
+                themeBtn.setText("🌙");
+                darkLabel.setText("☾ Light");
             }
         });
-        signOutButton.setStyle("-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-size: 10px; -fx-cursor: hand;");
-        Label avatar = new Label(customerName.substring(0, 1));
-        StackPane avatarCircle = new StackPane(avatar);
-        avatarCircle.setPrefSize(28, 28);
-        avatarCircle.setStyle("-fx-background-color: #6845e8; -fx-background-radius: 14px;");
-        avatar.setStyle("-fx-text-fill: #ffffff; -fx-font-size: 11px; -fx-font-weight: bold;");
-        HBox userRow = new HBox(8, avatarCircle, new VBox(2, userName, userEmail), signOutButton);
-        userRow.setAlignment(Pos.CENTER_LEFT);
-        userRow.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 10px; -fx-padding: 9px;");
 
-        Region spacer = new Region();
-        VBox.setVgrow(spacer, Priority.ALWAYS);
-        VBox sidebar = new VBox(10, brandRow, addressCard, discoverTitle,
-                exploreButton, catalogButton, dealsButton, prescriptionButton,
-                activityTitle, dailyButton, cartButton, ordersButton, zonesButton,
-                accountTitle, profileButton, notificationsButton, spacer, userRow);
-        sidebar.setPrefWidth(248);
-        sidebar.setStyle("-fx-background-color: #ffffff; -fx-padding: 16px 14px; -fx-border-color: #e5e7eb; -fx-border-width: 0 1px 0 0;");
+        goDashboard = () -> btnHome.fire();
+        goExplore = () -> btnExplore.fire();
+        goCatalog = () -> btnCatalog.fire();
+        goDeals = () -> btnDeals.fire();
+        goPrescription = () -> btnPrescription.fire();
+        goDaily = () -> btnDaily.fire();
+        goCart = () -> btnCart.fire();
+        goOrders = () -> btnOrders.fire();
+        goZones = () -> btnZones.fire();
+        goProfile = () -> btnProfile.fire();
+        goNotifications = () -> btnNotifications.fire();
+        refreshHeader = () -> {
+            cartTopBtn.setText("🛒 Cart (" + UserData.getCartItemCount() + ")");
+            bellIcon.setText("🔔 " + UserData.orderList.size());
+            deliverAddress.setText("📍 " + UserData.deliveryAddress);
+            uName.setText(UserData.customerName);
+        };
+
+        // Smooth fade when switching tabs + keep dark mode applied
+        root.centerProperty().addListener((obs, oldNode, newNode) -> {
+            if (newNode != null) {
+                if (UserData.isDarkMode) {
+                    com.nearcart.config.ThemeHelper.applyTheme(newNode, true);
+                }
+                FadeTransition fade = new FadeTransition(Duration.millis(120), newNode);
+                fade.setFromValue(0.65);
+                fade.setToValue(1.0);
+                fade.play();
+            }
+        });
+
+        root.setTop(navBar);
         root.setLeft(sidebar);
-        return sidebar;
-    }
-
-    private HBox createTopBar() {
-        TextField searchField = new TextField();
-        searchField.setPromptText("⌕  Search local stores, groceries, medicines, snacks...");
-        searchField.setPrefHeight(44);
-        searchField.setStyle("-fx-background-color: #ffffff; -fx-text-fill: #172033; -fx-prompt-text-fill: #94a3b8; -fx-background-radius: 22px; -fx-border-color: #e2e8f0; -fx-border-radius: 22px; -fx-padding: 10px 16px; -fx-font-size: 12px; -fx-font-family: 'Segoe UI';");
-        searchField.setOnAction(e -> showPage(catalogButton,
-                new UserProductCatalogPage().getProductCatalogView(
-                        "All Categories", false, searchField.getText().trim())));
-        HBox.setHgrow(searchField, Priority.ALWAYS);
-
-        Label deliveryBadge = new Label("⚡ 15-Min Delivery Guarantee");
-        deliveryBadge.setStyle("-fx-background-color: #ecfdf5; -fx-text-fill: #047857; -fx-background-radius: 18px; -fx-padding: 9px 13px; -fx-font-size: 10px; -fx-font-weight: bold;");
-        Button topNotificationsButton = new Button("🔔");
-        topNotificationsButton.setStyle("-fx-background-color: #ffffff; -fx-text-fill: #475569; -fx-font-size: 11px; -fx-background-radius: 18px; -fx-border-color: #e5e7eb; -fx-border-radius: 18px; -fx-padding: 8px 10px; -fx-cursor: hand;");
-        topNotificationsButton.setOnAction(e -> notificationsButton.fire());
-        Button topCartButton = new Button("🛒  Cart");
-        topCartButton.setStyle("-fx-background-color: #4f46e5; -fx-text-fill: #ffffff; -fx-font-size: 11px; -fx-font-weight: bold; -fx-background-radius: 20px; -fx-padding: 9px 16px; -fx-cursor: hand;");
-        topCartButton.setOnAction(e -> cartButton.fire());
-
-        HBox rightButtons = new HBox(12, deliveryBadge, topNotificationsButton, topCartButton);
-        rightButtons.setAlignment(Pos.CENTER_RIGHT);
-        HBox topBar = new HBox(18, searchField, rightButtons);
-        topBar.setAlignment(Pos.CENTER_LEFT);
-        topBar.setStyle("-fx-background-color: #ffffff; -fx-padding: 14px 24px; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1px 0;");
-        topBar.setPrefHeight(76);
-        return topBar;
-    }
-
-    private String getCustomerName(String email) {
-        if (email == null || email.trim().isEmpty()) {
-            return "Customer";
+        root.setCenter(new UserDashboard().getUserDashboardView(UserData.customerName));
+        if (UserData.isDarkMode) {
+            themeBtn.setText("☀");
+            darkLabel.setText("☀ Dark");
+            com.nearcart.config.ThemeHelper.applyTheme(root, true);
         }
-        int atPosition = email.indexOf("@");
-        String name = atPosition > 0 ? email.substring(0, atPosition) : email;
-        return name.substring(0, 1).toUpperCase() + name.substring(1);
+
+        new Thread(() -> {
+            new ShopController().loadProducts();
+            new UserController().loadOrders(UserData.customerEmail);
+            Platform.runLater(() -> {
+                if (refreshHeader != null) refreshHeader.run();
+                if (goDashboard != null) goDashboard.run();
+            });
+        }).start();
+
+        return new Scene(root, SplashPage.screenWidth, SplashPage.screenHeight);
     }
 
-    private Label createSideTitle(String text) {
-        Label title = new Label(text);
-        title.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 9px; -fx-font-weight: bold; -fx-padding: 4px 5px 0 5px;");
-        return title;
+    private Button createNavBtn(String text, boolean isActive) {
+        Button btn = new Button(text);
+        btn.setMaxWidth(Double.MAX_VALUE);
+        btn.setAlignment(Pos.CENTER_LEFT);
+        btn.setStyle(isActive ? activeStyle : inactiveStyle);
+        return btn;
     }
 
-    private Button createMenuButton(String text) {
-        Button button = new Button(text);
-        button.setMaxWidth(Double.MAX_VALUE);
-        button.setAlignment(Pos.CENTER_LEFT);
-        setMenuButtonStyle(button, false);
-        button.setOnMouseEntered(e -> {
-            if (button != activeButton) {
-                button.setStyle("-fx-background-color: #eaf6ee; -fx-text-fill: #087443; -fx-background-radius: 9px; -fx-font-size: 13px; -fx-font-family: 'Segoe UI'; -fx-padding: 9px; -fx-cursor: hand;");
-            }
-        });
-        button.setOnMouseExited(e -> {
-            if (button != activeButton) {
-                setMenuButtonStyle(button, false);
-            }
-        });
-        return button;
-    }
-
-    private void setMenuButtonStyle(Button button, boolean selected) {
-        if (selected) {
-            button.setStyle("-fx-background-color: #eaf6ee; -fx-text-fill: #087443; -fx-background-radius: 9px; -fx-border-color: #138a45; -fx-border-width: 0 0 0 3px; -fx-border-radius: 9px; -fx-font-size: 13px; -fx-font-weight: bold; -fx-font-family: 'Segoe UI'; -fx-padding: 9px; -fx-cursor: hand;");
-        } else {
-            button.setStyle("-fx-background-color: transparent; -fx-text-fill: #475569; -fx-background-radius: 9px; -fx-font-size: 13px; -fx-font-family: 'Segoe UI'; -fx-padding: 9px; -fx-cursor: hand;");
+    private void setActiveButton(Button activeBtn, Button[] allBtns) {
+        for (int i = 0; i < allBtns.length; i++) {
+            allBtns[i].setStyle(allBtns[i] == activeBtn ? activeStyle : inactiveStyle);
         }
     }
 
-    private void showPage(Button selectedButton, VBox page) {
-        if (activeButton != null) {
-            setMenuButtonStyle(activeButton, false);
-        }
-        activeButton = selectedButton;
-        setMenuButtonStyle(activeButton, true);
-        contentScroll.setContent(page);
-        contentScroll.setVvalue(0);
+    private ScrollPane wrapVBoxInScroll(VBox pageBox) {
+        pageBox.setStyle("-fx-background-color: #f8fafc; -fx-padding: 24px;");
+        ScrollPane scroll = new ScrollPane(pageBox);
+        scroll.setFitToWidth(true);
+        scroll.setStyle("-fx-background-color: transparent; -fx-background: #f8fafc; -fx-border-color: transparent;");
+        return scroll;
     }
 }

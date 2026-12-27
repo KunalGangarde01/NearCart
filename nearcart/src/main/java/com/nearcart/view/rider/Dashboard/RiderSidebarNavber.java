@@ -1,7 +1,9 @@
 package com.nearcart.view.rider.Dashboard;
 
+import com.nearcart.controller.rider.RiderController;
 import com.nearcart.view.SplashPage;
 import javafx.animation.FadeTransition;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -35,7 +37,7 @@ public class RiderSidebarNavber {
         Label title = new Label("NearCart Rider Fleet");
         title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
 
-        Label locationBadge = new Label("Pune City Operations");
+        Label locationBadge = new Label("India Operations");
         locationBadge.setStyle("-fx-background-color: #f1f5f9; -fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4px 10px; -fx-background-radius: 20px; -fx-font-family: System;");
 
         HBox leftNav = new HBox(12, title, locationBadge);
@@ -225,18 +227,11 @@ public class RiderSidebarNavber {
 
         themeBtn.setOnAction(e -> {
             RiderData.isDarkMode = !RiderData.isDarkMode;
+            com.nearcart.config.ThemeHelper.applyTheme(root, RiderData.isDarkMode);
             if (RiderData.isDarkMode) {
-                navBar.setStyle("-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
-                sidebar.setStyle("-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 0 1px 0 0; -fx-padding: 20px 14px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
-                title.setStyle("-fx-text-fill: #f8fafc; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
-                brandTitle.setStyle("-fx-text-fill: #f8fafc; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
                 themeBtn.setText("☀");
                 darkLabel.setText("☀ Dark");
             } else {
-                navBar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
-                sidebar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 1px 0 0; -fx-padding: 20px 14px; -fx-min-width: 240px; -fx-pref-width: 240px; -fx-max-width: 240px;");
-                title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
-                brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
                 themeBtn.setText("🌙");
                 darkLabel.setText("☾ Light");
             }
@@ -261,11 +256,14 @@ public class RiderSidebarNavber {
             }
         };
 
-        // Smooth fade when switching tabs
+        // Smooth fade when switching tabs + keep dark mode applied
         root.centerProperty().addListener((obs, oldNode, newNode) -> {
             if (newNode != null) {
-                FadeTransition fade = new FadeTransition(Duration.millis(180), newNode);
-                fade.setFromValue(0.4);
+                if (RiderData.isDarkMode) {
+                    com.nearcart.config.ThemeHelper.applyTheme(newNode, true);
+                }
+                FadeTransition fade = new FadeTransition(Duration.millis(120), newNode);
+                fade.setFromValue(0.65);
                 fade.setToValue(1.0);
                 fade.play();
             }
@@ -275,6 +273,19 @@ public class RiderSidebarNavber {
         root.setTop(navBar);
         root.setLeft(sidebar);
         root.setCenter(defaultDash.getRiderDashboardView());
+        if (RiderData.isDarkMode) {
+            themeBtn.setText("☀");
+            darkLabel.setText("☀ Dark");
+            com.nearcart.config.ThemeHelper.applyTheme(root, true);
+        }
+
+        new Thread(() -> {
+            new RiderController().loadTasks();
+            Platform.runLater(() -> {
+                if (refreshSidebar != null) refreshSidebar.run();
+                if (goDashboard != null) goDashboard.run();
+            });
+        }).start();
 
         return new Scene(root, SplashPage.screenWidth, SplashPage.screenHeight);
     }

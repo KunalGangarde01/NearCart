@@ -124,7 +124,7 @@ public class RiderDeliveriesPage {
             int nextNum = RiderData.taskList.size() + 101;
             RiderData.taskList.add(0, new RiderData.DeliveryTask(
                     "TSK-" + nextNum, "#ORD-2406-0" + nextNum,
-                    "Pune Daily Mart", "Shop 14, Baner Road, Pune",
+                    "Fresh Local Mart", "Shop 14, Local Zone Road, India",
                     "Neha Patil", "Near Balewadi Stadium, Flat 201", "+91 98500 12345",
                     "2.1 km", 70, "1x Fortune Oil 1L, 2x Maggi Noodles", "Available", "Just now"
             ));

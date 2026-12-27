@@ -10,7 +10,7 @@ public class RiderData {
     public static String riderPhone = "+91 98224 55667";
     public static String vehicleModel = "Honda Activa 6G";
     public static String vehicleNumber = "MH-12-TR-4821";
-    public static String zoneName = "Baner - Balewadi Cluster";
+    public static String zoneName = "Local Delivery Zone";
     public static boolean isOnline = true;
     public static boolean isDarkMode = false;
 

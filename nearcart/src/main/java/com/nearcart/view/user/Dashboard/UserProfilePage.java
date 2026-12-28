@@ -45,6 +45,8 @@ public class UserProfilePage {
                     if (loc != null) {
                         addrField.setText(loc.fullAddress);
                         UserData.deliveryAddress = loc.fullAddress;
+                        UserData.customerLat = loc.latNum;
+                        UserData.customerLng = loc.lngNum;
                         if (UserSidebarNavbar.refreshHeader != null) UserSidebarNavbar.refreshHeader.run();
                     }
                 });

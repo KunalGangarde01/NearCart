@@ -9,6 +9,8 @@ public class UserData {
     public static String customerEmail = "customer@nearcart.com";
     public static String customerPhone = "";
     public static String deliveryAddress = "Select Delivery Address";
+    public static double customerLat = 18.4585;
+    public static double customerLng = 73.8310;
     public static boolean isDarkMode = false;
 
     // Cart Item

@@ -182,6 +182,10 @@ public class UserCartPage {
                 ShopData.storeName, ShopData.storeAddress,
                 UserData.customerName, UserData.deliveryAddress, UserData.customerPhone,
                 "2.0 km", 50, itemsText.replace("\n", ", "), "Available", "Just now");
+        riderTask.shopLat = ShopData.storeLatNum;
+        riderTask.shopLng = ShopData.storeLngNum;
+        riderTask.dropLat = UserData.customerLat;
+        riderTask.dropLng = UserData.customerLng;
 
         UserData.orderList.add(0, custOrder);
         ShopData.orderList.add(0, shopOrder);

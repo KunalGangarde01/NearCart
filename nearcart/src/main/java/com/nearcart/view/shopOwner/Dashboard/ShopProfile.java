@@ -149,6 +149,8 @@ public class ShopProfile {
                         ShopData.storeAddress = loc.fullAddress;
                         ShopData.storeLat = loc.lat;
                         ShopData.storeLng = loc.lng;
+                        ShopData.storeLatNum = loc.latNum;
+                        ShopData.storeLngNum = loc.lngNum;
                         coordLabel.setText("📍 " + loc.lat + ", " + loc.lng);
                         mapPlaceholderText.setText(loc.city + " • Delivery Radius: " + ShopData.deliveryRadius + " km");
                     }

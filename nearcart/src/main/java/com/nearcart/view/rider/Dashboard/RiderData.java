@@ -10,7 +10,7 @@ public class RiderData {
     public static String riderPhone = "+91 98224 55667";
     public static String vehicleModel = "Honda Activa 6G";
     public static String vehicleNumber = "MH-12-TR-4821";
-    public static String zoneName = "Local Delivery Zone";
+    public static String zoneName = "Narhe, Pune (411041)";
     public static boolean isOnline = true;
     public static boolean isDarkMode = false;
 
@@ -34,10 +34,10 @@ public class RiderData {
         public String itemsSummary;
         public String status; // "Available", "Picked Up", "On the Way", "Delivered"
         public String timeAgo;
-        public double shopLat = 18.5590;
-        public double shopLng = 73.7868;
-        public double dropLat = 18.5712;
-        public double dropLng = 73.7795;
+        public double shopLat = 18.4481;
+        public double shopLng = 73.8226;
+        public double dropLat = 18.4585;
+        public double dropLng = 73.8310;
 
         public DeliveryTask(String taskId, String orderId, String shopName, String shopAddress,
                             String customerName, String customerAddress, String customerPhone,

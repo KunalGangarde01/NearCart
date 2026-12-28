@@ -17,14 +17,12 @@ public class RiderProfilePage {
 
     public ScrollPane getRiderProfileView() {
 
-        // 1. PAGE HEADER
         Label pageHeading = new Label("Rider Profile & Vehicle Settings");
         pageHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
         Label pageSubHeading = new Label("Manage your duty availability, delivery zone, vehicle details, and verified documents");
         pageSubHeading.setStyle("-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-family: System;");
         VBox headerBox = new VBox(3, pageHeading, pageSubHeading);
 
-        // 2. DUTY STATUS CARD
         Label dutyTitle = new Label("⏻  Rider Duty Availability");
         dutyTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 14px; -fx-font-weight: bold;");
         Label dutySub = new Label("Turn off when taking a break so new pickup requests are paused.");
@@ -46,7 +44,6 @@ public class RiderProfilePage {
         dutyCard.setRight(onlineCheck);
         dutyCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px 20px;");
 
-        // 3. PERSONAL & VEHICLE INFORMATION CARD
         Label infoTitle = new Label("Personal & Vehicle Information");
         infoTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;");
 
@@ -103,7 +100,6 @@ public class RiderProfilePage {
         VBox infoCard = new VBox(14, infoTitle, row1, zoneBox, row2);
         infoCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 20px;");
 
-        // 4. VERIFIED DOCUMENTS CARD
         Label docTitle = new Label("KYC & Vehicle Documents");
         docTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;");
 
@@ -116,7 +112,6 @@ public class RiderProfilePage {
         VBox docsCard = new VBox(12, docTitle, docsRow);
         docsCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 20px;");
 
-        // 5. SAVE BUTTON
         Label statusMsg = new Label();
         statusMsg.setVisible(false);
 

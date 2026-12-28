@@ -14,7 +14,6 @@ public class RiderEarningsPage {
 
     public ScrollPane getRiderEarningsView() {
 
-        // 1. HEADER
         Label pageHeading = new Label("Earnings, Tips & Wallet");
         pageHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
         Label pageSub = new Label("Track your daily delivery payouts, customer tips, weekly bonuses, and bank withdrawals");
@@ -28,7 +27,6 @@ public class RiderEarningsPage {
         headerRow.setLeft(titleBox);
         headerRow.setRight(withdrawBtn);
 
-        // 2. STATS CARDS ROW (3 Cards)
         Label c1Title = new Label("WALLET BALANCE");
         c1Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold;");
         Label c1Val = new Label("₹" + RiderData.walletBalance);
@@ -92,7 +90,6 @@ public class RiderEarningsPage {
             }
         });
 
-        // 3. PAYOUT HISTORY TABLE
         Label historyTitle = new Label("Weekly Payout & Withdrawal History");
         historyTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;");
         Label historySub = new Label("Direct bank/UPI deposits processed for " + RiderData.riderName);

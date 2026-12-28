@@ -24,7 +24,6 @@ public class AdminCategories {
 
     public ScrollPane getCategoriesView() {
 
-        // 1. HEADER
         Label pageHeading = new Label("Master Item Catalog & Categories");
         pageHeading.setStyle(
                 "-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -41,7 +40,6 @@ public class AdminCategories {
         headerRow.setLeft(titleBox);
         headerRow.setRight(addItemBtn);
 
-        // 2. INLINE ADD / EDIT FORM
         Label formHeading = new Label("Add Item to Master Catalog");
         formHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;");
 
@@ -139,7 +137,6 @@ public class AdminCategories {
         formBox.setVisible(false);
         formBox.setManaged(false);
 
-        // 3. SEARCH & CATEGORY FILTER
         Label searchIcon = new Label("🔍");
         searchIcon.setStyle("-fx-text-fill: #94a3b8;");
         TextField searchField = new TextField();
@@ -163,7 +160,6 @@ public class AdminCategories {
         HBox filterRow = new HBox(14, searchBar, filterCombo);
         filterRow.setAlignment(Pos.CENTER_LEFT);
 
-        // 4. TABLE HEADER & ROWS
         HBox tableHeader = new HBox(10,
                 createHeaderLbl("Product", 260),
                 createHeaderLbl("Category", 150),

@@ -57,24 +57,20 @@ public class SplashPage extends Application {
         primaryStage = stage;
         primaryStage.setTitle("NearCart - Hyperlocal Quick Commerce");
 
-        // Initialize Firebase in background
         new Thread(() -> FirebaseConfig.init()).start();
 
         Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
         screenWidth = screenBounds.getWidth();
         screenHeight = screenBounds.getHeight();
 
-        // 1. Background Image Layer (Light Cartoon Neighborhood)
         ImageView bgView = loadBackgroundImage();
         bgView.setFitWidth(screenWidth);
         bgView.setFitHeight(screenHeight);
         bgView.setPreserveRatio(false);
 
-        // Soft light overlay so foreground elements always pop cleanly
         Pane lightOverlay = new Pane();
         lightOverlay.setStyle("-fx-background-color: rgba(248, 250, 252, 0.35);");
 
-        // 2. Animated Drifting Clouds in Sky
         Pane skyLayer = new Pane();
         skyLayer.setPickOnBounds(false);
         Group cloud1 = createCloud(1.0);
@@ -97,7 +93,6 @@ public class SplashPage extends Application {
         cloud2Move.setCycleCount(Animation.INDEFINITE);
         cloud2Move.play();
 
-        // 3. Brand Header (Vector Logo + Title)
         StackPane vectorLogo = createVectorLogo();
         Label brandName = new Label("NearCart");
         brandName.setStyle(
@@ -118,7 +113,6 @@ public class SplashPage extends Application {
                 + "-fx-padding: 20px 36px; "
                 + "-fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 24, 0, 0, 8);");
 
-        // 4. Cartoon Video-Style Delivery Stage (Store -> Rider -> Customer)
         double stageW = 920;
         double stageH = 260;
         Pane cartoonStage = new Pane();
@@ -126,7 +120,6 @@ public class SplashPage extends Application {
         cartoonStage.setMinSize(stageW, stageH);
         cartoonStage.setMaxSize(stageW, stageH);
 
-        // Sidewalk & Asphalt Road
         Rectangle sidewalk = new Rectangle(0, 198, stageW, 14);
         sidewalk.setArcWidth(10);
         sidewalk.setArcHeight(10);
@@ -137,7 +130,6 @@ public class SplashPage extends Application {
         road.setArcHeight(16);
         road.setFill(Color.web("#334155"));
 
-        // Road center dashed lines
         Pane dashesPane = new Pane();
         for (int i = 20; i < stageW - 30; i += 52) {
             Rectangle dash = new Rectangle(i, 230, 28, 4);
@@ -147,16 +139,13 @@ public class SplashPage extends Application {
             dashesPane.getChildren().add(dash);
         }
 
-        // Green delivery progress strip along top of road
         Rectangle progressStrip = new Rectangle(140, 210, 0, 4);
         progressStrip.setFill(Color.web("#10b981"));
 
-        // Left: Cartoon Store
         Group storeGroup = createCartoonStore();
         storeGroup.setLayoutX(35);
         storeGroup.setLayoutY(58);
 
-        // Right: Cartoon Customer House & Character
         Group customerArm = new Group();
         Group parcelBox = createParcelBox();
         parcelBox.setLayoutX(748);
@@ -166,7 +155,6 @@ public class SplashPage extends Application {
         customerGroup.setLayoutX(735);
         customerGroup.setLayoutY(48);
 
-        // Moving: Cartoon Delivery Scooter & Rider
         Group frontWheel = createCartoonWheel();
         Group rearWheel = createCartoonWheel();
         Group riderScooter = createCartoonRider(frontWheel, rearWheel);
@@ -178,7 +166,6 @@ public class SplashPage extends Application {
                 storeGroup, customerGroup, parcelBox, riderScooter
         );
 
-        // 5. Status Pill & Skip Button
         Circle liveDot = new Circle(5, Color.web("#10b981"));
         Label statusLabel = new Label("Packing your order at NearCart Mart...");
         statusLabel.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 13px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -220,8 +207,6 @@ public class SplashPage extends Application {
 
         primaryStage.show();
 
-        // --- Start Cartoon Video Animations ---
-        // Spin scooter wheels
         frontWheelSpin = new RotateTransition(Duration.millis(350), frontWheel);
         frontWheelSpin.setByAngle(360);
         frontWheelSpin.setCycleCount(Animation.INDEFINITE);
@@ -232,26 +217,22 @@ public class SplashPage extends Application {
         rearWheelSpin.setCycleCount(Animation.INDEFINITE);
         rearWheelSpin.play();
 
-        // Subtle scooter bounce
         scooterBounce = new TranslateTransition(Duration.millis(180), riderScooter);
         scooterBounce.setByY(-2.5);
         scooterBounce.setAutoReverse(true);
         scooterBounce.setCycleCount(Animation.INDEFINITE);
 
-        // Store pop when order leaves
         ScaleTransition storePop = new ScaleTransition(Duration.millis(300), storeGroup);
         storePop.setToX(1.06);
         storePop.setToY(1.06);
         storePop.setAutoReverse(true);
         storePop.setCycleCount(2);
 
-        // Move rider from Store to Customer
         double travelDistance = 530;
         riderMove = new TranslateTransition(Duration.seconds(2.5), riderScooter);
         riderMove.setFromX(0);
         riderMove.setToX(travelDistance);
 
-        // Timeline for status updates, parcel drop, waving customer, and auto-redirect
         splashTimer = new Timeline(
                 new KeyFrame(Duration.ZERO, new KeyValue(progressStrip.widthProperty(), 0)),
                 new KeyFrame(Duration.seconds(0.8), e -> statusLabel.setText("Delivery rider is on the way!"),
@@ -262,12 +243,10 @@ public class SplashPage extends Application {
                     rearWheelSpin.stop();
                     scooterBounce.stop();
 
-                    // Show parcel box at doorstep
                     FadeTransition boxFade = new FadeTransition(Duration.millis(250), parcelBox);
                     boxFade.setToValue(1.0);
                     boxFade.play();
 
-                    // Customer waves hand happily
                     RotateTransition wave = new RotateTransition(Duration.millis(220), customerArm);
                     wave.setFromAngle(0);
                     wave.setToAngle(-35);
@@ -346,7 +325,6 @@ public class SplashPage extends Application {
         bg.setArcHeight(16);
         bg.setFill(Color.web("#10b981"));
 
-        // Simple vector shopping cart inside logo
         Polygon basket = new Polygon(
                 14.0, 18.0,
                 38.0, 18.0,
@@ -377,7 +355,7 @@ public class SplashPage extends Application {
     }
 
     private Group createCartoonStore() {
-        // Store building body
+
         Rectangle wall = new Rectangle(12, 42, 118, 100);
         wall.setArcWidth(10);
         wall.setArcHeight(10);
@@ -385,7 +363,6 @@ public class SplashPage extends Application {
         wall.setStroke(Color.web("#cbd5e1"));
         wall.setStrokeWidth(2);
 
-        // Top sign board
         Rectangle signBoard = new Rectangle(22, 16, 98, 22);
         signBoard.setArcWidth(8);
         signBoard.setArcHeight(8);
@@ -395,7 +372,6 @@ public class SplashPage extends Application {
         signText.setLayoutY(20);
         signText.setStyle("-fx-text-fill: #6ee7b7; -fx-font-size: 9.5px; -fx-font-weight: bold; -fx-font-family: System;");
 
-        // Striped awning
         Group awning = new Group();
         for (int i = 0; i < 6; i++) {
             Rectangle stripe = new Rectangle(6 + (i * 21.5), 38, 21.5, 22);
@@ -407,7 +383,6 @@ public class SplashPage extends Application {
             awning.getChildren().add(stripe);
         }
 
-        // Glass window & door
         Rectangle window = new Rectangle(24, 72, 46, 40);
         window.setArcWidth(6);
         window.setArcHeight(6);
@@ -442,11 +417,9 @@ public class SplashPage extends Application {
         frontWheel.setLayoutX(78);
         frontWheel.setLayoutY(58);
 
-        // Headlight glow beam
         Polygon beam = new Polygon(88.0, 32.0, 145.0, 18.0, 145.0, 48.0);
         beam.setFill(Color.web("#fde047", 0.35));
 
-        // Delivery Box on back of scooter
         Rectangle deliveryBox = new Rectangle(2, 18, 28, 24);
         deliveryBox.setArcWidth(6);
         deliveryBox.setArcHeight(6);
@@ -458,7 +431,6 @@ public class SplashPage extends Application {
         boxLogo.setLayoutY(23);
         boxLogo.setStyle("-fx-text-fill: #ffffff; -fx-font-size: 9px; -fx-font-weight: bold;");
 
-        // Scooter Body & Front Shield
         Rectangle deck = new Rectangle(12, 42, 62, 14);
         deck.setArcWidth(12);
         deck.setArcHeight(12);
@@ -469,13 +441,11 @@ public class SplashPage extends Application {
 
         Circle headlight = new Circle(81, 30, 5, Color.web("#fef08a"));
 
-        // Seat
         Rectangle seat = new Rectangle(30, 35, 24, 8);
         seat.setArcWidth(6);
         seat.setArcHeight(6);
         seat.setFill(Color.web("#1e293b"));
 
-        // Rider Body, Arm, Head & Helmet
         Rectangle torso = new Rectangle(36, 14, 16, 22);
         torso.setArcWidth(8);
         torso.setArcHeight(8);
@@ -501,13 +471,12 @@ public class SplashPage extends Application {
     }
 
     private Group createCartoonCustomerHouse(Group customerArm) {
-        // House roof
+
         Polygon roof = new Polygon(15.0, 52.0, 85.0, 8.0, 155.0, 52.0);
         roof.setFill(Color.web("#f97316"));
         roof.setStroke(Color.web("#ea580c"));
         roof.setStrokeWidth(2);
 
-        // House wall
         Rectangle wall = new Rectangle(28, 52, 114, 100);
         wall.setArcWidth(8);
         wall.setArcHeight(8);
@@ -515,7 +484,6 @@ public class SplashPage extends Application {
         wall.setStroke(Color.web("#fde68a"));
         wall.setStrokeWidth(2);
 
-        // Window & Door
         Rectangle window = new Rectangle(42, 74, 34, 32);
         window.setArcWidth(6);
         window.setArcHeight(6);
@@ -528,7 +496,6 @@ public class SplashPage extends Application {
         door.setArcHeight(6);
         door.setFill(Color.web("#b45309"));
 
-        // Smiling Cartoon Customer standing next to porch
         Circle head = new Circle(16, 104, 10, Color.web("#fdba74"));
         Circle hair = new Circle(15, 99, 9, Color.web("#1e293b"));
         Rectangle shirt = new Rectangle(7, 114, 18, 22);
@@ -538,7 +505,6 @@ public class SplashPage extends Application {
         Rectangle legs = new Rectangle(9, 134, 14, 18);
         legs.setFill(Color.web("#1e293b"));
 
-        // Waving arm
         Line armLine = new Line(0, 0, -10, -12);
         armLine.setStroke(Color.web("#fdba74"));
         armLine.setStrokeWidth(4);

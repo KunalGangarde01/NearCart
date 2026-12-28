@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 public class ShopData {
 
-    // Store profile details
     public static String storeName = "Fresh Local Mart";
     public static String branchName = "Narhe Branch, Pune";
     public static String ownerName = "Vikram Patil";
@@ -19,10 +18,8 @@ public class ShopData {
     public static double storeLngNum = 73.8226;
     public static boolean isStoreLive = true;
 
-    // Simple theme flag for dark mode toggle
     public static boolean isDarkMode = false;
 
-    // Simple Order class
     public static class OrderItem {
         public String orderId;
         public String date;
@@ -32,7 +29,7 @@ public class ShopData {
         public String itemsText;
         public int totalAmount;
         public String courierName;
-        public String status; // "New", "Accepted", "Preparing", "Out for Delivery", "Completed"
+        public String status;
 
         public OrderItem(String orderId, String date, String customerName, String customerPhone, String address, String itemsText, int totalAmount, String courierName, String status) {
             this.orderId = orderId;
@@ -47,7 +44,6 @@ public class ShopData {
         }
     }
 
-    // Simple Product class
     public static class ProductItem {
         public String name;
         public String brand;
@@ -57,7 +53,7 @@ public class ShopData {
         public int price;
         public int mrp;
         public int stock;
-        public String status; // "Active", "Out of Stock", "Paused"
+        public String status;
         public String imageUrl = "";
         public String storeName = "Fresh Local Mart";
 
@@ -84,7 +80,6 @@ public class ShopData {
         }
     }
 
-    // Simple Offer class
     public static class OfferItem {
         public String code;
         public String title;
@@ -105,7 +100,6 @@ public class ShopData {
         }
     }
 
-    // Simple Review class
     public static class ReviewItem {
         public String customerName;
         public String avatarLetter;

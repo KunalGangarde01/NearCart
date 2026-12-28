@@ -70,7 +70,6 @@ public class ShopOrdersPage {
 
         HBox topColumnsRow = new HBox(14, colNew, colAccepted, colPreparing, colOut);
 
-        // Completed section
         Label colCompTitle = new Label("Completed Orders");
         colCompTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 13px; -fx-font-weight: bold; -fx-font-family: System;");
         compCountLabel.setStyle("-fx-background-color: #ffffff; -fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 2px 7px; -fx-background-radius: 10px;");

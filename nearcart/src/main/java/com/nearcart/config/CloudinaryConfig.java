@@ -18,7 +18,6 @@ public class CloudinaryConfig {
     private static final String UPLOAD_PRESET = "default-1";
     private static final HashMap<String, Image> imageCache = new HashMap<>();
 
-    // Fast cached image loader with Cloudinary auto-resize (w_200,q_auto:low,f_jpg)
     public static Image getFastImage(String url, double w, double h) {
         if (url == null || url.isEmpty()) {
             return null;
@@ -36,7 +35,6 @@ public class CloudinaryConfig {
         return img;
     }
 
-    // Upload an image or PDF file to Cloudinary and return its secure_url (or null if failed)
     public static String uploadFile(File file) {
         if (file == null || !file.exists()) {
             return null;
@@ -45,13 +43,11 @@ public class CloudinaryConfig {
             String boundary = "NearCartBoundary" + System.currentTimeMillis();
             ByteArrayOutputStream body = new ByteArrayOutputStream();
 
-            // Part 1: upload_preset
             String presetPart = "--" + boundary + "\r\n"
                     + "Content-Disposition: form-data; name=\"upload_preset\"\r\n\r\n"
                     + UPLOAD_PRESET + "\r\n";
             body.write(presetPart.getBytes(StandardCharsets.UTF_8));
 
-            // Part 2: file bytes
             String fileHeader = "--" + boundary + "\r\n"
                     + "Content-Disposition: form-data; name=\"file\"; filename=\"" + file.getName() + "\"\r\n"
                     + "Content-Type: application/octet-stream\r\n\r\n";

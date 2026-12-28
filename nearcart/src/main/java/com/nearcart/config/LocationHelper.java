@@ -35,8 +35,6 @@ public class LocationHelper {
         }
     }
 
-    // Detect real device location via Windows Location Services + Nominatim reverse-geocoding,
-    // falling back to IP geolocation if Windows Location is disabled.
     public static LocationResult detectCurrentLocation() {
         double[] coords = detectWindowsCoordinates();
         if (coords != null) {

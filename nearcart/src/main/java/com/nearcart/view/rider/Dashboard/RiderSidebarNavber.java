@@ -20,7 +20,6 @@ public class RiderSidebarNavber {
 
     BorderPane root = new BorderPane();
 
-    // Simple static actions for switching tabs and refreshing header
     public static Runnable goDashboard;
     public static Runnable goDeliveries;
     public static Runnable goRoute;
@@ -33,7 +32,6 @@ public class RiderSidebarNavber {
 
     public Scene getRiderShellScene(Runnable backToSplash) {
 
-        // 1. TOP NAVBAR
         Label title = new Label("NearCart Rider Fleet");
         title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
 
@@ -71,7 +69,6 @@ public class RiderSidebarNavber {
         navBar.setRight(rightNav);
         navBar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
 
-        // 2. LEFT SIDEBAR
         Label brandTitle = new Label("NearCart");
         brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label brandSub = new Label("RIDER PORTAL");
@@ -256,7 +253,6 @@ public class RiderSidebarNavber {
             }
         };
 
-        // Smooth fade when switching tabs + keep dark mode applied
         root.centerProperty().addListener((obs, oldNode, newNode) -> {
             if (newNode != null) {
                 if (RiderData.isDarkMode) {

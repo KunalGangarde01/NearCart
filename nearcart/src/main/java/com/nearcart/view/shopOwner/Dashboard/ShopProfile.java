@@ -18,7 +18,6 @@ public class ShopProfile {
 
     public ScrollPane getShopProfileView() {
 
-        // 1. PAGE HEADER
         Label pageHeading = new Label("Store Profile & Settings");
         pageHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
 
@@ -27,7 +26,6 @@ public class ShopProfile {
 
         VBox headerBox = new VBox(3, pageHeading, pageSubHeading);
 
-        // 2. HOLIDAY / VACATION MODE CARD
         Label powerIcon = new Label("⏻");
         powerIcon.setStyle("-fx-text-fill: #059669; -fx-font-size: 14px; -fx-font-weight: bold;");
 
@@ -57,7 +55,6 @@ public class ShopProfile {
         holidayCard.setRight(storeActiveCheck);
         holidayCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px 20px;");
 
-        // 3. GENERAL BUSINESS INFORMATION CARD
         Label generalTitle = new Label("General Business Information");
         generalTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
 
@@ -82,7 +79,6 @@ public class ShopProfile {
         VBox generalCard = new VBox(14, generalTitle, nameBox, addressBox, contactBox);
         generalCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 20px;");
 
-        // 4. OPERATING PARAMETERS CARD
         Label opTitle = new Label("Operating Parameters");
         opTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
 
@@ -108,7 +104,6 @@ public class ShopProfile {
         minOrderField.setStyle("-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 8px 12px; -fx-font-size: 12.5px; -fx-text-fill: #1e293b;");
         VBox minOrderBox = new VBox(6, minOrderLabel, minOrderField);
 
-        // Store Geolocation Pin & Map View
         Label geoLabel = new Label("Store Geolocation Pin");
         geoLabel.setStyle("-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: 500; -fx-font-family: System;");
         Button detectStoreLocBtn = new Button("📍 Use Current Location");
@@ -163,7 +158,6 @@ public class ShopProfile {
         VBox operatingCard = new VBox(14, opTitle, timingRadiusRow, minOrderBox, mapBox);
         operatingCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 20px;");
 
-        // 5. BOTTOM SAVE ACTION BUTTON + STATUS MESSAGE
         Label statusMsg = new Label();
         statusMsg.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
         statusMsg.setVisible(false);

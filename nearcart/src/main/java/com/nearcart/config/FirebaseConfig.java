@@ -15,7 +15,6 @@ public class FirebaseConfig {
 
     private static boolean initialized = false;
 
-    // Initialize Firebase once using the Admin SDK JSON file in project root
     public static void init() {
         if (initialized) {
             return;
@@ -57,7 +56,6 @@ public class FirebaseConfig {
         return FirebaseAuth.getInstance();
     }
 
-    // Simple SHA-256 hash so plain passwords are never stored in Firestore
     public static String hashPassword(String password) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");

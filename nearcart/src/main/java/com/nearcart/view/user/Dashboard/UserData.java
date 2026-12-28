@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 public class UserData {
 
-    // Customer profile details
     public static String customerName = "Customer";
     public static String customerEmail = "customer@nearcart.com";
     public static String customerPhone = "";
@@ -13,7 +12,6 @@ public class UserData {
     public static double customerLng = 73.8310;
     public static boolean isDarkMode = false;
 
-    // Cart Item
     public static class CartItem {
         public String name;
         public String brand;
@@ -30,13 +28,12 @@ public class UserData {
         }
     }
 
-    // Customer Order
     public static class CustomerOrder {
         public String orderId;
         public String date;
         public String itemsSummary;
         public int totalAmount;
-        public String status; // "Placed", "Delivered"
+        public String status;
 
         public CustomerOrder(String orderId, String date, String itemsSummary, int totalAmount, String status) {
             this.orderId = orderId;
@@ -47,7 +44,6 @@ public class UserData {
         }
     }
 
-    // Empty lists (No dummy data)
     public static ArrayList<CartItem> cartList = new ArrayList<>();
     public static ArrayList<CustomerOrder> orderList = new ArrayList<>();
     public static ArrayList<String> prescriptionList = new ArrayList<>();

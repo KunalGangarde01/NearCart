@@ -13,7 +13,6 @@ import java.util.List;
 
 public class AdminDao {
 
-    // Save or update a Master Catalog item in Firestore
     public void saveMasterItem(MasterItemModel item) {
         try {
             Firestore db = FirebaseConfig.getFirestore();
@@ -27,7 +26,6 @@ public class AdminDao {
         }
     }
 
-    // Load all Master Catalog items from Firestore
     public ArrayList<MasterItemModel> getAllMasterItems() {
         ArrayList<MasterItemModel> list = new ArrayList<>();
         try {
@@ -44,7 +42,6 @@ public class AdminDao {
         return list;
     }
 
-    // Delete a Master Catalog item from Firestore
     public void deleteMasterItem(String id) {
         try {
             Firestore db = FirebaseConfig.getFirestore();
@@ -55,7 +52,6 @@ public class AdminDao {
         }
     }
 
-    // Register user in Firebase Auth + Firestore users collection
     public String registerAccount(String name, String email, String phone, String password, String role) {
         try {
             FirebaseAuth auth = FirebaseConfig.getAuth();
@@ -89,7 +85,6 @@ public class AdminDao {
         }
     }
 
-    // Verify login against Firestore users collection
     public UserAccountModel loginAccount(String email, String password) {
         try {
             Firestore db = FirebaseConfig.getFirestore();
@@ -108,7 +103,6 @@ public class AdminDao {
         return null;
     }
 
-    // Load all registered users from Firestore
     public ArrayList<UserAccountModel> getAllUsers() {
         ArrayList<UserAccountModel> list = new ArrayList<>();
         try {

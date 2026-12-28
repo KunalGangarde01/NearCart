@@ -63,7 +63,6 @@ public class RiderLoginPage {
                 "Join India’s premier hyperlocal delivery fleet. Pick up from verified neighborhood\n stores and deliver within a comfortable 2-3 km radius with transparent per-order\n payouts and instant withdrawals.");
         description.setStyle("-fx-text-fill: #64748b; -fx-font-size: 16px; -fx-font-family: System;");
 
-        // Feature 1
         StackPane f1Circle = new StackPane(new Label("💰"));
         f1Circle.setPrefSize(28, 28);
         f1Circle.setStyle("-fx-background-color: #fef3c7; -fx-background-radius: 14px;");
@@ -78,7 +77,6 @@ public class RiderLoginPage {
         f1Card.setStyle(
                 "-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
 
-        // Feature 2
         StackPane f2Circle = new StackPane(new Label("🗺️"));
         f2Circle.setPrefSize(28, 28);
         f2Circle.setStyle("-fx-background-color: #ede9fe; -fx-background-radius: 14px;");
@@ -93,7 +91,6 @@ public class RiderLoginPage {
         f2Card.setStyle(
                 "-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
 
-        // Feature 3
         StackPane f3Circle = new StackPane(new Label("🛡️"));
         f3Circle.setPrefSize(28, 28);
         f3Circle.setStyle("-fx-background-color: #fee2e2; -fx-background-radius: 14px;");
@@ -108,7 +105,6 @@ public class RiderLoginPage {
         f3Card.setStyle(
                 "-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
 
-        // Feature 4
         StackPane f4Circle = new StackPane(new Label("⚡"));
         f4Circle.setPrefSize(28, 28);
         f4Circle.setStyle("-fx-background-color: #dbeafe; -fx-background-radius: 14px;");
@@ -125,7 +121,6 @@ public class RiderLoginPage {
 
         VBox featureList = new VBox(10, f1Card, f2Card, f3Card, f4Card);
 
-        // info Card 1
         Label s1Val = new Label("₹800-₹1.5k");
         s1Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label s1Lbl = new Label("Daily Earning Potential");
@@ -135,7 +130,6 @@ public class RiderLoginPage {
                 "-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px;");
         HBox.setHgrow(s1Card, Priority.ALWAYS);
 
-        // info Card 2
         Label s2Val = new Label("< 3 km");
         s2Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label s2Lbl = new Label("Avg Delivery Distance");
@@ -145,7 +139,6 @@ public class RiderLoginPage {
                 "-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px;");
         HBox.setHgrow(s2Card, Priority.ALWAYS);
 
-        // info Card 3
         Label s3Val = new Label("Instant");
         s3Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label s3Lbl = new Label("Daily UPI Settlements");
@@ -158,21 +151,17 @@ public class RiderLoginPage {
         HBox metricsRow = new HBox(10, s1Card, s2Card, s3Card);
         metricsRow.setStyle("-fx-padding:30px 0px 0px 0px");
 
-        // Footer
         Label avatarMock = new Label("👥");
         Label proofText = new Label("Over 1,200 verified riders delivering safely across India daily");
         proofText.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-family: System;");
         HBox leftFooter = new HBox(8, avatarMock, proofText);
         leftFooter.setAlignment(Pos.CENTER_LEFT);
 
-        // LeftSide VBox
         VBox LeftSide = new VBox(35, brandRow, headline, description, featureList, metricsRow, leftFooter);
         LeftSide.setStyle(
                 "-fx-background-color: linear-gradient(to bottom right, #FCE4B4, #f7fbf9 45%, #C8F0E2 100%); -fx-padding: 32px 40px;");
         LeftSide.setPrefWidth(780);
         HBox.setHgrow(LeftSide, Priority.ALWAYS);
-
-        // right side start
 
         Button backBtn = new Button("← Back to Home");
         backBtn.setStyle(
@@ -215,7 +204,6 @@ public class RiderLoginPage {
         HBox toggleBar = new HBox(4, signInTab, createTab);
         toggleBar.setStyle("-fx-background-color: #f1f5f9; -fx-background-radius: 20px; -fx-padding: 3px;");
 
-        // Form Titles
         Label customerTag = new Label("Rider");
         customerTag.setStyle(
                 "-fx-background-color: #dcfce7; -fx-background-radius: 4px; -fx-text-fill: #15803d; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 2px 6px; -fx-font-family: System;");
@@ -229,7 +217,6 @@ public class RiderLoginPage {
 
         VBox formHeaderBox = new VBox(4, customerTag, formTitle, formSubtitle);
 
-        // Inputs
         Label emailLabel = new Label("Email Address");
         emailLabel.setStyle(
                 "-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -309,7 +296,6 @@ public class RiderLoginPage {
 
         VBox formGroup = new VBox(10, emailBox, passBox, optionsRow);
 
-        // Buttons
         Button submitBtn = new Button("Sign In to Rider Portal →");
         submitBtn.setMaxWidth(Double.MAX_VALUE);
         submitBtn.setStyle(
@@ -325,7 +311,6 @@ public class RiderLoginPage {
             SplashPage.primaryStage.setScene(riderShell.getRiderShellScene(obj));
         });
 
-        // Role Selection
         Label roleLabel = new Label("SELECT YOUR ROLE / PORTAL");
         roleLabel.setStyle(
                 "-fx-text-fill: #94a3b8; -fx-font-size: 10px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -333,7 +318,6 @@ public class RiderLoginPage {
         BorderPane roleHeader = new BorderPane();
         roleHeader.setLeft(roleLabel);
 
-        // Role Card 1 (Customer - Active)
         Label r1Icon = new Label("🛒");
         Label r1Title = new Label("Customer");
         r1Title.setStyle(
@@ -359,7 +343,6 @@ public class RiderLoginPage {
 
         });
 
-        // Role Card 2 (Shop Owner)
         Label r2Icon = new Label("🏬");
         Label r2Title = new Label("Shop Owner");
         r2Title.setStyle(
@@ -384,7 +367,6 @@ public class RiderLoginPage {
 
         });
 
-        // Role Card 3 (Delivery Rider)
         Label r3Icon = new Label("🛵");
         Label r3Title = new Label("Delivery Rider");
         r3Title.setStyle(
@@ -399,7 +381,6 @@ public class RiderLoginPage {
         HBox roleCards = new HBox(8, r1Card, r2Card, r3Card);
         VBox roleSection = new VBox(6, roleHeader, roleCards);
 
-        // Bottom Details
         Hyperlink adminLink = new Hyperlink("🔒 Platform Admin Access");
         adminLink.setStyle(
                 "-fx-text-fill: #94a3b8; -fx-border-color: transparent; -fx-font-size: 11px; -fx-font-family: System;");

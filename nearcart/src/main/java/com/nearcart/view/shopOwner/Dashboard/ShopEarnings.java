@@ -23,7 +23,6 @@ public class ShopEarnings {
 
     public ScrollPane getShopEarningsView() {
 
-        // 1. PAGE HEADER
         Label pageHeading = new Label("Earnings & Customer Feedback");
         pageHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
 
@@ -32,7 +31,6 @@ public class ShopEarnings {
 
         VBox headerBox = new VBox(3, pageHeading, pageSubHeading);
 
-        // 2. TABS SECTION
         tab1Label = new Label("💲 Payouts & Earnings");
         tab1 = new VBox(tab1Label);
         tab1.setOnMouseClicked(e -> {
@@ -51,7 +49,6 @@ public class ShopEarnings {
         tabsRow.setAlignment(Pos.CENTER_LEFT);
         tabsRow.setStyle("-fx-border-color: #e2e8f0; -fx-border-width: 0 0 1px 0;");
 
-        // Build both tab views
         payoutsView = buildPayoutsView();
         reviewsView = buildEmbeddedReviewsView();
 
@@ -96,7 +93,6 @@ public class ShopEarnings {
             }
         }
 
-        // 3. STATS CARDS ROW (3 Cards)
         Label c1Title = new Label("NEXT SETTLEMENT");
         c1Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-font-family: System;");
         Label c1Val = new Label("₹" + completedTotal);
@@ -129,7 +125,6 @@ public class ShopEarnings {
 
         HBox statsRow = new HBox(16, card1, card2, card3);
 
-        // 4. SETTLEMENT HISTORY TABLE
         Label historyTitle = new Label("Settlement History");
         historyTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label historySub = new Label("Direct bank deposits processed weekly");

@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 public class AdminData {
 
-    // Platform Settings
     public static String platformName = "NearCart";
     public static String cityHub = "India Operations";
     public static String adminName = "Admin User";
@@ -14,7 +13,6 @@ public class AdminData {
     public static boolean maintenanceMode = false;
     public static boolean isDarkMode = false;
 
-    // Master Catalog Item (Admin adds these so Shop Owners can select quickly)
     public static class MasterItem {
         public String name;
         public String brand;
@@ -41,13 +39,12 @@ public class AdminData {
         }
     }
 
-    // Approval Request
     public static class ApprovalItem {
         public String name;
-        public String type; // "Shop" or "Rider"
+        public String type;
         public String ownerOrVehicle;
         public String area;
-        public String status; // "Pending", "Approved", "Rejected"
+        public String status;
 
         public ApprovalItem(String name, String type, String ownerOrVehicle, String area, String status) {
             this.name = name;
@@ -58,13 +55,12 @@ public class AdminData {
         }
     }
 
-    // User Account
     public static class UserItem {
         public String name;
-        public String role; // "Customer", "Shop Owner", "Delivery Rider"
+        public String role;
         public String email;
         public String phone;
-        public String status; // "Active", "Blocked"
+        public String status;
 
         public UserItem(String name, String role, String email, String phone, String status) {
             this.name = name;
@@ -75,7 +71,6 @@ public class AdminData {
         }
     }
 
-    // Platform Order
     public static class AdminOrderItem {
         public String orderId;
         public String storeName;
@@ -92,13 +87,12 @@ public class AdminData {
         }
     }
 
-    // Dispute / Support Ticket
     public static class DisputeItem {
         public String ticketId;
         public String orderId;
         public String raisedBy;
         public String issue;
-        public String status; // "Open", "Resolved"
+        public String status;
 
         public DisputeItem(String ticketId, String orderId, String raisedBy, String issue, String status) {
             this.ticketId = ticketId;
@@ -109,7 +103,6 @@ public class AdminData {
         }
     }
 
-    // Empty lists (No dummy data)
     public static ArrayList<MasterItem> masterCatalogList = new ArrayList<>();
     public static ArrayList<ApprovalItem> approvalList = new ArrayList<>();
     public static ArrayList<UserItem> userList = new ArrayList<>();

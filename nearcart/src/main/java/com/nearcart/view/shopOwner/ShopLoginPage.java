@@ -61,7 +61,6 @@ public class ShopLoginPage {
                 "Take your local grocery, pharmacy, or specialty shop online. Expand \n your customer base across Your Area, receive instant orders, automate\n billing, and leverage on-demand delivery couriers.");
         description.setStyle("-fx-text-fill: #64748b; -fx-font-size: 16px; -fx-font-family: System;");
 
-        // Feature 1
         StackPane f1Circle = new StackPane(new Label("📈"));
         f1Circle.setPrefSize(28, 28);
         f1Circle.setStyle("-fx-background-color: #fef3c7; -fx-background-radius: 14px;");
@@ -76,7 +75,6 @@ public class ShopLoginPage {
         f1Card.setStyle(
                 "-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
 
-        // Feature 2
         StackPane f2Circle = new StackPane(new Label("📦"));
         f2Circle.setPrefSize(28, 28);
         f2Circle.setStyle("-fx-background-color: #ede9fe; -fx-background-radius: 14px;");
@@ -91,7 +89,6 @@ public class ShopLoginPage {
         f2Card.setStyle(
                 "-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
 
-        // Feature 3
         StackPane f3Circle = new StackPane(new Label("🚴"));
         f3Circle.setPrefSize(28, 28);
         f3Circle.setStyle("-fx-background-color: #fee2e2; -fx-background-radius: 14px;");
@@ -106,7 +103,6 @@ public class ShopLoginPage {
         f3Card.setStyle(
                 "-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
 
-        // Feature 4
         StackPane f4Circle = new StackPane(new Label("💳"));
         f4Circle.setPrefSize(28, 28);
         f4Circle.setStyle("-fx-background-color: #dbeafe; -fx-background-radius: 14px;");
@@ -123,7 +119,6 @@ public class ShopLoginPage {
 
         VBox featureList = new VBox(10, f1Card, f2Card, f3Card, f4Card);
 
-        // info Card 1
         Label s1Val = new Label("3.2x");
         s1Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label s1Lbl = new Label("Average Revenue Boost");
@@ -133,7 +128,6 @@ public class ShopLoginPage {
                 "-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px;");
         HBox.setHgrow(s1Card, Priority.ALWAYS);
 
-        // info Card 2
         Label s2Val = new Label("0%");
         s2Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label s2Lbl = new Label("Onboarding Fee");
@@ -143,7 +137,6 @@ public class ShopLoginPage {
                 "-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px;");
         HBox.setHgrow(s2Card, Priority.ALWAYS);
 
-        // info Card 3
         Label s3Val = new Label("10,000+");
         s3Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label s3Lbl = new Label("Active Neighborhood Buyers");
@@ -156,20 +149,16 @@ public class ShopLoginPage {
         HBox metricsRow = new HBox(10, s1Card, s2Card, s3Card);
         metricsRow.setStyle("-fx-padding:30px 0px 0px 0px");
 
-        // Footer
         Label avatarMock = new Label("👥");
         Label proofText = new Label("Partnered with 500+ local retail stores & supermarkets across India");
         proofText.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-family: System;");
         HBox leftFooter = new HBox(8, avatarMock, proofText);
         leftFooter.setAlignment(Pos.CENTER_LEFT);
 
-        // LeftSide VBox
         VBox LeftSide = new VBox(35, brandRow, headline, description, featureList, metricsRow, leftFooter);
         LeftSide.setStyle(
                 "-fx-background-color: linear-gradient(to bottom right, #C9C9F9, #f7fbf9 45%, #FBE8C2 100%); -fx-padding: 32px 40px;");
         HBox.setHgrow(LeftSide, Priority.ALWAYS);
-
-        // right side start
 
         Button backBtn = new Button("← Back to Home");
         backBtn.setStyle(
@@ -212,7 +201,6 @@ public class ShopLoginPage {
         HBox toggleBar = new HBox(4, signInTab, createTab);
         toggleBar.setStyle("-fx-background-color: #f1f5f9; -fx-background-radius: 20px; -fx-padding: 3px;");
 
-        // Form Titles
         Label customerTag = new Label("🏷 Shop");
         customerTag.setStyle(
                 "-fx-background-color: #dcfce7; -fx-background-radius: 4px; -fx-text-fill: #15803d; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 2px 6px; -fx-font-family: System;");
@@ -226,7 +214,6 @@ public class ShopLoginPage {
 
         VBox formHeaderBox = new VBox(4, customerTag, formTitle, formSubtitle);
 
-        // Inputs
         Label emailLabel = new Label("Email Address");
         emailLabel.setStyle(
                 "-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -316,7 +303,6 @@ public class ShopLoginPage {
 
         VBox formGroup = new VBox(10, emailBox, passBox, optionsRow, errorLabel);
 
-        // Buttons
         Button submitBtn = new Button("Sign In to Shop Owner →");
         submitBtn.setMaxWidth(Double.MAX_VALUE);
         submitBtn.setStyle(
@@ -350,7 +336,6 @@ public class ShopLoginPage {
             SplashPage.primaryStage.setScene(shopObj.getShopShellScene(obj));
         });
 
-        // Role Selection
         Label roleLabel = new Label("SELECT YOUR ROLE / PORTAL");
         roleLabel.setStyle(
                 "-fx-text-fill: #94a3b8; -fx-font-size: 10px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -358,7 +343,6 @@ public class ShopLoginPage {
         BorderPane roleHeader = new BorderPane();
         roleHeader.setLeft(roleLabel);
 
-        // Role Card 1 (Customer - Active)
         Label r1Icon = new Label("🛒");
         Label r1Title = new Label("Customer");
         r1Title.setStyle(
@@ -384,7 +368,6 @@ public class ShopLoginPage {
 
         });
 
-        // Role Card 2 (Shop Owner)
         Label r2Icon = new Label("🏬");
         Label r2Title = new Label("Shop Owner");
         r2Title.setStyle(
@@ -396,7 +379,6 @@ public class ShopLoginPage {
                 "-fx-background-color: #f0fdf4; -fx-background-radius: 6px; -fx-border-color: #22c55e; -fx-border-radius: 6px; -fx-padding: 8px;");
         HBox.setHgrow(r2Card, Priority.ALWAYS);
 
-        // Role Card 3 (Delivery Rider)
         Label r3Icon = new Label("🛵");
         Label r3Title = new Label("Delivery Rider");
         r3Title.setStyle(
@@ -425,7 +407,6 @@ public class ShopLoginPage {
         HBox roleCards = new HBox(8, r1Card, r2Card, r3Card);
         VBox roleSection = new VBox(6, roleHeader, roleCards);
 
-        // Bottom Details
         Hyperlink adminLink = new Hyperlink("🔒 Platform Admin Access");
         adminLink.setStyle(
                 "-fx-text-fill: #94a3b8; -fx-border-color: transparent; -fx-font-size: 11px; -fx-font-family: System;");
@@ -465,8 +446,7 @@ public class ShopLoginPage {
         });
 
         HBox root = new HBox(LeftSide, RightSide);
-        // root.setOrientation(Orientation.HORIZONTAL);
-        // root.setDividerPositions(0.55);
+
         root.setStyle("-fx-box-border: transparent; -fx-background-color: transparent;");
 
         Scene ShopLoginScene = new Scene(root, SplashPage.screenWidth, SplashPage.screenHeight);

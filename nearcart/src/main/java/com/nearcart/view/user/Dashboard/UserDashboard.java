@@ -29,7 +29,6 @@ public class UserDashboard {
         int cartCount = UserData.getCartItemCount();
         int ordersCount = UserData.orderList.size();
 
-        // 1. HEADER
         Label pageHeading = new Label("Welcome, " + customerName);
         pageHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
         Label pageSub = new Label("Order groceries, dairy & essentials from local stores across India • " + ShopData.storeName);
@@ -55,7 +54,6 @@ public class UserDashboard {
         headerRow.setLeft(titleBox);
         headerRow.setRight(headerBtns);
 
-        // 2. METRIC CARDS (3 Cards)
         VBox m1 = createMetricCard("STORE STATUS", "🏪", "#059669", "#ecfdf5",
                 ShopData.isStoreLive ? "Open Now" : "Closed", ShopData.storeName + " • " + ShopData.storeTimings, "#10b981");
         VBox m2 = createMetricCard("ITEMS IN CART", "🛒", "#4f46e5", "#eef2ff",
@@ -65,7 +63,6 @@ public class UserDashboard {
 
         HBox statsRow = new HBox(16, m1, m2, m3);
 
-        // 3. BLINKIT-STYLE PRODUCT CARDS GRID
         Label prodTitle = new Label("Shop Fresh Products");
         prodTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 16px; -fx-font-weight: bold;");
         Label prodSub = new Label("Delivered in 15 minutes from " + ShopData.storeName);
@@ -109,7 +106,7 @@ public class UserDashboard {
     }
 
     private VBox createBlinkitCard(ShopData.ProductItem p) {
-        // Image Box
+
         StackPane imgBox = new StackPane();
         imgBox.setPrefSize(190, 120);
         imgBox.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 10px;");

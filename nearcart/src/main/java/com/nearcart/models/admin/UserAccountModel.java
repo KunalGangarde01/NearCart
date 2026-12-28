@@ -5,9 +5,9 @@ public class UserAccountModel {
     public String name;
     public String email;
     public String phone;
-    public String role; // "customer", "shopOwner", "rider", "admin"
+    public String role;
     public String passwordHash;
-    public String status; // "Active", "Blocked"
+    public String status;
 
     public UserAccountModel() {
     }

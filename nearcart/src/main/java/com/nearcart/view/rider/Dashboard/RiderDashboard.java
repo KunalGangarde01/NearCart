@@ -50,7 +50,6 @@ public class RiderDashboard {
         dashHeader.setLeft(dashTitleBox);
         dashHeader.setRight(dashActionBtns);
 
-        // 1. METRIC CARDS ROW (4 Cards)
         VBox m1Card = createMetricCard("TODAY'S EARNINGS", "₹", "#059669", "#ecfdf5", "₹" + RiderData.todayEarnings, RiderData.completedToday + " completed trips", "#10b981", new double[]{8, 12, 10, 16, 22, 18}, "#34d399");
         VBox m2Card = createMetricCard("TRIPS COMPLETED", "🛵", "#2563eb", "#eff6ff", RiderData.completedToday + " Trips", "Target: " + RiderData.dailyTarget + " trips", "#3b82f6", new double[]{6, 10, 12, 14, 18, 20}, "#60a5fa");
         VBox m3Card = createMetricCard("AVAILABLE NEARBY", "📦", "#d97706", "#fffbeb", availableCount + " Jobs", inProgressCount + " active in progress", "#f59e0b", new double[]{6, 8, 12, 10, 14, 16}, "#fbbf24");
@@ -58,7 +57,6 @@ public class RiderDashboard {
 
         HBox metricCardsRow = new HBox(16, m1Card, m2Card, m3Card, m4Card);
 
-        // 2. MIDDLE ROW (Weekly Earnings Chart + Active Delivery Card)
         Label revTitle = new Label("Weekly Delivery Earnings (₹)");
         revTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label revBadge = new Label("Today: ₹" + RiderData.todayEarnings);
@@ -78,13 +76,11 @@ public class RiderDashboard {
         weeklyCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px;");
         HBox.setHgrow(weeklyCard, Priority.ALWAYS);
 
-        // Active Delivery Snapshot Card
         VBox activeJobCard = buildActiveDeliveryCard();
         activeJobCard.setPrefWidth(340);
 
         HBox middleRow = new HBox(16, weeklyCard, activeJobCard);
 
-        // 3. BOTTOM ROW (Available Requests + Daily Bonus & Performance)
         Label reqTitle = new Label("Nearby Delivery Requests");
         reqTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label reqSub = new Label("Accept high-payout orders near your current GPS location");
@@ -120,7 +116,6 @@ public class RiderDashboard {
         requestsCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px;");
         HBox.setHgrow(requestsCard, Priority.ALWAYS);
 
-        // Right Column: Daily Target & Performance
         VBox incentiveCard = buildIncentiveCard();
         incentiveCard.setPrefWidth(340);
 

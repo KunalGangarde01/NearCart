@@ -46,7 +46,6 @@ public class AdminLoginPage {
         HBox brandRow = new HBox(10, brandIcon, brandMeta);
         brandRow.setAlignment(Pos.CENTER_LEFT);
 
-     
         Text titlePart1 = new Text("Citywide Hyperlocal Delivery Operations\n & Governance.  ");
         titlePart1.setStyle("-fx-fill: #0f172a; -fx-font-size: 34px; -fx-font-weight: bold; -fx-font-family: System;");
 
@@ -58,8 +57,6 @@ public class AdminLoginPage {
         Label description = new Label("Master command interface for managing store approvals, delivery \npartner onboarding, order SLA disputes, and citywide logistics \ndispatch across India.");
         description.setStyle("-fx-text-fill: #64748b; -fx-font-size: 16px; -fx-font-family: System;");
 
-    
-        // Feature  1
         StackPane f1Circle = new StackPane(new Label("🛡️"));
         f1Circle.setPrefSize(28, 28);
         f1Circle.setStyle("-fx-background-color: #fef3c7; -fx-background-radius: 14px;");
@@ -72,7 +69,6 @@ public class AdminLoginPage {
         f1Card.setAlignment(Pos.CENTER_LEFT);
         f1Card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
 
-        // Feature  2
         StackPane f2Circle = new StackPane(new Label("📊"));
         f2Circle.setPrefSize(28, 28);
         f2Circle.setStyle("-fx-background-color: #ede9fe; -fx-background-radius: 14px;");
@@ -85,7 +81,6 @@ public class AdminLoginPage {
         f2Card.setAlignment(Pos.CENTER_LEFT);
         f2Card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
 
-        // Feature 3
         StackPane f3Circle = new StackPane(new Label("⚠️"));
         f3Circle.setPrefSize(28, 28);
         f3Circle.setStyle("-fx-background-color: #fee2e2; -fx-background-radius: 14px;");
@@ -98,10 +93,8 @@ public class AdminLoginPage {
         f3Card.setAlignment(Pos.CENTER_LEFT);
         f3Card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 10px;");
 
-
         VBox featureList = new VBox(10, f1Card, f2Card, f3Card);
 
-        // info Card 1
         Label s1Val = new Label("99.9%");
         s1Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label s1Lbl = new Label("Platform Uptime");
@@ -110,7 +103,6 @@ public class AdminLoginPage {
         s1Card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px;");
         HBox.setHgrow(s1Card, Priority.ALWAYS);
 
-        // info Card 2
         Label s2Val = new Label("18+");
         s2Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label s2Lbl = new Label("Active India Zones");
@@ -119,7 +111,6 @@ public class AdminLoginPage {
         s2Card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px;");
         HBox.setHgrow(s2Card, Priority.ALWAYS);
 
-        // info  Card 3
         Label s3Val = new Label("14 ms");
         s3Val.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label s3Lbl = new Label("Dispatch Telemetry");
@@ -131,28 +122,21 @@ public class AdminLoginPage {
         HBox metricsRow = new HBox(10, s1Card, s2Card, s3Card);
         metricsRow.setStyle("-fx-padding:30px 0px 0px 0px");
 
-        // Footer 
         Label avatarMock = new Label("👥");
         Label proofText = new Label("Restricted administrative credentials required for platform access");
         proofText.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-family: System;");
         HBox leftFooter = new HBox(8, avatarMock, proofText);
         leftFooter.setAlignment(Pos.CENTER_LEFT);
 
-        //LeftSide VBox
         VBox LeftSide = new VBox(35, brandRow, headline, description, featureList, metricsRow, leftFooter);
         LeftSide.setStyle("-fx-background-color: linear-gradient(to bottom right, #dbf4e9, #f7fbf9 45%, #e9edfa 100%); -fx-padding: 32px 40px;");
         LeftSide.setPrefWidth(780);
         HBox.setHgrow(LeftSide, Priority.ALWAYS);
 
-
-
-        //right side start 
-
         Button backBtn = new Button("← Back to Home");
         backBtn.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 15px; -fx-border-color: #e2e8f0; -fx-border-radius: 15px; -fx-text-fill: #475569; -fx-font-size: 11.5px; -fx-padding: 4px 12px; -fx-cursor: hand; -fx-font-family: System;");
-        
+
         backBtn.setOnAction(e -> backToSplash.run());
-        
 
         Button themeBtn = new Button("🌙");
         themeBtn.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 15px; -fx-border-color: #e2e8f0; -fx-border-radius: 15px; -fx-padding: 4px 8px; -fx-cursor: hand;");
@@ -161,7 +145,6 @@ public class AdminLoginPage {
         navBar.setLeft(backBtn);
         navBar.setRight(themeBtn);
 
-        
         Button signInTab = new Button("Sign In");
         signInTab.setMaxWidth(Double.MAX_VALUE);
         signInTab.setStyle("-fx-border-width:0.5px;-fx-border-radius:16px;-fx-border-color:gray;-fx-background-color: #ffffff; -fx-background-radius: 16px; -fx-text-fill: #0f172a; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 6px 0; -fx-font-family: System;");
@@ -174,7 +157,7 @@ public class AdminLoginPage {
 
         createTab.setOnAction(e ->{
             Runnable obj = new Runnable() {
-                @Override 
+                @Override
                 public void run(){
                     SplashPage.primaryStage.setScene(adminlogScene);
                 }
@@ -186,7 +169,6 @@ public class AdminLoginPage {
         HBox toggleBar = new HBox(4, signInTab, createTab);
         toggleBar.setStyle("-fx-background-color: #f1f5f9; -fx-background-radius: 20px; -fx-padding: 3px;");
 
-        // Form Titles
         Label customerTag = new Label("Admin");
         customerTag.setStyle("-fx-background-color: #dcfce7; -fx-background-radius: 4px; -fx-text-fill: #15803d; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 2px 6px; -fx-font-family: System;");
 
@@ -198,7 +180,6 @@ public class AdminLoginPage {
 
         VBox formHeaderBox = new VBox(4, customerTag, formTitle, formSubtitle);
 
-        // Inputs
         Label emailLabel = new Label("Email Address");
         emailLabel.setStyle("-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold; -fx-font-family: System;");
         Label mailIcon = new Label("✉");
@@ -239,15 +220,13 @@ public class AdminLoginPage {
 
         VBox formGroup = new VBox(10, emailBox, passBox, optionsRow);
 
-        // Admin Login Buttons
         Button submitBtn = new Button("Sign In to Platform Admin");
         submitBtn.setMaxWidth(Double.MAX_VALUE);
         submitBtn.setStyle("-fx-background-color: linear-gradient(to right, #4f46e5, #6366f1); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 10px; -fx-padding: 10px 0; -fx-cursor: hand; -fx-font-family: System;");
 
-
         submitBtn.setOnAction(e ->{
             Runnable obj = new Runnable() {
-                @Override 
+                @Override
                 public void run(){
                     SplashPage.primaryStage.setScene(adminlogScene);
                 }
@@ -256,16 +235,12 @@ public class AdminLoginPage {
             SplashPage.primaryStage.setScene(adminObj.getSideBar(obj));
         });
 
-
-
-        // Role Selection
         Label roleLabel = new Label("SELECT YOUR ROLE / PORTAL");
         roleLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 10px; -fx-font-weight: bold; -fx-font-family: System;");
 
         BorderPane roleHeader = new BorderPane();
         roleHeader.setLeft(roleLabel);
 
-        // Role Card 1 (Customer - Active)
         Label r1Icon = new Label("🛒");
         Label r1Title = new Label("Customer");
         r1Title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -277,7 +252,7 @@ public class AdminLoginPage {
 
         r1Card.setOnMouseClicked(e ->{
             Runnable obj = new Runnable() {
-                @Override 
+                @Override
                 public void run(){
                     SplashPage.primaryStage.setScene(adminlogScene);
                 }
@@ -286,10 +261,8 @@ public class AdminLoginPage {
             UserLoginPage sp = new UserLoginPage();
             SplashPage.primaryStage.setScene(sp.getLoginScene(obj));
 
-            
         });
 
-        // Role Card 2 (Shop Owner)
         Label r2Icon = new Label("🏬");
         Label r2Title = new Label("Shop Owner");
         r2Title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -299,10 +272,9 @@ public class AdminLoginPage {
         r2Card.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 6px; -fx-border-color: #e2e8f0; -fx-border-radius: 6px; -fx-padding: 8px;");
         HBox.setHgrow(r2Card, Priority.ALWAYS);
 
-        
         r2Card.setOnMouseClicked(e ->{
             Runnable obj = new Runnable() {
-                @Override 
+                @Override
                 public void run(){
                     SplashPage.primaryStage.setScene(adminlogScene);
                 }
@@ -311,10 +283,8 @@ public class AdminLoginPage {
             ShopLoginPage sp = new ShopLoginPage();
             SplashPage.primaryStage.setScene(sp.getShopLoginScene(obj));
 
-            
         });
 
-        // Role Card 3 (Delivery Rider)
         Label r3Icon = new Label("🛵");
         Label r3Title = new Label("Delivery Rider");
         r3Title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -323,10 +293,10 @@ public class AdminLoginPage {
         VBox r3Card = new VBox(3, r3Icon, r3Title, r3Sub);
         r3Card.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 6px; -fx-border-color: #e2e8f0; -fx-border-radius: 6px; -fx-padding: 8px;");
         HBox.setHgrow(r3Card, Priority.ALWAYS);
-        
+
         r3Card.setOnMouseClicked(e ->{
             Runnable obj = new Runnable() {
-                @Override 
+                @Override
                 public void run(){
                     SplashPage.primaryStage.setScene(adminlogScene);
                 }
@@ -335,13 +305,11 @@ public class AdminLoginPage {
             RiderLoginPage rp = new RiderLoginPage();
             SplashPage.primaryStage.setScene(rp.getRiderLoginScene(obj));
 
-            
         });
 
         HBox roleCards = new HBox(8, r1Card, r2Card, r3Card);
         VBox roleSection = new VBox(6, roleHeader, roleCards);
 
-        // Bottom Details
         Hyperlink adminLink = new Hyperlink("🔒 Platform Admin Access");
         adminLink.setStyle("-fx-text-fill: #94a3b8; -fx-border-color: transparent; -fx-font-size: 11px; -fx-font-family: System;");
 
@@ -352,7 +320,6 @@ public class AdminLoginPage {
         bottomBar.setLeft(adminLink);
         bottomBar.setRight(supportLabel);
 
-        
         VBox formVBox = new VBox(40, toggleBar, formHeaderBox, formGroup, submitBtn, roleSection, bottomBar);
         formVBox.setStyle("-fx-background-color: #ffffff; -fx-padding:30px 50px 0px 50px");
 
@@ -367,8 +334,6 @@ public class AdminLoginPage {
             com.nearcart.config.ThemeHelper.applyTheme(RightSide, isDark[0]);
             themeBtn.setText(isDark[0] ? "☀" : "🌙");
         });
-
-
 
         HBox root = new HBox(LeftSide, RightSide);
         root.setStyle("-fx-box-border: transparent; -fx-background-color: transparent;");

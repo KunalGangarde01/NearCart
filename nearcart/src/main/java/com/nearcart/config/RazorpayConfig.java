@@ -91,7 +91,6 @@ public class RazorpayConfig {
                 && KEY_SECRET != null && !KEY_SECRET.isEmpty();
     }
 
-    // Create a real Razorpay Order via REST API (amount in INR)
     public static String createRazorpayOrder(int amountInRupees, String receiptId) {
         lastError = "";
         if (!hasKeys()) {
@@ -129,7 +128,6 @@ public class RazorpayConfig {
         return null;
     }
 
-    // Opens Real Razorpay Test Mode Checkout inside the app's WebView
     public static void openPaymentModal(Stage owner, int amountInRupees, String orderRef,
                                         String customerName, String customerEmail, String customerPhone,
                                         PaymentCallback callback) {
@@ -191,7 +189,6 @@ public class RazorpayConfig {
         setup.showAndWait();
     }
 
-    // Bridge object exposed to JavaScript inside Razorpay WebView
     public static class RazorpayJsBridge {
         private final Stage modal;
         private final PaymentCallback callback;
@@ -253,7 +250,6 @@ public class RazorpayConfig {
                 engine.setJavaScriptEnabled(true);
                 activeBridge = new RazorpayJsBridge(modal, callback);
 
-                // Allow Razorpay Bank OTP / NetBanking / ACS popups inside the app
                 engine.setCreatePopupHandler(popupFeatures -> {
                     Stage popupStage = new Stage();
                     popupStage.initOwner(modal);
@@ -280,7 +276,6 @@ public class RazorpayConfig {
                     }
                 });
 
-                // Rock-solid URL hash fallback in case JSObject bridge is delayed
                 engine.locationProperty().addListener((obs, oldLoc, newLoc) -> {
                     if (newLoc != null && newLoc.contains("#RZP_PAID:")) {
                         String payId = newLoc.substring(newLoc.indexOf("#RZP_PAID:") + 10);

@@ -14,7 +14,7 @@ public class UserExploreStoresPage {
                 UserDashboardComponents.createFilterButton("Grocery"),
                 UserDashboardComponents.createFilterButton("Pharmacy"),
                 UserDashboardComponents.createFilterButton("Bakery"));
-                
+
         Button viewAll = UserDashboardComponents.createFilterButton("See All Stores");
         return new VBox(16, heading, filters, UserDashboardComponents.createStoresSection(), viewAll);
     }

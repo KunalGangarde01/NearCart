@@ -32,7 +32,6 @@ public class ShopProducts {
     private VBox formBox = new VBox(12);
     private ShopData.ProductItem editingItem = null;
 
-    // Form fields for Add / Edit
     private Label formTitleLabel = new Label("Add New Product");
     private TextField nameInput = new TextField();
     private TextField brandInput = new TextField();
@@ -48,7 +47,6 @@ public class ShopProducts {
 
     public ScrollPane getShopProductsView() {
 
-        // 1. HEADER SECTION
         Label pageHeading = new Label("Product Catalog & Inventory");
         pageHeading.setStyle(
                 "-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -73,7 +71,6 @@ public class ShopProducts {
         headerRow.setLeft(titleBox);
         headerRow.setRight(headerBtns);
 
-        // Quick Add from Admin Master Catalog Panel (Hidden initially)
         VBox quickPickBox = new VBox(12);
         quickPickBox.setStyle(
                 "-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #a7f3d0; -fx-border-radius: 12px; -fx-padding: 16px;");
@@ -194,12 +191,10 @@ public class ShopProducts {
             formBox.setManaged(true);
         });
 
-        // Inline Add/Edit Form (Hidden initially)
         buildProductForm();
         formBox.setVisible(false);
         formBox.setManaged(false);
 
-        // 2. SEARCH & FILTER ROW
         Label searchIcon = new Label("🔍");
         searchIcon.setStyle("-fx-text-fill: #94a3b8;");
 
@@ -225,7 +220,6 @@ public class ShopProducts {
         HBox filterRow = new HBox(14, searchBar, categoryBox);
         filterRow.setAlignment(Pos.CENTER_LEFT);
 
-        // 3. TABLE HEADER ROW
         Label thProduct = createHeaderLbl("Product", 240);
         Label thCategory = createHeaderLbl("Category", 140);
         Label thVariant = createHeaderLbl("Size / Variant", 180);
@@ -238,7 +232,6 @@ public class ShopProducts {
         tableHeader.setAlignment(Pos.CENTER_LEFT);
         tableHeader.setStyle("-fx-padding: 10px 16px; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0;");
 
-        // 4. TABLE ROWS
         refreshTable();
 
         VBox tableCard = new VBox(tableHeader, tableRows);
@@ -461,7 +454,7 @@ public class ShopProducts {
     }
 
     private HBox createProductRow(ShopData.ProductItem item) {
-        // Product Name & Brand
+
         StackPane iconBox = new StackPane();
         iconBox.setPrefSize(36, 36);
         iconBox.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 6px; -fx-border-color: #e2e8f0; -fx-border-radius: 6px;");
@@ -483,12 +476,10 @@ public class ShopProducts {
         productCol.setAlignment(Pos.CENTER_LEFT);
         productCol.setPrefWidth(240);
 
-        // Category
         Label lblCategory = new Label(item.category);
         lblCategory.setPrefWidth(140);
         lblCategory.setStyle("-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-family: System;");
 
-        // Variant
         Label badgeLabel = new Label(item.sizeBadge);
         badgeLabel.setStyle(
                 "-fx-background-color: #f1f5f9; -fx-text-fill: #475569; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-padding: 2px 6px; -fx-background-radius: 4px; -fx-font-family: System;");
@@ -498,7 +489,6 @@ public class ShopProducts {
         variantCol.setAlignment(Pos.CENTER_LEFT);
         variantCol.setPrefWidth(180);
 
-        // Price
         Label lblPrice = new Label("₹" + item.price);
         lblPrice.setStyle(
                 "-fx-text-fill: #0f172a; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-font-family: System;");
@@ -508,7 +498,6 @@ public class ShopProducts {
         VBox priceCol = new VBox(1, lblPrice, lblMrp);
         priceCol.setPrefWidth(130);
 
-        // Stock
         TextField stockField = new TextField(String.valueOf(item.stock));
         stockField.setPrefWidth(55);
         stockField.setStyle(
@@ -547,7 +536,6 @@ public class ShopProducts {
         statusCol.setAlignment(Pos.CENTER_LEFT);
         statusCol.setPrefWidth(130);
 
-        // Actions
         Button editBtn = new Button("✎");
         editBtn.setStyle(
                 "-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-size: 13px; -fx-cursor: hand;");

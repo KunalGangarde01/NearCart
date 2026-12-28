@@ -21,7 +21,6 @@ public class AdminSetting {
         pageSub.setStyle("-fx-text-fill: #64748b; -fx-font-size: 12px;");
         VBox headerBox = new VBox(3, pageHeading, pageSub);
 
-        // Maintenance Card
         Label maintTitle = new Label("⏻  Platform Maintenance Mode");
         maintTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 14px; -fx-font-weight: bold;");
         Label maintSub = new Label("When enabled, new customer checkouts are paused across the platform.");
@@ -41,7 +40,6 @@ public class AdminSetting {
         maintCard.setRight(maintCheck);
         maintCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px 20px;");
 
-        // Settings Form Card
         String fieldStyle = "-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-padding: 8px 12px; -fx-font-size: 12.5px;";
 
         TextField cityField = new TextField(AdminData.cityHub);

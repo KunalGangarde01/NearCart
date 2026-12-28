@@ -14,7 +14,6 @@ public class RiderDeliveriesPage {
 
     public ScrollPane getRiderDeliveriesView() {
 
-        // 1. HEADER
         Label pageHeading = new Label("Delivery Jobs & Queue");
         pageHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
         Label pageSub = new Label("Accept nearby pickup requests, update trip progress, and track completed deliveries");
@@ -24,7 +23,6 @@ public class RiderDeliveriesPage {
         BorderPane headerRow = new BorderPane();
         headerRow.setLeft(titleBox);
 
-        // 2. TABS
         Label tabAvailText = new Label("Available Requests");
         Label tabAvailCount = new Label("0");
         HBox tabAvailContent = new HBox(6, tabAvailText, tabAvailCount);
@@ -49,7 +47,7 @@ public class RiderDeliveriesPage {
 
         VBox jobsContainer = new VBox(12);
 
-        String[] currentTab = {"Available"}; // simple 1-element array so lambdas can change it
+        String[] currentTab = {"Available"};
 
         Runnable[] refreshList = new Runnable[1];
         refreshList[0] = () -> {
@@ -57,7 +55,6 @@ public class RiderDeliveriesPage {
             tabActiveCount.setText(String.valueOf(RiderData.getInProgressCount()));
             tabDoneCount.setText(String.valueOf(RiderData.getDeliveredCount()));
 
-            // Reset all tab styles
             String onText = "-fx-text-fill: #4f46e5; -fx-font-size: 13px; -fx-font-weight: bold;";
             String offText = "-fx-text-fill: #64748b; -fx-font-size: 13px; -fx-font-weight: 500;";
             String onCount = "-fx-background-color: #eef2ff; -fx-text-fill: #4f46e5; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 2px 7px; -fx-background-radius: 10px;";

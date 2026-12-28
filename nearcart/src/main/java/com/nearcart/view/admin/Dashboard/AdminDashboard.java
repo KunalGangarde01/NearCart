@@ -20,7 +20,6 @@ public class AdminDashboard {
         int ordersCount = AdminData.orderList.size();
         int disputesCount = AdminData.getOpenDisputesCount();
 
-        // 1. PAGE HEADER
         Label title = new Label("Platform Overview & Metrics");
         title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
         Label subTitle = new Label("NearCart Marketplace Operations • " + AdminData.cityHub);
@@ -50,7 +49,6 @@ public class AdminDashboard {
         heading.setLeft(headingText);
         heading.setRight(actionBtns);
 
-        // 2. PLATFORM STATUS BAR
         Label statusTitle = new Label("PLATFORM STATUS:");
         statusTitle.setStyle("-fx-font-size: 10.5px; -fx-font-weight: bold; -fx-text-fill: #64748b;");
 
@@ -70,7 +68,6 @@ public class AdminDashboard {
         statusBar.setAlignment(Pos.CENTER_LEFT);
         statusBar.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 12px 16px;");
 
-        // 3. METRIC CARDS ROW (4 Cards — real counts, no dummy data)
         VBox m1Card = createMetricCard("MASTER CATALOG ITEMS", "📦", "#4f46e5", "#eef2ff", String.valueOf(catalogCount), "Shared with shop owners", "#4f46e5");
         VBox m2Card = createMetricCard("TOTAL ORDERS", "📄", "#059669", "#ecfdf5", String.valueOf(ordersCount), "Live platform orders", "#10b981");
         VBox m3Card = createMetricCard("REGISTERED USERS", "👥", "#2563eb", "#eff6ff", String.valueOf(usersCount), "Customers, shops & riders", "#3b82f6");
@@ -78,7 +75,6 @@ public class AdminDashboard {
 
         HBox metricCardsRow = new HBox(16, m1Card, m2Card, m3Card, m4Card);
 
-        // 4. BOTTOM ROW: MASTER CATALOG PREVIEW + QUICK ACTIONS
         Label catTitle = new Label("Master Item Catalog (For Shop Owners)");
         catTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;");
         Label catSub = new Label("Products added here can be quickly selected by shop owners");
@@ -122,7 +118,6 @@ public class AdminDashboard {
         catalogCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 18px;");
         HBox.setHgrow(catalogCard, Priority.ALWAYS);
 
-        // Right Column: Quick Admin Actions
         Label actTitle = new Label("Admin Action Center");
         actTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold;");
         Label actSub = new Label("Jump to key platform tasks");

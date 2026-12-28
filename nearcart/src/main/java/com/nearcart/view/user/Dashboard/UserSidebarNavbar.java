@@ -22,7 +22,6 @@ public class UserSidebarNavbar {
 
     BorderPane root = new BorderPane();
 
-    // Simple static hooks so child pages can switch tabs or refresh cart/address
     public static Runnable goDashboard;
     public static Runnable goExplore;
     public static Runnable goCatalog;
@@ -50,7 +49,6 @@ public class UserSidebarNavbar {
             }
         }
 
-        // 1. TOP NAVBAR
         Label title = new Label("NearCart Customer Storefront");
         title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
 
@@ -77,7 +75,6 @@ public class UserSidebarNavbar {
         navBar.setRight(rightNav);
         navBar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
 
-        // 2. LEFT SIDEBAR
         Label brandTitle = new Label("NearCart");
         brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label brandSub = new Label("HYPERLOCAL • INDIA");
@@ -251,7 +248,6 @@ public class UserSidebarNavbar {
             uName.setText(UserData.customerName);
         };
 
-        // Smooth fade when switching tabs + keep dark mode applied
         root.centerProperty().addListener((obs, oldNode, newNode) -> {
             if (newNode != null) {
                 if (UserData.isDarkMode) {

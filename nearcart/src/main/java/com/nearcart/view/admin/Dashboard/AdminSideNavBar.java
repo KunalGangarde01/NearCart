@@ -20,7 +20,6 @@ public class AdminSideNavBar {
 
     BorderPane root = new BorderPane();
 
-    // Simple static hooks for cross-page navigation and header refresh
     public static Runnable goDashboard;
     public static Runnable goApprovals;
     public static Runnable goCatalog;
@@ -32,7 +31,6 @@ public class AdminSideNavBar {
 
     public Scene getSideBar(Runnable backToSplash) {
 
-        // 1. TOP NAVBAR
         Label title = new Label("NearCart Admin Management");
         title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
 
@@ -71,7 +69,6 @@ public class AdminSideNavBar {
         navBar.setRight(rightNav);
         navBar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
 
-        // 2. LEFT SIDEBAR
         Label brandTitle = new Label("NearCart");
         brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label brandSub = new Label("ADMIN PORTAL");
@@ -294,7 +291,6 @@ public class AdminSideNavBar {
             }
         };
 
-        // Smooth fade when switching tabs + keep dark mode applied
         root.centerProperty().addListener((obs, oldNode, newNode) -> {
             if (newNode != null) {
                 if (AdminData.isDarkMode) {

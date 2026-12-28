@@ -20,7 +20,6 @@ public class ShopSidebarNavbar {
 
     BorderPane root = new BorderPane();
 
-    // Simple static actions so Dashboard and Profile can switch tabs or refresh header
     public static Runnable goDashboard;
     public static Runnable goOrders;
     public static Runnable goProducts;
@@ -32,7 +31,6 @@ public class ShopSidebarNavbar {
 
     public Scene getShopShellScene(Runnable backToSplash) {
 
-        // 1. TOP NAVBAR
         Label title = new Label("NearCart Owner Management");
         title.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
 
@@ -71,7 +69,6 @@ public class ShopSidebarNavbar {
         navBar.setRight(rightNav);
         navBar.setStyle("-fx-background-color: #ffffff; -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1px 0; -fx-padding: 12px 24px;");
 
-        // 2. LEFT SIDEBAR
         Label brandTitle = new Label("NearCart");
         brandTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label brandSub = new Label("OWNER PORTAL");
@@ -274,7 +271,6 @@ public class ShopSidebarNavbar {
             }
         });
 
-        // Connect simple static Runnables
         goDashboard = () -> btnDashboard.fire();
         goOrders = () -> btnOrders.fire();
         goProducts = () -> btnProducts.fire();
@@ -292,7 +288,6 @@ public class ShopSidebarNavbar {
             }
         };
 
-        // Smooth fade when switching tabs + keep dark mode applied
         root.centerProperty().addListener((obs, oldNode, newNode) -> {
             if (newNode != null) {
                 if (ShopData.isDarkMode) {
@@ -305,7 +300,6 @@ public class ShopSidebarNavbar {
             }
         });
 
-        // Default to dashboard center
         ShopDashboard defaultDashboard = new ShopDashboard();
         root.setTop(navBar);
         root.setLeft(sidebar);

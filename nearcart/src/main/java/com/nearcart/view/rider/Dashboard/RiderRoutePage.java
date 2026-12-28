@@ -16,7 +16,6 @@ public class RiderRoutePage {
 
     public ScrollPane getRiderRouteView() {
 
-        // 1. HEADER
         Label pageHeading = new Label("Live Route & Navigation");
         pageHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
         Label pageSub = new Label("Real-time road route, turn-by-turn directions, and live rider tracking inside the app");
@@ -37,7 +36,6 @@ public class RiderRoutePage {
             headerBox.setRight(headerBtns);
         }
 
-        // 2. REAL INTERACTIVE MAP CARD (JavaFX WebView + OpenStreetMap + OSRM)
         WebView mapWebView = new WebView();
         mapWebView.setPrefHeight(410);
         WebEngine webEngine = mapWebView.getEngine();
@@ -60,7 +58,6 @@ public class RiderRoutePage {
         VBox mapCard = new VBox(mapWebView);
         mapCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #e2e8f0; -fx-border-radius: 12px; -fx-padding: 8px;");
 
-        // 3. BOTTOM DETAILS ROW (Directions + Trip Contact & Actions)
         VBox leftStepsCard = new VBox(10);
         leftStepsCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 18px;");
         HBox.setHgrow(leftStepsCard, Priority.ALWAYS);
@@ -81,7 +78,6 @@ public class RiderRoutePage {
             leftStepsCard.getChildren().add(emptySteps);
         }
 
-        // Right Contact & Actions Card
         VBox rightCard = new VBox(12);
         rightCard.setPrefWidth(340);
         rightCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 18px;");
@@ -173,7 +169,6 @@ public class RiderRoutePage {
         return row;
     }
 
-    // Simple HTML + Leaflet + OpenStreetMap + OSRM real road route
     private String createMapHtml(double sLat, double sLng, String shopName, double dLat, double dLng, String custName) {
         return "<!DOCTYPE html>\n"
             + "<html>\n"

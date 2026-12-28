@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 public class RiderData {
 
-    // Rider profile & live status
     public static String riderName = "Ravi Jadhav";
     public static String riderId = "RDR-402";
     public static String riderPhone = "+91 98224 55667";
@@ -14,13 +13,11 @@ public class RiderData {
     public static boolean isOnline = true;
     public static boolean isDarkMode = false;
 
-    // Earnings & stats
     public static int todayEarnings = 0;
     public static int walletBalance = 0;
     public static int completedToday = 0;
     public static int dailyTarget = 12;
 
-    // Simple DeliveryTask class
     public static class DeliveryTask {
         public String taskId;
         public String orderId;
@@ -32,7 +29,7 @@ public class RiderData {
         public String distanceKm;
         public int payoutAmount;
         public String itemsSummary;
-        public String status; // "Available", "Picked Up", "On the Way", "Delivered"
+        public String status;
         public String timeAgo;
         public double shopLat = 18.4481;
         public double shopLng = 73.8226;
@@ -57,7 +54,6 @@ public class RiderData {
         }
     }
 
-    // Simple Payout class
     public static class PayoutRecord {
         public String payoutId;
         public String period;

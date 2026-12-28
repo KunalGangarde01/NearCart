@@ -33,7 +33,6 @@ public class ShopOffers {
 
     public ScrollPane getShopOffersView() {
 
-        // 1. HEADER SECTION
         Label pageHeading = new Label("Promotional Offers & Discounts");
         pageHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
 
@@ -54,12 +53,10 @@ public class ShopOffers {
         headerRow.setLeft(titleBox);
         headerRow.setRight(createPromoBtn);
 
-        // Create Offer Form (Hidden initially)
         buildCreateOfferForm();
         createFormBox.setVisible(false);
         createFormBox.setManaged(false);
 
-        // 2. TABS SECTION
         HBox tab1Content = new HBox(6, tab1Text, tab1Count);
         tab1Content.setAlignment(Pos.CENTER_LEFT);
         tabActivePromotions = new VBox(6, tab1Content);
@@ -80,7 +77,6 @@ public class ShopOffers {
         tabsRow.setAlignment(Pos.CENTER_LEFT);
         tabsRow.setStyle("-fx-border-color: #e2e8f0; -fx-border-width: 0 0 1px 0;");
 
-        // 3. OFFERS LIST AREA
         refreshOffers();
 
         VBox mainContent = new VBox(16, headerRow, createFormBox, tabsRow, offersListContainer);

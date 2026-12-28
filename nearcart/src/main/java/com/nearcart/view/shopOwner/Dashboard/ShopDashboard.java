@@ -55,7 +55,6 @@ public class ShopDashboard {
         dashHeader.setLeft(dashTitleBox);
         dashHeader.setRight(dashActionBtns);
 
-        // Metric 1: Gross Sales
         Label m1Title = new Label("TODAY'S GROSS SALES");
         m1Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-font-family: System;");
         Label m1Icon = new Label("₹");
@@ -77,7 +76,6 @@ public class ShopDashboard {
         m1Card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px;");
         HBox.setHgrow(m1Card, Priority.ALWAYS);
 
-        // Metric 2: Orders Today
         Label m2Title = new Label("ORDERS TODAY");
         m2Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-font-family: System;");
         Label m2Icon = new Label("🛍");
@@ -99,7 +97,6 @@ public class ShopDashboard {
         m2Card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px;");
         HBox.setHgrow(m2Card, Priority.ALWAYS);
 
-        // Metric 3: Pending Action
         Label m3Title = new Label("PENDING ACTION");
         m3Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-font-family: System;");
         Label m3Icon = new Label("🕒");
@@ -121,7 +118,6 @@ public class ShopDashboard {
         m3Card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px;");
         HBox.setHgrow(m3Card, Priority.ALWAYS);
 
-        // Metric 4: Low Stock Warnings
         Label m4Title = new Label("LOW STOCK WARNINGS");
         m4Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-font-family: System;");
         Label m4Icon = new Label("⚠");
@@ -145,7 +141,6 @@ public class ShopDashboard {
 
         HBox metricCardsRow = new HBox(16, m1Card, m2Card, m3Card, m4Card);
 
-        // 3. MIDDLE ROW (Weekly Revenue Chart + Kanban)
         Label revTitle = new Label("Weekly Sales Revenue (₹)");
         revTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label revBadge = new Label("Total: ₹" + totalGrossSales);
@@ -165,7 +160,6 @@ public class ShopDashboard {
         weeklySalesCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px;");
         HBox.setHgrow(weeklySalesCard, Priority.ALWAYS);
 
-        // Kanban Card
         Label kTitle = new Label("Orders Kanban");
         kTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 14px; -fx-font-weight: bold; -fx-font-family: System;");
         Label kSub = new Label("Live board snapshot");
@@ -203,7 +197,6 @@ public class ShopDashboard {
 
         HBox middleRow = new HBox(16, weeklySalesCard, kanbanCard);
 
-        // 4. BOTTOM SECTION: LEFT COLUMN
         Label prodTitle = new Label("Catalog Products");
         prodTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label prodSub = new Label("Stock overview (" + ShopData.productList.size() + " items)");
@@ -226,7 +219,6 @@ public class ShopDashboard {
         VBox productsCard = new VBox(14, prodHeader, productBarsBox);
         productsCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px;");
 
-        // Inventory Restock Alerts
         Label restockTitle = new Label("Inventory Restock Alerts");
         restockTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 14px; -fx-font-weight: bold; -fx-font-family: System;");
         Label restockSub = new Label("Products with 5 or fewer items remaining");
@@ -264,14 +256,12 @@ public class ShopDashboard {
         VBox leftBottomCol = new VBox(16, productsCard, restockCard);
         HBox.setHgrow(leftBottomCol, Priority.ALWAYS);
 
-        // 5. BOTTOM SECTION: RIGHT COLUMN
         Label actionTitle = new Label("Action Center");
         actionTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 14px; -fx-font-weight: bold; -fx-font-family: System;");
         Label actionSub = new Label("Items needing your attention");
         actionSub.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-family: System;");
         VBox actionHead = new VBox(2, actionTitle, actionSub);
 
-        // Action 1: Unacknowledged orders
         Label a1Icon = new Label("⚠");
         a1Icon.setStyle("-fx-text-fill: #ef4444; -fx-font-size: 13px;");
         Label a1Title = new Label(newOrderCount + " orders waiting acceptance");
@@ -304,7 +294,6 @@ public class ShopDashboard {
         action1.setRight(a1Btn);
         action1.setStyle("-fx-background-color: #fef2f2; -fx-border-color: #fecaca; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 8px 10px;");
 
-        // Action 2: Low stock alert
         Label a2Icon = new Label("📦");
         a2Icon.setStyle("-fx-text-fill: #d97706; -fx-font-size: 13px;");
         Label a2Title = new Label(lowStockCount + " low stock products");
@@ -328,7 +317,6 @@ public class ShopDashboard {
         action2.setRight(a2Btn);
         action2.setStyle("-fx-background-color: #fffbeb; -fx-border-color: #fef3c7; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 8px 10px;");
 
-        // Action 3: Reviews
         Label a3Icon = new Label("☆");
         a3Icon.setStyle("-fx-text-fill: #16a34a; -fx-font-size: 13px;");
         Label a3Title = new Label(ShopData.reviewList.size() + " customer reviews");
@@ -355,7 +343,6 @@ public class ShopDashboard {
         VBox actionCard = new VBox(10, actionHead, action1, action2, action3);
         actionCard.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 12px; -fx-border-color: #f1f5f9; -fx-border-radius: 12px; -fx-padding: 16px;");
 
-        // Store Health Score
         Label healthTitle = new Label("Store Health Score");
         healthTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 14px; -fx-font-weight: bold; -fx-font-family: System;");
         Label healthSub = new Label("Based on rating, speed & stock");

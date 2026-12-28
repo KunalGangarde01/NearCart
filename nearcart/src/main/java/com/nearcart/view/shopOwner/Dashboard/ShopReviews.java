@@ -13,7 +13,7 @@ import javafx.scene.layout.VBox;
 
 public class ShopReviews {
 
-    private int selectedStarFilter = 0; // 0 = All
+    private int selectedStarFilter = 0;
     private VBox reviewsCardsBox = new VBox(12);
 
     private Button filterAllBtn;
@@ -25,7 +25,6 @@ public class ShopReviews {
 
     public ScrollPane getShopReviewsView() {
 
-        // 1. PAGE HEADER
         Label pageHeading = new Label("Customer Reviews & Ratings");
         pageHeading.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 24px; -fx-font-weight: bold; -fx-font-family: System;");
 
@@ -45,7 +44,6 @@ public class ShopReviews {
         String avgText = totalReviews == 0 ? "0.0 ★" : String.format("%.1f ★", (double) sumStars / totalReviews);
         String fivePct = totalReviews == 0 ? "0%" : ((fiveStarCount * 100) / totalReviews) + "%";
 
-        // 2. RATING SUMMARY CARDS (3 Cards)
         Label c1Title = new Label("AVERAGE RATING");
         c1Title.setStyle("-fx-text-fill: #64748b; -fx-font-size: 10.5px; -fx-font-weight: bold; -fx-font-family: System;");
         Label c1Val = new Label(avgText);
@@ -78,7 +76,6 @@ public class ShopReviews {
 
         HBox statsRow = new HBox(16, card1, card2, card3);
 
-        // 3. REVIEWS LIST CARD
         Label reviewsTitle = new Label("Latest Customer Feedback");
         reviewsTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: System;");
         Label reviewsSub = new Label("Verified reviews linked to recent deliveries");

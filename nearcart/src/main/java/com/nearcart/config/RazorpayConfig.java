@@ -1,5 +1,6 @@
 package com.nearcart.config;
 
+import com.sun.net.httpserver.HttpServer;
 import javafx.application.Platform;
 import javafx.concurrent.Worker;
 import javafx.geometry.Pos;
@@ -20,6 +21,8 @@ import netscape.javascript.JSObject;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -33,6 +36,7 @@ public class RazorpayConfig {
     public static String KEY_ID = "";
     public static String KEY_SECRET = "";
     private static String lastError = "";
+    private static RazorpayJsBridge activeBridge;
 
     public interface PaymentCallback {
         void onSuccess(String paymentId);
@@ -246,12 +250,49 @@ public class RazorpayConfig {
 
                 WebView webView = new WebView();
                 WebEngine engine = webView.getEngine();
-                RazorpayJsBridge bridge = new RazorpayJsBridge(modal, callback);
+                engine.setJavaScriptEnabled(true);
+                activeBridge = new RazorpayJsBridge(modal, callback);
+
+                // Allow Razorpay Bank OTP / NetBanking / ACS popups inside the app
+                engine.setCreatePopupHandler(popupFeatures -> {
+                    Stage popupStage = new Stage();
+                    popupStage.initOwner(modal);
+                    popupStage.initModality(Modality.APPLICATION_MODAL);
+                    popupStage.setTitle("Razorpay Bank / OTP Verification");
+                    WebView popupView = new WebView();
+                    WebEngine popupEngine = popupView.getEngine();
+                    popupEngine.setJavaScriptEnabled(true);
+                    popupEngine.setOnStatusChanged(ev -> {
+                        if ("close".equalsIgnoreCase(ev.getData())) {
+                            popupStage.close();
+                        }
+                    });
+                    modal.setOnHidden(ev -> popupStage.close());
+                    popupStage.setScene(new Scene(popupView, 480, 620));
+                    popupStage.show();
+                    return popupEngine;
+                });
 
                 engine.getLoadWorker().stateProperty().addListener((obs, oldState, newState) -> {
                     if (newState == Worker.State.SUCCEEDED) {
                         JSObject window = (JSObject) engine.executeScript("window");
-                        window.setMember("javaBridge", bridge);
+                        window.setMember("javaBridge", activeBridge);
+                    }
+                });
+
+                // Rock-solid URL hash fallback in case JSObject bridge is delayed
+                engine.locationProperty().addListener((obs, oldLoc, newLoc) -> {
+                    if (newLoc != null && newLoc.contains("#RZP_PAID:")) {
+                        String payId = newLoc.substring(newLoc.indexOf("#RZP_PAID:") + 10);
+                        Platform.runLater(() -> {
+                            modal.close();
+                            if (callback != null) callback.onSuccess(payId);
+                        });
+                    } else if (newLoc != null && newLoc.contains("#RZP_CANCEL")) {
+                        Platform.runLater(() -> {
+                            modal.close();
+                            if (callback != null) callback.onCancel("Payment cancelled in Razorpay Checkout.");
+                        });
                     }
                 });
 
@@ -265,17 +306,40 @@ public class RazorpayConfig {
                         + "  amount: " + (amountInRupees * 100) + ","
                         + "  currency: 'INR',"
                         + "  name: 'NearCart',"
-                        + "  description: 'Order " + orderRef + "',"
+                        + "  description: 'Order " + safeJs(orderRef) + "',"
                         + "  order_id: '" + rzpOrderId + "',"
                         + "  prefill: { name: '" + safeJs(customerName) + "', email: '" + safeJs(customerEmail) + "', contact: '" + safeJs(customerPhone) + "' },"
                         + "  theme: { color: '#10b981' },"
-                        + "  handler: function(resp) { if(window.javaBridge) window.javaBridge.onPaymentSuccess(resp.razorpay_payment_id); },"
-                        + "  modal: { ondismiss: function() { if(window.javaBridge) window.javaBridge.onPaymentDismiss(); } }"
+                        + "  handler: function(resp) {"
+                        + "    if(window.javaBridge) { window.javaBridge.onPaymentSuccess(resp.razorpay_payment_id); }"
+                        + "    else { window.location.hash = 'RZP_PAID:' + resp.razorpay_payment_id; }"
+                        + "  },"
+                        + "  modal: { ondismiss: function() {"
+                        + "    if(window.javaBridge) { window.javaBridge.onPaymentDismiss(); }"
+                        + "    else { window.location.hash = 'RZP_CANCEL'; }"
+                        + "  } }"
                         + "};"
                         + "var rzp = new Razorpay(options); rzp.open();"
                         + "</script></body></html>";
 
-                engine.loadContent(html);
+                try {
+                    HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+                    byte[] htmlBytes = html.getBytes(StandardCharsets.UTF_8);
+                    server.createContext("/checkout", exchange -> {
+                        exchange.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
+                        exchange.sendResponseHeaders(200, htmlBytes.length);
+                        try (OutputStream os = exchange.getResponseBody()) {
+                            os.write(htmlBytes);
+                        }
+                    });
+                    server.start();
+                    int port = server.getAddress().getPort();
+                    modal.setOnCloseRequest(ev -> server.stop(0));
+                    modal.setOnHidden(ev -> server.stop(0));
+                    engine.load("http://127.0.0.1:" + port + "/checkout");
+                } catch (Exception ex) {
+                    engine.loadContent(html);
+                }
                 scene.setRoot(webView);
             });
         }).start();

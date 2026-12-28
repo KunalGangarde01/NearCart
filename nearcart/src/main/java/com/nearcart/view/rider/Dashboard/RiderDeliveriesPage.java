@@ -21,12 +21,8 @@ public class RiderDeliveriesPage {
         pageSub.setStyle("-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-font-family: System;");
         VBox titleBox = new VBox(2, pageHeading, pageSub);
 
-        Button simBtn = new Button("+ Simulate New Request");
-        simBtn.setStyle("-fx-background-color: #4f46e5; -fx-text-fill: #ffffff; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 8px 14px; -fx-background-radius: 8px; -fx-cursor: hand;");
-
         BorderPane headerRow = new BorderPane();
         headerRow.setLeft(titleBox);
-        headerRow.setRight(simBtn);
 
         // 2. TABS
         Label tabAvailText = new Label("Available Requests");
@@ -118,21 +114,6 @@ public class RiderDeliveriesPage {
         tabDone.setOnMouseClicked(e -> {
             currentTab[0] = "Done";
             refreshList[0].run();
-        });
-
-        simBtn.setOnAction(e -> {
-            int nextNum = RiderData.taskList.size() + 101;
-            RiderData.taskList.add(0, new RiderData.DeliveryTask(
-                    "TSK-" + nextNum, "#ORD-2406-0" + nextNum,
-                    "Fresh Local Mart", "Shop 14, Local Zone Road, India",
-                    "Neha Patil", "Near Balewadi Stadium, Flat 201", "+91 98500 12345",
-                    "2.1 km", 70, "1x Fortune Oil 1L, 2x Maggi Noodles", "Available", "Just now"
-            ));
-            currentTab[0] = "Available";
-            refreshList[0].run();
-            if (RiderSidebarNavber.refreshSidebar != null) {
-                RiderSidebarNavber.refreshSidebar.run();
-            }
         });
 
         refreshList[0].run();

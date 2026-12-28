@@ -25,13 +25,10 @@ public class RiderRoutePage {
 
         RiderData.DeliveryTask active = RiderData.getFirstActiveTask();
 
-        Button simMoveBtn = new Button("▶ Simulate Live Ride");
-        simMoveBtn.setStyle("-fx-background-color: #4f46e5; -fx-text-fill: #ffffff; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 8px 14px; -fx-background-radius: 8px; -fx-cursor: hand;");
-
         Button recenterBtn = new Button("⌖ Re-Center Map");
         recenterBtn.setStyle("-fx-background-color: #ffffff; -fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 8px 14px; -fx-background-radius: 8px; -fx-border-color: #e2e8f0; -fx-border-radius: 8px; -fx-cursor: hand;");
 
-        HBox headerBtns = new HBox(10, simMoveBtn, recenterBtn);
+        HBox headerBtns = new HBox(10, recenterBtn);
         headerBtns.setAlignment(Pos.CENTER_RIGHT);
 
         BorderPane headerBox = new BorderPane();
@@ -51,10 +48,6 @@ public class RiderRoutePage {
                     active.dropLat, active.dropLng, active.customerName
             );
             webEngine.loadContent(html);
-
-            simMoveBtn.setOnAction(e -> {
-                webEngine.executeScript("startRiderMove()");
-            });
 
             recenterBtn.setOnAction(e -> {
                 webEngine.executeScript("recenterMap()");
@@ -270,10 +263,10 @@ public class RiderRoutePage {
             + "<script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'></script>\n"
             + "<style>html, body, #map { height: 100%; width: 100%; margin: 0; padding: 0; font-family: Arial, sans-serif; } .hub-pin { background: #4f46e5; color: white; border: 2px solid white; border-radius: 16px; padding: 4px 10px; font-size: 11px; font-weight: bold; box-shadow: 0 2px 6px rgba(0,0,0,0.35); white-space: nowrap; }</style></head>\n"
             + "<body><div id='map'></div><script>\n"
-            + "var map = L.map('map').setView([18.5590, 73.7868], 13);\n"
+            + "var map = L.map('map').setView([18.4481, 73.8226], 14);\n"
             + "L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);\n"
-            + "var hubIcon = L.divIcon({ className: '', html: \"<div class='hub-pin'>Local Zone HUB</div>\", iconSize: [90, 26], iconAnchor: [45, 13] });\n"
-            + "L.marker([18.5590, 73.7868], { icon: hubIcon }).addTo(map).bindPopup('Local Delivery Zone').openPopup();\n"
+            + "var hubIcon = L.divIcon({ className: '', html: \"<div class='hub-pin'>Narhe, Pune HUB</div>\", iconSize: [110, 26], iconAnchor: [55, 13] });\n"
+            + "L.marker([18.4481, 73.8226], { icon: hubIcon }).addTo(map).bindPopup('Narhe, Pune Delivery Zone').openPopup();\n"
             + "</script></body></html>";
     }
 }

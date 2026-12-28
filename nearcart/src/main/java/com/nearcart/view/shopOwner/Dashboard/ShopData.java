@@ -6,15 +6,17 @@ public class ShopData {
 
     // Store profile details
     public static String storeName = "Fresh Local Mart";
-    public static String branchName = "Main City Branch";
+    public static String branchName = "Narhe Branch, Pune";
     public static String ownerName = "Vikram Patil";
-    public static String storeAddress = "Shop 14, Commercial Complex, India";
+    public static String storeAddress = "Shop 14, Narhe Road, Narhe, Pune, Maharashtra 411041";
     public static String storePhone = "+91 98765 01234";
     public static String storeTimings = "08:00 AM - 10:00 PM";
     public static String deliveryRadius = "5";
     public static String minOrderAmount = "150";
-    public static String storeLat = "18.5590° N";
-    public static String storeLng = "73.7868° E";
+    public static String storeLat = "18.4481° N";
+    public static String storeLng = "73.8226° E";
+    public static double storeLatNum = 18.4481;
+    public static double storeLngNum = 73.8226;
     public static boolean isStoreLive = true;
 
     // Simple theme flag for dark mode toggle

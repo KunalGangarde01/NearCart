@@ -58,6 +58,8 @@ public class UserDeliveryZonesPage {
                     if (loc != null) {
                         customAddressField.setText(loc.fullAddress);
                         UserData.deliveryAddress = loc.fullAddress;
+                        UserData.customerLat = loc.latNum;
+                        UserData.customerLng = loc.lngNum;
                         if (UserSidebarNavbar.refreshHeader != null) {
                             UserSidebarNavbar.refreshHeader.run();
                         }
